@@ -25,7 +25,7 @@ export function PaymentMethodOption({ name, value, title, description, checked, 
       <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-lg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary" />
       {icon && <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-md bg-primary-fixed text-primary">{icon}</span>}
       <span className="min-w-0 flex-1"><span className="flex flex-wrap items-center gap-space-xs"><span className="font-body-md text-body-md font-semibold text-on-surface">{title}</span>{badge && <Chip variant="primary">{badge}</Chip>}</span><span className="mt-1 block font-body-sm text-body-sm text-on-surface-variant">{description}</span></span>
-      <span aria-hidden="true" className={`flex size-5 shrink-0 items-center justify-center rounded-full ${checked ? 'bg-primary-container text-on-primary' : 'bg-primary-fixed'}`}>{checked && <Icon name="check" className="text-body-md" />}</span>
+      <span aria-hidden="true" className={`flex size-5 shrink-0 items-center justify-center rounded-full ${checked ? 'bg-primary text-on-primary' : 'bg-primary-fixed'}`}>{checked && <Icon name="check" className="text-body-md" />}</span>
     </label>
   )
 }

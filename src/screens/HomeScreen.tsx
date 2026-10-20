@@ -83,10 +83,10 @@ export function HomeScreen() {
         <ChartCard compact label={copy.portfolioLabel} value={idr(data.portfolio.totalValueIdr)} points={data.portfolio.chart}
           badge={<Chip variant="primary">{data.portfolio.compositionLabel}</Chip>}
           change={<PriceChangeIndicator amountIdr={data.portfolio.gainIdr} percent={data.portfolio.gainPercent} variant="badge" />} caption={data.portfolio.rangeLabel}
-          footer={<div className="grid grid-cols-4 gap-space-sm">{data.quickActions.map(action => <button key={action.id} type="button" onClick={() => setPanel({ kind: action.id as HomePanelId })} className="flex min-w-0 flex-col items-center gap-space-sm rounded-md bg-surface-container-low px-1 py-3 font-body-sm text-body-sm transition active:bg-surface-container-high focus-visible:outline-2 focus-visible:outline-primary"><span className={`flex size-9 items-center justify-center rounded-full ${action.id === 'deposit' ? 'bg-primary-container text-on-primary' : 'bg-primary-fixed text-primary'}`}><Icon name={action.icon} /></span>{action.label}</button>)}</div>} />
+          footer={<div className="grid grid-cols-4 gap-space-sm">{data.quickActions.map(action => <button key={action.id} type="button" onClick={() => setPanel({ kind: action.id as HomePanelId })} className="flex min-w-0 flex-col items-center gap-space-sm rounded-md bg-surface-container-low px-1 py-3 font-body-sm text-body-sm transition active:bg-surface-container-high focus-visible:outline-2 focus-visible:outline-primary"><span className={`flex size-9 items-center justify-center rounded-full ${action.id === 'deposit' ? 'bg-primary text-on-primary' : 'bg-primary-fixed text-primary'}`}><Icon name={action.icon} /></span>{action.label}</button>)}</div>} />
 
         <button type="button" onClick={() => setPanel({ kind: 'history' })} className="flex items-center gap-space-sm rounded-md bg-primary-fixed/70 p-3 text-left active:bg-primary-fixed focus-visible:outline-2 focus-visible:outline-primary">
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-container text-on-primary"><Icon name="payments" className="text-body-lg" /></span>
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary"><Icon name="payments" className="text-body-lg" /></span>
           <span className="min-w-0 flex-1"><span className="block font-body-sm text-body-sm font-medium">{data.dividend.title}</span><span className="mt-1 block font-label-mono-sm text-label-mono-sm text-on-surface-variant">{data.dividend.description}</span></span>
           <span className="rounded-sm bg-surface-container-lowest px-2 py-1 font-label-mono-sm text-label-mono-sm text-primary">Claimed</span>
         </button>
@@ -102,7 +102,7 @@ export function HomeScreen() {
         </section>
 
         <SurfaceCard variant="tinted" className="bg-linear-to-br from-primary-fixed/70 to-surface-container-low">
-          <p className="flex items-center gap-space-sm font-body-sm text-body-sm font-semibold text-on-primary-fixed"><span className="flex size-6 items-center justify-center rounded-full bg-primary-container text-on-primary"><Icon name="school" className="text-body-md" /></span>{data.education.title.toUpperCase()}</p>
+          <p className="flex items-center gap-space-sm font-body-sm text-body-sm font-semibold text-on-primary-fixed"><span className="flex size-6 items-center justify-center rounded-full bg-primary text-on-primary"><Icon name="school" className="text-body-md" /></span>{data.education.title.toUpperCase()}</p>
           <h2 className="mt-space-md font-headline-sm text-headline-sm">{data.education.heading}</h2><p className="mt-space-sm font-body-sm text-body-sm text-on-surface-variant">{data.education.description}</p>
           <div className="mt-space-lg flex flex-wrap items-center justify-between gap-space-sm"><Chip dot>Contract: {data.education.contractDisplay}</Chip><button type="button" onClick={() => setPanel({ kind: 'education' })} className="inline-flex min-h-9 items-center gap-1 rounded-sm font-label-mono-sm text-label-mono-sm text-primary active:bg-primary-fixed focus-visible:outline-2 focus-visible:outline-primary">{data.education.action.label}<Icon name="launch" className="text-body-sm" /></button></div>
         </SurfaceCard>

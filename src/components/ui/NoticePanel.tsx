@@ -17,7 +17,7 @@ const variants = {
   info: 'bg-surface-container-low text-on-surface',
   success: 'bg-positive-tint text-on-surface',
   error: 'bg-error-container text-on-error-container',
-  brand: 'bg-primary-container text-on-primary',
+  brand: 'bg-primary text-on-primary',
 }
 const iconColors = { info: 'bg-primary-fixed text-primary', success: 'bg-positive-tint text-positive', error: 'bg-error-container text-error', brand: 'bg-on-primary/20 text-on-primary' }
 

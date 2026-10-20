@@ -11,7 +11,7 @@ export interface PriceChangeIndicatorProps {
 /** Signed price/gain values from dashboard, holdings, and asset detail. */
 export function PriceChangeIndicator({ percent, amountIdr, variant = 'inline', showIcon = true, className = '' }: PriceChangeIndicatorProps) {
   const change = percent ?? amountIdr ?? 0
-  const tone = change > 0 ? 'text-positive' : change < 0 ? 'text-negative' : 'text-on-surface-variant'
+  const tone = change > 0 ? 'text-on-tertiary-container' : change < 0 ? 'text-on-error-container' : 'text-on-surface-variant'
   const background = change > 0 ? 'bg-positive-tint' : change < 0 ? 'bg-negative-tint' : 'bg-surface-container'
   const amount = amountIdr === undefined ? undefined : `${amountIdr > 0 ? '+' : amountIdr < 0 ? '−' : ''}Rp ${new Intl.NumberFormat('id-ID').format(Math.abs(amountIdr))}`
   const percentage = percent === undefined ? undefined : `${percent > 0 ? '+' : percent < 0 ? '−' : ''}${new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(Math.abs(percent))}%`

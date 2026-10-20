@@ -19,7 +19,7 @@ Run: npm run dev
 service worker registration script during `npm run build`. The production app
 registers the worker automatically and installs updates automatically.
 
-Manifest colors are read from `src/index.css`: `primary-container` for the theme
+Manifest colors are read from `src/index.css`: `primary` for the theme
 and `surface` for the background. The app uses standalone display and portrait
 orientation.
 

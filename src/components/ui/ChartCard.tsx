@@ -43,7 +43,8 @@ export function ChartCard({ label, value, points, change, badge, caption, startL
   }).join(' ')
   const last = coordinates[coordinates.length - 1]
   const area = last ? `${path} L${last.x},144 L${coordinates[0].x},144 Z` : ''
-  const color = tone === 'positive' ? 'var(--color-positive)' : tone === 'negative' ? 'var(--color-negative)' : 'var(--color-primary-container)'
+  const color = tone === 'positive' ? 'var(--color-positive)' : tone === 'negative' ? 'var(--color-negative)' : 'var(--color-chart-blue)'
+  const highlightColor = tone === 'primary' ? 'var(--color-chart-highlight)' : color
   return (
     <SurfaceCard className={className}>
       <div className="flex items-center justify-between gap-space-sm">
@@ -57,7 +58,7 @@ export function ChartCard({ label, value, points, change, badge, caption, startL
           <defs><linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={color} stopOpacity="0.18" /><stop offset="100%" stopColor={color} stopOpacity="0" /></linearGradient></defs>
           <path d={area} fill={`url(#${gradientId})`} />
           <path d={path} fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-          {last && <><circle cx={last.x} cy={last.y} r="6" fill={color} opacity="0.18" /><circle cx={last.x} cy={last.y} r="3" fill={color} /></>}
+          {last && <><circle cx={last.x} cy={last.y} r="6" fill={highlightColor} opacity="0.18" /><circle cx={last.x} cy={last.y} r="3" fill={highlightColor} /></>}
         </svg>
       ) : <p role="status" className="flex aspect-[2/1] items-center justify-center font-body-sm text-body-sm text-on-surface-variant">No chart data</p>}
       {(startLabel || endLabel) && <div className="flex justify-between gap-space-sm font-label-mono-sm text-label-mono-sm text-on-surface-variant"><span>{startLabel}</span><span className="text-right">{endLabel}</span></div>}

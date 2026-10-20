@@ -22,7 +22,7 @@ const rupiah = (value: number) => `Rp ${new Intl.NumberFormat('id-ID').format(va
 /** Compact dashboard rows and the featured BBCA holding on portfolio. */
 export function HoldingCard({ holding, imageSrc, monogram, category = 'TOKEN', variant = 'compact', badge, onPress, disabled = false, className = '' }: HoldingCardProps) {
   const content = (
-    <SurfaceCard variant="outlined" className={`${variant === 'expanded' ? 'border-t-2 border-t-primary-container' : ''} ${className}`}>
+    <SurfaceCard variant="outlined" className={`${variant === 'expanded' ? 'border-t-2 border-t-primary' : ''} ${className}`}>
       <div className="flex items-start justify-between gap-space-sm">
         <AssetIdentity ticker={holding.ticker} name={holding.name} imageSrc={imageSrc} monogram={monogram} category={category} size="compact" />
         {variant === 'compact' ? <div className="shrink-0 text-right"><p className="font-body-md text-body-md font-semibold tabular-nums">{rupiah(holding.marketValueIdr)}</p><PriceChangeIndicator percent={holding.gainPercent} showIcon={false} /></div> : badge ?? (holding.newestBuyUnits !== undefined && <Chip variant="primary">Just added</Chip>)}

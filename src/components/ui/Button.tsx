@@ -25,7 +25,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants = {
-  primary: 'border-primary-container bg-primary-container text-on-primary active:bg-primary data-[pressed=true]:bg-primary',
+  primary: 'border-primary bg-primary text-on-primary active:bg-on-primary-fixed-variant data-[pressed=true]:bg-on-primary-fixed-variant',
   secondary: 'border-border-brand-strong bg-surface-container-lowest text-primary active:bg-surface-container data-[pressed=true]:bg-surface-container',
   ghost: 'border-transparent bg-transparent text-on-surface-variant active:bg-surface-container data-[pressed=true]:bg-surface-container',
   inverse: 'border-transparent bg-transparent text-on-primary active:bg-on-primary/20 data-[pressed=true]:bg-on-primary/20',

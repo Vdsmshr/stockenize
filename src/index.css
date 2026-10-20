@@ -1,0 +1,193 @@
+@import "tailwindcss" source("./");
+
+/* Keep interaction feedback tied to pressing, including future hover utilities. */
+@custom-variant hover (&:active);
+
+/* Canonical tokens: design/stokenize/DESIGN.md. See /design.md for the inventory. */
+@theme static {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+
+  --color-surface: #fcf8ff;
+  --color-surface-dim: #dcd6f4;
+  --color-surface-bright: #fcf8ff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f6f1ff;
+  --color-surface-container: #f0ebff;
+  --color-surface-container-high: #eae5ff;
+  --color-surface-container-highest: #e4dffd;
+  --color-on-surface: #1b192e;
+  --color-on-surface-variant: #484556;
+  --color-inverse-surface: #302e44;
+  --color-inverse-on-surface: #f3eeff;
+  --color-outline: #797588;
+  --color-outline-variant: #c9c4d9;
+  --color-surface-tint: #5d36ef;
+  --color-primary: #5427e6;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #6d4aff;
+  --color-on-primary-container: #f4eeff;
+  --color-inverse-primary: #c9bfff;
+  --color-secondary: #4c40e0;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #665dfa;
+  --color-on-secondary-container: #fffbff;
+  --color-tertiary: #513ec1;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #6959db;
+  --color-on-tertiary-container: #f3eeff;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-primary-fixed: #e5deff;
+  --color-primary-fixed-dim: #c9bfff;
+  --color-on-primary-fixed: #1b0063;
+  --color-on-primary-fixed-variant: #4500d8;
+  --color-secondary-fixed: #e3dfff;
+  --color-secondary-fixed-dim: #c3c0ff;
+  --color-on-secondary-fixed: #100069;
+  --color-on-secondary-fixed-variant: #3522cb;
+  --color-tertiary-fixed: #e4dfff;
+  --color-tertiary-fixed-dim: #c7bfff;
+  --color-on-tertiary-fixed: #170065;
+  --color-on-tertiary-fixed-variant: #422db2;
+  --color-background: #fcf8ff;
+  --color-on-background: #1b192e;
+  --color-surface-variant: #e4dffd;
+  --color-brand: #6d4aff;
+  --color-brand-indigo: #5146e5;
+  --color-brand-soft: #8b7cff;
+  --color-brand-lavender: #c4b5fd;
+  --color-canvas: #f7f5ff;
+  --color-ink: #17152a;
+  --color-muted: #6b687a;
+  --color-border-subtle: #ecebf5;
+  --color-positive: #16a34a;
+  --color-positive-tint: rgba(22, 163, 74, 0.08);
+  --color-negative: #dc5a6a;
+  --color-negative-tint: rgba(220, 90, 106, 0.08);
+  --color-border-brand: rgba(109, 74, 255, 0.08);
+  --color-border-brand-strong: rgba(109, 74, 255, 0.16);
+  --color-brand-hover: rgba(109, 74, 255, 0.04);
+  --color-divider: rgba(109, 74, 255, 0.06);
+  --color-focus-ring: rgba(109, 74, 255, 0.15);
+  --color-scrim: rgba(23, 21, 42, 0.4);
+  --color-chart-highlight: #9b85ff;
+  --color-google-blue: #4285f4;
+  --color-google-green: #34a853;
+  --color-google-red: #ea4335;
+  --color-google-yellow: #fbbc05;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-symbols: "Material Symbols Outlined";
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-headline-lg: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-headline-lg-mobile: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-headline-md: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-headline-sm: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-body-lg: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-body-md: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-body-sm: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-metric-headline: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-label-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-label-mono-sm: "JetBrains Mono", ui-monospace, monospace;
+  --text-display: 3rem;
+  --text-display--line-height: 3.5rem;
+  --text-display--font-weight: 700;
+  --text-display--letter-spacing: -0.03em;
+  --text-headline-lg: 2.25rem;
+  --text-headline-lg--line-height: 2.75rem;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-lg--letter-spacing: -0.025em;
+  --text-headline-lg-mobile: 1.75rem;
+  --text-headline-lg-mobile--line-height: 2.25rem;
+  --text-headline-lg-mobile--font-weight: 700;
+  --text-headline-lg-mobile--letter-spacing: -0.02em;
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 2rem;
+  --text-headline-md--font-weight: 600;
+  --text-headline-md--letter-spacing: -0.015em;
+  --text-headline-sm: 1.25rem;
+  --text-headline-sm--line-height: 1.75rem;
+  --text-headline-sm--font-weight: 600;
+  --text-headline-sm--letter-spacing: -0.01em;
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5rem;
+  --text-body-lg--font-weight: 400;
+  --text-body-lg--letter-spacing: 0em;
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.25rem;
+  --text-body-md--font-weight: 400;
+  --text-body-md--letter-spacing: 0em;
+  --text-body-sm: 0.75rem;
+  --text-body-sm--line-height: 1rem;
+  --text-body-sm--font-weight: 400;
+  --text-body-sm--letter-spacing: 0em;
+  --text-metric-headline: 2rem;
+  --text-metric-headline--line-height: 2.5rem;
+  --text-metric-headline--font-weight: 700;
+  --text-metric-headline--letter-spacing: -0.02em;
+  --text-label-mono: 0.75rem;
+  --text-label-mono--line-height: 1rem;
+  --text-label-mono--font-weight: 500;
+  --text-label-mono--letter-spacing: 0.02em;
+  --text-label-mono-sm: 0.625rem;
+  --text-label-mono-sm--line-height: 0.875rem;
+  --text-label-mono-sm--font-weight: 500;
+  --text-label-mono-sm--letter-spacing: 0.04em;
+  --spacing: 0.25rem;
+  --spacing-gutter: 1.5rem;
+  --spacing-gutter-mobile: 1rem;
+  --spacing-margin: 2rem;
+  --spacing-margin-mobile: 1rem;
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-xl: 2rem;
+  --spacing-gutter-tablet: 1.25rem;
+  --spacing-margin-tablet: 1.25rem;
+  --radius-sm: 0.25rem;
+  --radius: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+  --radius-checkbox: 0.375rem;
+  --radius-investment-card: 1.125rem;
+  --radius-featured-card: 1.25rem;
+}
+
+/* Preserve the design system's unqualified rounded utility. */
+@utility rounded {
+  border-radius: var(--radius);
+}
+
+@layer base {
+  html,
+  body {
+    overscroll-behavior: none;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  input,
+  textarea,
+  [contenteditable]:not([contenteditable="false"]),
+  [contenteditable]:not([contenteditable="false"]) * {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}

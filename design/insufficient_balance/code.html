@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container-lowest": "#ffffff", "secondary-fixed-dim": "#c3c0ff", "on-primary-fixed-variant": "#4500d8", "on-surface-variant": "#484556", "on-error": "#ffffff", "secondary": "#4c40e0", "surface-container": "#f0ebff", "surface-dim": "#dcd6f4", "on-primary-fixed": "#1b0063", "tertiary-container": "#6959db", "primary-fixed-dim": "#c9bfff", "outline-variant": "#c9c4d9", "surface-tint": "#5d36ef", "surface-container-low": "#f6f1ff", "on-primary-container": "#f4eeff", "surface-container-highest": "#e4dffd", "on-primary": "#ffffff", "on-error-container": "#93000a", "on-tertiary-fixed-variant": "#422db2", "on-secondary-fixed-variant": "#3522cb", "secondary-container": "#665dfa", "surface-container-high": "#eae5ff", "secondary-fixed": "#e3dfff", "error-container": "#ffdad6", "surface-variant": "#e4dffd", "on-secondary": "#ffffff", "on-secondary-fixed": "#100069", "background": "#fcf8ff", "tertiary-fixed": "#e4dfff", "primary-fixed": "#e5deff", "surface-bright": "#fcf8ff", "on-surface": "#1b192e", "primary-container": "#6d4aff", "on-tertiary-container": "#f3eeff", "error": "#ba1a1a", "on-secondary-container": "#fffbff", "tertiary-fixed-dim": "#c7bfff", "tertiary": "#513ec1", "inverse-on-surface": "#f3eeff", "primary": "#5427e6", "outline": "#797588", "surface": "#fcf8ff", "on-background": "#1b192e", "on-tertiary": "#ffffff", "inverse-primary": "#c9bfff", "on-tertiary-fixed": "#170065", "inverse-surface": "#302e44" }, spacing: { "space-sm": "0.5rem", "margin-mobile": "1rem", "gutter-mobile": "1rem", "gutter": "1.5rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "margin": "2rem", "space-xl": "2rem", "space-md": "1rem" }, fontFamily: { "display": ["Inter"], "label-mono": ["JetBrains Mono"], "body-lg": ["Inter"], "headline-lg": ["Inter"], "headline-sm": ["Inter"], "metric-headline": ["Inter"], "headline-md": ["Inter"], "body-sm": ["Inter"], "body-md": ["Inter"], "headline-lg-mobile": ["Inter"], "label-mono-sm": ["JetBrains Mono"] }, fontSize: { "display": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "label-mono": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "700" }], "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "metric-headline": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-mono-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#fcf8ff;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/85 backdrop-blur-xl shadow-[0_4px_20px_-2px_rgba(109,74,255,0.05)]"><div class="h-16 px-gutter-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs"><button aria-label="Go Back" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container transition-colors active:scale-95" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span></button><img alt="Brand logo. - Primary color: #6d4aff
+- Font: inter
+- Mode: light
+- Roundness: rounded-md
+" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1XIDdbai3MlZPAU-v8ORn2l2GiSXkGhFRgwUF5p3NHqzZjcZEk2OSIa0IqCp1-eHtYvS0X422H5W_zGzoo_qoQ-9gu-aKsV6BTXKIbxoAd0VP1wwRWDlCve_kFwwo2eARENtc9Qg36fPyif5NUTt6mrFhwmcNGDx2D-YW3nFikdrPpTaWeLar0yu7e7JlBSJEFsXJtShU3eL-H0TCyR6rInNrurPs-RQI2MwQuPzHl0vRTAy9dXKS0o338"/><h1 class="font-headline-sm text-headline-sm text-on-surface truncate">Insufficient Balance</h1></div><div class="flex items-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_2px_8px_rgba(109,74,255,0.15)]" src="https://lh3.googleusercontent.com/aida/AEtjO1UwBBn_Uia3rjibaRApVBSH_nXoem2bI5_-gxOFt3wpadt37ITe-vTZt1-Xw9Q-v6KQGtAa_9m6Q7JkCRuuX0T5IePGE8iaV1yjD26uvLGJpHHO2i_gVeFduwDfFV-KkTHtHaW3c-Zj_y3Ay6dZr60eM6QkGCa-hEV3y61DI8iW17dAQ6q9IintiA9l9LU5PTapNxKfohCqg-Yw9x3-poz80Ubau2m1ts9nLFVcadHujX0XO2FU4r8Itw"/></div></div></header><main class="flex flex-col relative w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full pb-safe">
+<!-- Content Container with strict mobile padding and 8px rhythm -->
+<div class="px-gutter-mobile pt-space-md space-y-space-lg">
+<!-- Centered Visual Delight & Status Graphic -->
+<div class="flex flex-col items-center text-center">
+<div class="relative flex items-center justify-center w-24 h-24 rounded-full bg-surface-container shadow-sm">
+<!-- Ambient animated ring -->
+<div class="absolute inset-0 rounded-full bg-primary-fixed-dim/40 animate-ping opacity-30" style="animation-duration: 2.8s;"></div>
+<!-- Background Layered Glow Icon -->
+<div class="relative w-16 h-16 rounded-2xl bg-surface-container-highest flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[36px]">account_balance_wallet</span>
+<!-- Soft Warning Badge Overlap -->
+<div class="absolute -top-1.5 -right-1.5 w-7 h-7 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[18px]">priority_high</span>
+</div>
+</div>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-space-md">
+        Insufficient Balance
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs mt-space-xs leading-relaxed">
+        Your Stockenize Cash Wallet does not have enough funds to complete this fractional purchase.
+      </p>
+</div>
+<!-- Order & Balance Comparison Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm space-y-space-md">
+<!-- Card Header with Asset Badge -->
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex flex-col">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase tracking-wider">Purchase Requirement</span>
+<span class="font-headline-sm text-headline-sm text-on-surface mt-0.5">BBCA Fractional</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-mono text-label-mono font-semibold">0.0114 BBCA</span>
+</div>
+</div>
+<!-- Asset Snapshot / Token Meta -->
+<div class="flex items-center gap-space-sm p-space-sm rounded-xl bg-surface-container-low">
+<div class="w-9 h-9 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">corporate_fare</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md font-medium text-on-surface truncate">PT Bank Central Asia Tbk</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">Asset Token: $BBCA-ID • Verified Issuer</span>
+</div>
+</div>
+<!-- Financial Calculation Rows -->
+<div class="space-y-space-sm pt-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface-variant">Required Amount</span>
+<span class="font-label-mono text-label-mono text-on-surface font-semibold text-right">Rp 100.500</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md text-body-md text-on-surface-variant">Available Cash</span>
+<span class="font-label-mono-sm text-label-mono-sm px-1.5 py-0.5 rounded bg-surface-container text-secondary">Instant</span>
+</div>
+<span class="font-label-mono text-label-mono text-secondary font-semibold text-right">Rp 75.000</span>
+</div>
+<!-- Subtle Structural Divider -->
+<div class="h-px w-full bg-surface-container-high my-space-xs"></div>
+<!-- Shortfall Callout Banner -->
+<div class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">error</span>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-medium text-on-surface">Shortfall to cover</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">Balance needed</span>
+</div>
+</div>
+<span class="font-label-mono text-label-mono font-bold text-secondary text-right text-base">
+            Rp 25.500
+          </span>
+</div>
+</div>
+</div>
+<!-- Suggested Fast-Track Recommendation Banner -->
+<div class="flex items-start gap-space-sm p-space-md rounded-2xl bg-surface-container-low shadow-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-primary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Instant Activation</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+          Deposit at least <span class="font-label-mono text-label-mono font-medium text-on-surface">Rp 25.500</span> to proceed instantly via BCA Virtual Account with 0 fee.
+        </p>
+</div>
+</div>
+<!-- Quick Virtual Account Selector (Mini Carousel/List for Delight) -->
+<div class="space-y-space-xs">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase tracking-wider px-1">Top-Up Routing</span>
+<div class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary font-label-mono text-label-mono font-bold">
+            VA
+          </div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-medium text-on-surface">BCA Virtual Account</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">8802 1928 3492 1049</span>
+</div>
+</div>
+<button aria-label="Copy Virtual Account" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors active:scale-95 text-primary" id="copyVaBtn">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+<span class="font-label-mono-sm text-label-mono-sm font-medium" id="copyLabel">Copy</span>
+</button>
+</div>
+</div>
+<!-- Visual Anchor / Real World Asset Micro Image Showcase -->
+<div class="relative w-full h-24 rounded-2xl overflow-hidden shadow-sm flex items-center px-space-md bg-surface-container-lowest">
+<img class="absolute inset-0 w-full h-full object-cover opacity-15 pointer-events-none" data-alt="A macro perspective of modern corporate architectural glass towers reflecting dynamic violet morning light and ambient violet sky in Jakarta financial district, representing institutional wealth security, crisp clean minimalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOqtpUPR7_uuliGKdOAUhCfCWhWtcAmDH_-pYt5J1hgTQtQG2Z7ZIUB29Kyq2kdeWtWzoqM2A4goF1sDyKEz7kKlG7SnpUmcb_7I5EvPPFS4fRcBEvkv5K3gsCq8xTH_G5PxzeIN1g0KE26l4_Z-myW0zH57Lmf2IIwrNNKq7HXY_1rQxIK4JQ96_oAmDgR8vgRqZ7bxftCbUJr-yxuwL3iZNv320US_HH5EzTmSSFSx5EKdGPNT9V"/>
+<div class="relative z-10 flex items-center justify-between w-full">
+<div>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface block">Smart Order Reserved</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">Locked price held for 09:42 mins</span>
+</div>
+<div class="flex items-center gap-1 px-2 py-1 rounded-md bg-surface-container-highest text-primary">
+<span class="material-symbols-outlined text-[14px]">lock_clock</span>
+<span class="font-label-mono-sm text-label-mono-sm font-medium">Auto-Fill</span>
+</div>
+</div>
+</div>
+<!-- Action Buttons Stack (Pinned to Bottom Container) -->
+<div class="pt-space-sm pb-space-lg space-y-space-sm">
+<!-- Primary Action -->
+<button class="w-full h-12 rounded-xl bg-primary text-on-primary font-headline-sm text-body-lg font-semibold flex items-center justify-center gap-2 shadow-md hover:bg-primary/95 active:scale-[0.98] transition-all">
+<span>Add Funds & Complete</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<!-- Secondary Action -->
+<button class="w-full h-12 rounded-xl bg-surface-container text-primary font-headline-sm text-body-md font-semibold flex items-center justify-center hover:bg-surface-container-high active:scale-[0.98] transition-all">
+        Adjust Investment Amount
+      </button>
+<!-- Tertiary Cancel Link -->
+<button class="w-full py-2.5 text-center text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm transition-colors block">
+        Cancel Order & Return to Market
+      </button>
+</div>
+</div>
+</div>
+<script>
+  // Micro-interaction for Copy VA functionality
+  const copyBtn = document.getElementById('copyVaBtn');
+  const copyLabel = document.getElementById('copyLabel');
+  if (copyBtn && copyLabel) {
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard?.writeText('8802192834921049').catch(() => {});
+      copyLabel.textContent = 'Copied!';
+      copyBtn.classList.add('bg-primary', 'text-on-primary');
+      copyBtn.classList.remove('bg-surface-container', 'text-primary');
+      setTimeout(() => {
+        copyLabel.textContent = 'Copy';
+        copyBtn.classList.remove('bg-primary', 'text-on-primary');
+        copyBtn.classList.add('bg-surface-container', 'text-primary');
+      }, 2000);
+    });
+  }
+</script></main></body></html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html><html class="h-full" lang="id"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100%;}body{overscroll-behavior-y:none;-webkit-font-smoothing:antialiased;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-primary-fixed":"#1b0063","tertiary-container":"#6959db","surface-container-lowest":"#ffffff","secondary-container":"#665dfa","surface-variant":"#e4dffd","tertiary-fixed-dim":"#c7bfff","on-secondary-fixed":"#100069","surface-tint":"#5d36ef","surface-container-high":"#eae5ff","error":"#ba1a1a","surface-container-low":"#f6f1ff","surface":"#fcf8ff","on-primary":"#ffffff","primary-fixed-dim":"#c9bfff","surface-dim":"#dcd6f4","on-primary-container":"#f4eeff","inverse-surface":"#302e44","background":"#fcf8ff","outline-variant":"#c9c4d9","on-background":"#1b192e","secondary-fixed":"#e3dfff","error-container":"#ffdad6","surface-container":"#f0ebff","on-secondary-container":"#fffbff","primary":"#5427e6","on-tertiary":"#ffffff","primary-container":"#6d4aff","surface-bright":"#fcf8ff","inverse-on-surface":"#f3eeff","on-error-container":"#93000a","outline":"#797588","on-secondary":"#ffffff","inverse-primary":"#c9bfff","on-surface":"#1b192e","tertiary-fixed":"#e4dfff","secondary":"#4c40e0","on-tertiary-fixed":"#170065","on-tertiary-container":"#f3eeff","surface-container-highest":"#e4dffd","on-primary-fixed-variant":"#4500d8","on-surface-variant":"#484556","primary-fixed":"#e5deff","on-tertiary-fixed-variant":"#422db2","on-secondary-fixed-variant":"#3522cb","secondary-fixed-dim":"#c3c0ff","on-error":"#ffffff","tertiary":"#513ec1"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xs":"0.25rem","space-lg":"1.5rem","space-sm":"0.5rem","gutter-mobile":"1rem","space-md":"1rem","margin-mobile":"1rem","gutter":"1.5rem","margin":"2rem","space-xl":"2rem"},"fontFamily":{"display":["Inter"],"body-sm":["Inter"],"label-mono-sm":["JetBrains Mono"],"headline-md":["Inter"],"headline-lg-mobile":["Inter"],"headline-sm":["Inter"],"body-md":["Inter"],"body-lg":["Inter"],"metric-headline":["Inter"],"headline-lg":["Inter"],"label-mono":["JetBrains Mono"]},"fontSize":{"display":["48px",{"lineHeight":"56px","letterSpacing":"-0.03em","fontWeight":"700"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"label-mono-sm":["10px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"500"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-lg-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"metric-headline":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.025em","fontWeight":"700"}],"label-mono":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col antialiased selection:bg-primary/20 selection:text-primary"><main class="flex-1 w-full bg-surface pt-safe pb-safe flex flex-col"><div class="flex flex-col w-full px-gutter-mobile py-space-md max-w-md mx-auto relative">
+<!-- Progress Header Component -->
+<div class="flex flex-col gap-space-xs mb-space-lg">
+<div class="flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-primary font-semibold tracking-wide uppercase">Langkah 2 dari 2</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant bg-surface-container-high px-space-sm py-0.5 rounded-full">Profil Investor</span>
+</div>
+<!-- Segmented Progress Bar -->
+<div class="grid grid-cols-2 gap-space-xs w-full h-1.5 rounded-full overflow-hidden mt-space-xs bg-surface-container">
+<div class="h-full bg-primary rounded-full"></div>
+<div class="h-full bg-primary rounded-full relative overflow-hidden">
+<div class="absolute inset-0 bg-white/20 animate-pulse"></div>
+</div>
+</div>
+<!-- Title & Subtitle -->
+<div class="mt-space-md">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Ceritakan tentang dirimu</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Ini membantu kami menyesuaikan instrumen investasi tokenized yang cocok untukmu.</p>
+</div>
+</div>
+<!-- Main Profile Form Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md mb-space-md">
+<!-- Field 1: Full Legal Name -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-wider flex items-center justify-between">
+<span class="">Nama Lengkap Sesuai KTP</span>
+<span class="material-symbols-outlined text-primary text-base" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</label>
+<div class="flex items-center bg-surface-container-low rounded-xl px-space-md h-12 transition-all focus-within:bg-surface-container-lowest focus-within:shadow-md">
+<span class="material-symbols-outlined text-outline mr-2 text-xl">badge</span>
+<input class="bg-transparent w-full text-on-surface font-body-md text-body-md focus:outline-none placeholder:text-outline" id="investor-name" placeholder="John Doe" type="text" value="Gregorio Hansel">
+</div>
+</div>
+<!-- Field 2: Nationality -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-wider">Kewarganegaraan</label>
+<div class="flex items-center justify-between bg-surface-container-low rounded-xl px-space-md h-12 transition-colors">
+<div class="flex items-center gap-2.5">
+<span class="text-xl leading-none">🇮🇩</span>
+<span class="font-body-md text-body-md text-on-surface font-medium">Indonesia</span>
+<span class="bg-primary-fixed text-on-primary-fixed font-label-mono-sm text-label-mono-sm px-2 py-0.5 rounded-full font-medium">WNI</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-lg">expand_more</span>
+</div>
+</div>
+<!-- Field 3: Investor Type -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-wider">Tipe Investor</label>
+<div class="grid grid-cols-2 gap-2" id="investor-type-group">
+<!-- Individual (Selected) -->
+<button class="investor-type-btn relative flex items-center gap-2.5 p-3 rounded-xl bg-surface-container text-left transition-all shadow-sm" data-type="individual" type="button">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary shrink-0">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md font-semibold text-primary">Individu</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Ritel mandiri</span>
+</div>
+</button>
+<!-- Institutional -->
+<button class="investor-type-btn relative flex items-center gap-2.5 p-3 rounded-xl bg-surface-container-low text-left opacity-75 transition-all" data-type="institutional" type="button">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-outline shrink-0">
+<span class="material-symbols-outlined text-lg">domain</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md font-medium text-on-surface">Korporasi</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Institusi / PT</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Field 4: Risk Profile Cards -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-wider">Profil Risiko Pasar</label>
+<span class="font-label-mono-sm text-label-mono-sm text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">tune</span> Personalisasi
+        </span>
+</div>
+<div class="flex flex-col gap-2.5" id="risk-profiles-group">
+<!-- Conservative -->
+<div class="risk-card relative flex items-start gap-3 p-3.5 rounded-xl bg-surface-container-low cursor-pointer transition-all active:scale-[0.99]" data-risk="conservative">
+<div class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-outline shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-lg">shield</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Konservatif</span>
+<span class="font-label-mono-sm text-label-mono-sm px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant">Rendah</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-snug">Volatilitas mini, fokus dividen stabil dari underlying aset riil.</p>
+</div>
+<div class="radio-indicator w-5 h-5 rounded-full bg-surface-container-highest flex items-center justify-center mt-1"></div>
+</div>
+<!-- Moderate (Selected) -->
+<div class="risk-card relative flex items-start gap-3 p-3.5 rounded-xl bg-primary-container/10 cursor-pointer transition-all active:scale-[0.99] shadow-sm" data-risk="moderate">
+<div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary shrink-0 mt-0.5 shadow-sm">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">balance</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md font-bold text-primary">Moderat</span>
+<span class="font-label-mono-sm text-label-mono-sm px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-medium">Rekomendasi</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-snug">Kombinasi imbal hasil seimbang &amp; pertumbuhan ekuitas tokenized.</p>
+</div>
+<div class="radio-indicator w-5 h-5 rounded-full bg-primary flex items-center justify-center mt-1 text-on-primary">
+<span class="material-symbols-outlined text-xs font-bold">check</span>
+</div>
+</div>
+<!-- Aggressive -->
+<div class="risk-card relative flex items-start gap-3 p-3.5 rounded-xl bg-surface-container-low cursor-pointer transition-all active:scale-[0.99]" data-risk="aggressive">
+<div class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-outline shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-lg">trending_up</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Agresif</span>
+<span class="font-label-mono-sm text-label-mono-sm px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant">Tinggi</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-snug">Apresiasi modal maksimal dengan eksposur proyek high-growth.</p>
+</div>
+<div class="radio-indicator w-5 h-5 rounded-full bg-surface-container-highest flex items-center justify-center mt-1"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Verification Card -->
+<div class="bg-surface-container rounded-xl p-space-md flex items-center gap-space-md shadow-sm mb-space-lg relative overflow-hidden">
+<!-- Ambient badge glow overlay -->
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-primary/10 rounded-full blur-xl pointer-events-none"></div>
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-on-primary shrink-0 shadow-md">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<h4 class="font-headline-sm text-headline-sm text-on-surface leading-snug">Profil Siap</h4>
+<span class="inline-flex items-center gap-1 bg-surface-container-lowest text-primary font-label-mono-sm text-label-mono-sm px-2 py-0.5 rounded-full shadow-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container animate-ping"></span>
+          KYC Ready
+        </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+        Profil investor Anda telah terkonfigurasi untuk tokenisasi aset.
+      </p>
+<!-- Micro Ledger Hash Pill -->
+<div class="flex items-center gap-1.5 mt-2 bg-surface-container-lowest/80 px-2 py-1 rounded-lg w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0"></span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant font-medium truncate">
+          Verified Investor • KYC Simulated (0x71C...4f9A)
+        </span>
+</div>
+</div>
+</div>
+<!-- Primary Action Container -->
+<div class="w-full flex flex-col gap-space-sm pb-space-sm">
+<button class="w-full h-12 bg-primary hover:bg-secondary active:scale-[0.98] text-on-primary font-body-md text-body-md font-semibold rounded-xl flex items-center justify-center gap-2 shadow-md transition-all" id="submit-btn" type="button">
+<span class="">Lanjutkan</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+<p class="font-body-sm text-body-sm text-center text-outline">
+      Data Anda dilindungi enkripsi terdesentralisasi &amp; kepatuhan regulasi OJK / Bappebti.
+    </p>
+</div>
+</div>
+<script>
+  // Interactive micro-interaction for Risk Profile selection
+  const riskCards = document.querySelectorAll('.risk-card');
+  riskCards.forEach(card => {
+    card.addEventListener('click', () => {
+      riskCards.forEach(c => {
+        c.classList.remove('bg-primary-container/10', 'shadow-sm');
+        c.classList.add('bg-surface-container-low');
+        const iconContainer = c.querySelector('.w-9');
+        iconContainer.className = 'w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-outline shrink-0 mt-0.5';
+        const title = c.querySelector('span.font-body-md');
+        title.classList.remove('text-primary', 'font-bold');
+        title.classList.add('text-on-surface', 'font-semibold');
+        const badge = c.querySelector('span.font-label-mono-sm');
+        badge.className = 'font-label-mono-sm text-label-mono-sm px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant';
+        badge.textContent = c.dataset.risk === 'conservative' ? 'Rendah' : 'Tinggi';
+        const indicator = c.querySelector('.radio-indicator');
+        indicator.className = 'radio-indicator w-5 h-5 rounded-full bg-surface-container-highest flex items-center justify-center mt-1';
+        indicator.innerHTML = '';
+      });
+
+      // Highlight selected
+      card.classList.remove('bg-surface-container-low');
+      card.classList.add('bg-primary-container/10', 'shadow-sm');
+      const iconContainer = card.querySelector('.w-9');
+      iconContainer.className = 'w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary shrink-0 mt-0.5 shadow-sm';
+      const title = card.querySelector('span.font-body-md');
+      title.classList.remove('text-on-surface');
+      title.classList.add('text-primary', 'font-bold');
+      const badge = card.querySelector('span.font-label-mono-sm');
+      badge.className = 'font-label-mono-sm text-label-mono-sm px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-medium';
+      badge.textContent = 'Pilihanmu';
+      const indicator = card.querySelector('.radio-indicator');
+      indicator.className = 'radio-indicator w-5 h-5 rounded-full bg-primary flex items-center justify-center mt-1 text-on-primary';
+      indicator.innerHTML = '<span class="material-symbols-outlined text-xs font-bold">check</span>';
+    });
+  });
+
+  // Investor Type toggle micro-interaction
+  const typeBtns = document.querySelectorAll('.investor-type-btn');
+  typeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      typeBtns.forEach(b => {
+        b.className = 'investor-type-btn relative flex items-center gap-2.5 p-3 rounded-xl bg-surface-container-low text-left opacity-75 transition-all';
+        const iconBox = b.querySelector('.w-8');
+        iconBox.className = 'w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-outline shrink-0';
+        const label = b.querySelector('span.font-body-md');
+        label.className = 'font-body-md text-body-md font-medium text-on-surface';
+      });
+      btn.className = 'investor-type-btn relative flex items-center gap-2.5 p-3 rounded-xl bg-surface-container text-left transition-all shadow-sm';
+      const activeIconBox = btn.querySelector('.w-8');
+      activeIconBox.className = 'w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary shrink-0';
+      const activeLabel = btn.querySelector('span.font-body-md');
+      activeLabel.className = 'font-body-md text-body-md font-semibold text-primary';
+    });
+  });
+
+  // Submit bounce micro-feedback
+  const submitBtn = document.getElementById('submit-btn');
+  submitBtn.addEventListener('click', () => {
+    submitBtn.classList.add('scale-95');
+    setTimeout(() => {
+      submitBtn.classList.remove('scale-95');
+    }, 150);
+  });
+</script></main>
+
+</body></html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-variant": "#e4dffd", "inverse-surface": "#302e44", "surface-container-low": "#f6f1ff", "primary-fixed": "#e5deff", "surface-bright": "#fcf8ff", "on-secondary-container": "#fffbff", "surface-container-high": "#eae5ff", "surface-container-highest": "#e4dffd", "inverse-on-surface": "#f3eeff", "surface-container": "#f0ebff", "primary-fixed-dim": "#c9bfff", "primary-container": "#6d4aff", "tertiary-container": "#6959db", "on-background": "#1b192e", "on-tertiary-fixed": "#170065", "on-secondary-fixed": "#100069", "surface-tint": "#5d36ef", "background": "#fcf8ff", "primary": "#5427e6", "on-primary-fixed": "#1b0063", "secondary-fixed": "#e3dfff", "outline-variant": "#c9c4d9", "surface-container-lowest": "#ffffff", "on-tertiary-fixed-variant": "#422db2", "on-surface-variant": "#484556", "on-tertiary-container": "#f3eeff", "on-error-container": "#93000a", "outline": "#797588", "secondary": "#4c40e0", "surface-dim": "#dcd6f4", "on-secondary": "#ffffff", "inverse-primary": "#c9bfff", "on-secondary-fixed-variant": "#3522cb", "on-primary-container": "#f4eeff", "on-primary-fixed-variant": "#4500d8", "error-container": "#ffdad6", "on-surface": "#1b192e", "tertiary": "#513ec1", "surface": "#fcf8ff", "error": "#ba1a1a", "secondary-fixed-dim": "#c3c0ff", "secondary-container": "#665dfa", "on-primary": "#ffffff", "tertiary-fixed": "#e4dfff", "on-error": "#ffffff", "tertiary-fixed-dim": "#c7bfff", "on-tertiary": "#ffffff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-md": "1rem", "space-xl": "2rem", "gutter": "1.5rem", "space-lg": "1.5rem", "gutter-mobile": "1rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "margin": "2rem", "margin-mobile": "1rem" }, fontFamily: { "headline-md": ["Inter"], "body-md": ["Inter"], "label-mono-sm": ["JetBrains Mono"], "metric-headline": ["Inter"], "headline-lg-mobile": ["Inter"], "headline-lg": ["Inter"], "display": ["Inter"], "headline-sm": ["Inter"], "body-sm": ["Inter"], "body-lg": ["Inter"], "label-mono": ["JetBrains Mono"] }, fontSize: { "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}], "label-mono-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500"}], "metric-headline": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "700"}], "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "700"}], "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}], "label-mono": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background font-body-md text-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)] pt-safe"><div class="h-16 px-gutter-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs"><button class="w-11 h-11 flex items-center justify-center text-on-surface rounded-full hover:bg-surface-container transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="Brand logo. - Primary color: #6d4aff
+- Font: inter
+- Mode: light
+- Roundness: rounded-md
+" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1XFtDewcR2zDWIVXVmJ7eBUZ6jxU39hKEkgN20t0J3o5mKKHmzQyEktAnOVKUA0eho3h01Rj_DR47GHPzLwd1pyiBFWKc_RmMJOcpFz0oFCZP2PeBJ8gK2BFgyqDvR5rZFX58jD3x7MPvI426sOPLaZoa7HUlNEZesoqlA9NCpOQS-krEHjmZede4444OOmAaOedInQ5ZpZfAJKpYJ4OLvmK-jLOT461KhmSlwi2jeEiM5l3Hh_ysHLtYs"/><h1 class="font-headline-sm text-headline-sm font-semibold text-on-surface truncate ml-1">Asset Details</h1></div><div class="flex items-center gap-space-xs"><button class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface rounded-full transition-colors"><span class="material-symbols-outlined text-[22px]">share</span></button><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1Vz_xAhj_TabLZojqYy-SIaCdXJ2gfgrDfBg2y_JnmEhS31f_1ADglJHJORm4lZoqaCKkvSIqFFdX9iZfrnI0C4ISGNUR05Ws72VkjSrWvJhUav-uQIucFkFshVIhMEjVid9zrsnWMdxV4GyeQvmXn45R7gK6xgQ8Ts_zqCfVox9n2C4mDi8htrsAUBBoEQXV9RnhZB-dQ2H5HDnslrQohVOO9BudnO3Z7KEqM0oH9SNwGjyKfuXG0zwA"/></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-background"><div class="flex flex-col w-full pb-28">
+<!-- Stock Quick Context & Action Bar -->
+<div class="px-gutter-mobile pt-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-[18px]">account_balance</span>
+</span>
+<span class="font-label-mono text-label-mono font-medium text-primary tracking-wide">IDX : BBCA</span>
+<span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-mono-sm text-label-mono-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-[#16a34a] animate-pulse"></span> RWA Live
+      </span>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all" id="favoriteBtn" onclick="toggleFavorite()">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant" id="favoriteIcon">star</span>
+</button>
+<button class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px]">notifications_none</span>
+</button>
+</div>
+</div>
+<!-- Title & Price Block -->
+<div class="px-gutter-mobile mt-space-sm">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">Bank Central Asia</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">PT Bank Central Asia Tbk • Tokenized Fractional Equity</p>
+</div>
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center p-1.5 shadow-sm">
+<img class="w-full h-full object-contain rounded-lg" data-alt="Official Bank Central Asia geometric minimal bank logo monogram in deep cobalt indigo and clean white, flat vector fintech style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMM4L3UM-9MVfK94M7Wn80jRVsUikoJt5-ciqd9DIMC0EPeIq83qYUrU-nCvlzwyjuQ82gFBBLrUbMQ_bWGtU5wwZXnmkQt72CHAtYpsspdQUYPxfdk6CVZfUk-FDYNL4OL1yFBxI-BleAaUvSvtXKAQRkob65wFg9PbqB7x8Yq_ftqrYGpZFTXiy7ug4H4cAJaO8y-txWYkIV9qCXbj_jhLdkGw51sq8VIa-Jt3iDCCYihg753d5y"/>
+</div>
+</div>
+<!-- Valuation Metric Display -->
+<div class="mt-space-md flex items-baseline gap-space-sm flex-wrap">
+<span class="font-metric-headline text-metric-headline font-bold text-on-surface tracking-tight">Rp 8.750</span>
+<span class="inline-flex items-center gap-0.5 px-space-xs py-0.5 rounded-full bg-[#16a34a]/10 text-[#16a34a] font-label-mono text-label-mono font-medium">
+<span class="material-symbols-outlined text-[14px]">arrow_drop_up</span>
+        +Rp 105 (+1.24%)
+      </span>
+<span class="font-body-sm text-body-sm text-outline">Hari ini</span>
+</div>
+</div>
+<!-- Interactive Area Chart Section -->
+<div class="mt-space-md px-gutter-mobile">
+<div class="w-full bg-surface-container-lowest rounded-2xl p-space-md shadow-sm relative overflow-hidden">
+<!-- Chart Meta Header -->
+<div class="flex items-center justify-between mb-space-xs">
+<div class="flex items-center gap-1.5">
+<span class="font-label-mono-sm text-label-mono-sm uppercase text-outline">Harga Real-Time</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+</div>
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant font-medium">
+          Vol 24 Jam: <span class="text-on-surface font-semibold">Rp 34,2 M</span>
+</div>
+</div>
+<!-- Vector Sparkline Graph -->
+<div class="relative w-full h-44 flex items-end pt-2">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 320 140">
+<defs>
+<lineargradient id="bbcaGlow" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#6d4aff" stop-opacity="0.32"></stop>
+<stop offset="60%" stop-color="#6d4aff" stop-opacity="0.08"></stop>
+<stop offset="100%" stop-color="#6d4aff" stop-opacity="0.0"></stop>
+</lineargradient>
+<lineargradient id="lineStroke" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#8b7cff"></stop>
+<stop offset="60%" stop-color="#6d4aff"></stop>
+<stop offset="100%" stop-color="#5427e6"></stop>
+</lineargradient>
+</defs>
+<!-- Horizontal Reference Guides -->
+<line stroke="#f0ebff" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="320" y1="20" y2="20"></line>
+<line stroke="#f0ebff" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="320" y1="70" y2="70"></line>
+<line stroke="#f0ebff" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="320" y1="120" y2="120"></line>
+<!-- Filled Graph Area -->
+<path d="M 0 115 
+                   C 35 110, 50 95, 80 92 
+                   C 115 88, 130 112, 160 82 
+                   C 190 52, 210 74, 240 45 
+                   C 265 22, 285 35, 320 14 
+                   L 320 140 L 0 140 Z" fill="url(#bbcaGlow)"></path>
+<!-- Main Value Curve -->
+<path d="M 0 115 
+                   C 35 110, 50 95, 80 92 
+                   C 115 88, 130 112, 160 82 
+                   C 190 52, 210 74, 240 45 
+                   C 265 22, 285 35, 320 14" fill="none" stroke="url(#lineStroke)" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Crosshair Vertical Guideline -->
+<line stroke="#6d4aff" stroke-dasharray="2 2" stroke-opacity="0.6" stroke-width="1.5" x1="320" x2="320" y1="14" y2="135"></line>
+<!-- Active Valuation Beacon Point -->
+<circle class="animate-ping" cx="320" cy="14" fill="#6d4aff" fill-opacity="0.25" r="6"></circle>
+<circle cx="320" cy="14" fill="#6d4aff" r="4.5"></circle>
+<circle cx="320" cy="14" fill="#ffffff" r="2"></circle>
+</svg>
+<!-- Dynamic Tooltip Marker -->
+<div class="absolute top-2 right-1 flex flex-col items-end pointer-events-none">
+<div class="px-2 py-1 rounded-md bg-inverse-surface text-inverse-on-surface shadow-md flex flex-col items-end">
+<span class="font-label-mono text-[11px] font-semibold tracking-tight">Rp 8.750</span>
+<span class="font-body-sm text-[9px] text-surface-variant opacity-80">Sesi 2 Ditutup</span>
+</div>
+</div>
+</div>
+<!-- Time Interval Selection Tabs -->
+<div class="mt-space-md grid grid-cols-5 gap-1 p-1 bg-surface-container-low rounded-xl">
+<button class="time-tab py-1.5 text-center font-label-mono text-label-mono font-medium rounded-lg text-on-surface-variant hover:text-on-surface transition-all" onclick="selectRange(this)">1D</button>
+<button class="time-tab py-1.5 text-center font-label-mono text-label-mono font-medium rounded-lg text-on-surface-variant hover:text-on-surface transition-all" onclick="selectRange(this)">1W</button>
+<button class="time-tab py-1.5 text-center font-label-mono text-label-mono font-semibold rounded-lg bg-primary-container text-on-primary-container shadow-sm transition-all" onclick="selectRange(this)">1M</button>
+<button class="time-tab py-1.5 text-center font-label-mono text-label-mono font-medium rounded-lg text-on-surface-variant hover:text-on-surface transition-all" onclick="selectRange(this)">6M</button>
+<button class="time-tab py-1.5 text-center font-label-mono text-label-mono font-medium rounded-lg text-on-surface-variant hover:text-on-surface transition-all" onclick="selectRange(this)">1Y</button>
+</div>
+</div>
+</div>
+<!-- "Your Position" Card -->
+<div class="mt-space-md px-gutter-mobile">
+<div class="w-full bg-surface-container-lowest rounded-2xl p-space-md shadow-sm relative overflow-hidden">
+<!-- Glow ambient decorative backdrop -->
+<div class="absolute -right-10 -bottom-10 w-36 h-36 rounded-full bg-primary/5 blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between pb-space-sm mb-space-sm border-b border-surface-container-high">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-body-lg font-bold text-on-surface">Posisi Portofolio Anda</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Kepemilikan Saham Fraksional</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-mono-sm text-label-mono-sm font-semibold">Tier Ritel</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm pt-1">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Unit Dimiliki</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-label-mono text-body-lg font-bold text-on-surface">0.35</span>
+<span class="font-body-sm text-body-sm text-primary font-medium">Token</span>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-outline mt-0.5">≈ Rp 3.850.000</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Harga Beli Rata-rata</span>
+<span class="font-label-mono text-body-lg font-bold text-on-surface mt-0.5">Rp 8.400</span>
+<span class="font-label-mono-sm text-label-mono-sm text-outline mt-0.5">Per Token BBCA</span>
+</div>
+<div class="col-span-2 mt-space-xs p-space-sm rounded-xl bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-[#16a34a]">trending_up</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Total Imbal Hasil (Gain)</span>
+</div>
+<div class="font-label-mono text-body-md font-bold text-[#16a34a]">
+            +Rp 122.500 <span class="font-body-sm font-medium">(+4.12%)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Token Information Section -->
+<div class="mt-space-md px-gutter-mobile">
+<div class="w-full bg-surface-container-lowest rounded-2xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<h3 class="font-headline-sm text-body-lg font-bold text-on-surface">Spesifikasi Token Fraksional</h3>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">info</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<!-- Item 1 -->
+<div class="p-space-sm rounded-xl bg-surface-container-low">
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Harga Patokan Token</span>
+<span class="font-label-mono text-body-md font-bold text-on-surface mt-1 block">Rp 8.750</span>
+<span class="font-body-sm text-[10px] text-outline mt-0.5 block">1:1 Pasar Reguler IDX</span>
+</div>
+<!-- Item 2 -->
+<div class="p-space-sm rounded-xl bg-surface-container-low">
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Sisa Alokasi Stokenize</span>
+<span class="font-label-mono text-body-md font-bold text-primary mt-1 block">999.999,65</span>
+<span class="font-body-sm text-[10px] text-outline mt-0.5 block">Token Terverifikasi</span>
+</div>
+<!-- Item 3 -->
+<div class="p-space-sm rounded-xl bg-surface-container-low">
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Rasio Tokenisasi</span>
+<span class="font-label-mono text-body-md font-bold text-on-surface mt-1 block">1 Token = 1 Lembar</span>
+<span class="font-body-sm text-[10px] text-outline mt-0.5 block">Saham Seri A BBCA</span>
+</div>
+<!-- Item 4 -->
+<div class="p-space-sm rounded-xl bg-surface-container-low">
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Kustodian Jaminan</span>
+<span class="font-label-mono text-body-md font-bold text-on-surface mt-1 block">KSEI Vault</span>
+<span class="font-body-sm text-[10px] text-[#16a34a] font-medium mt-0.5 block">• Kustodian Sentral Efek</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Ownership Transparency Section (Key Product Differentiator) -->
+<div class="mt-space-md px-gutter-mobile">
+<div class="w-full bg-surface-container-lowest rounded-2xl p-space-md shadow-sm relative overflow-hidden">
+<!-- Section Header -->
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">verified_user</span>
+<h3 class="font-headline-sm text-body-lg font-bold text-on-surface">Transparansi Kepemilikan</h3>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-variant text-on-tertiary-fixed-variant font-label-mono-sm text-label-mono-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Audited On-Chain
+        </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+        Struktur distribusi hak suara dan token atas saham fisik yang dijaminkan pada smart contract Stokenize RWA.
+      </p>
+<!-- Horizontal Stacked Progress Bar -->
+<div class="w-full h-3 rounded-full bg-surface-container-high overflow-hidden flex gap-0.5 p-0.5">
+<div class="h-full rounded-l-full bg-primary-container" style="width: 86.7%" title="Public Stokenize Pool: 86.7%"></div>
+<div class="h-full bg-[#8b7cff]" style="width: 8.2%" title="Institutional Holder A: 8.2%"></div>
+<div class="h-full rounded-r-full bg-[#c9bfff]" style="width: 5.1%" title="Retail Reserve B: 5.1%"></div>
+</div>
+<!-- Segment Legends -->
+<div class="mt-space-sm space-y-2">
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="text-on-surface font-medium">Public Stokenize Pool</span>
+</div>
+<span class="font-label-mono font-semibold text-on-surface">86.7%</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#8b7cff]"></span>
+<span class="text-on-surface font-medium">Institutional Holder A</span>
+</div>
+<span class="font-label-mono font-semibold text-on-surface">8.2%</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#c9bfff]"></span>
+<span class="text-on-surface font-medium">Retail Reserve B</span>
+</div>
+<span class="font-label-mono font-semibold text-on-surface">5.1%</span>
+</div>
+</div>
+<!-- Proof of Reserve Pill & Link Button -->
+<div class="mt-space-md pt-space-sm border-t border-surface-container-high flex flex-col gap-2">
+<div class="flex items-center justify-between bg-surface-container-low px-space-sm py-1.5 rounded-xl">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[14px] text-outline">token</span>
+<span class="font-label-mono-sm text-label-mono-sm text-outline truncate">Kontrak: 0x71C9...4f9ABBCA</span>
+</div>
+<button class="text-primary hover:text-on-tertiary-fixed-variant text-[12px] flex items-center gap-0.5" onclick="copyContractHash()">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+<span class="font-label-mono-sm text-[10px]" id="copyText">Salin</span>
+</button>
+</div>
+<a class="w-full py-2 flex items-center justify-center gap-1 text-primary hover:text-on-tertiary-fixed-variant font-headline-sm text-body-md font-semibold group transition-all" href="#ledger">
+<span>Lihat Buku Besar Kepemilikan Publik</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Company Information Card -->
+<div class="mt-space-md px-gutter-mobile">
+<div class="w-full bg-surface-container-lowest rounded-2xl p-space-md shadow-sm">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm border-b border-surface-container-high">
+<div>
+<h3 class="font-headline-sm text-body-lg font-bold text-on-surface">Profil Emiten Fundamental</h3>
+<p class="font-body-sm text-body-sm text-outline">PT Bank Central Asia Tbk</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-mono-sm text-label-mono-sm font-semibold">LQ45</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm mb-space-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-outline">Sektor Industri</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface mt-0.5">Keuangan &amp; Perbankan</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-outline">Kapitalisasi Pasar</span>
+<span class="font-label-mono text-body-md font-bold text-on-surface mt-0.5">Rp 1.078,5 T</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-outline">Dividen Yield (Est.)</span>
+<span class="font-label-mono text-body-md font-semibold text-[#16a34a] mt-0.5">3.12% / thn</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-outline">P/E Ratio</span>
+<span class="font-label-mono text-body-md font-semibold text-on-surface mt-0.5">22.4x</span>
+</div>
+</div>
+<div class="rounded-xl bg-surface-container-low p-space-sm">
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          Bank Central Asia (BCA) adalah institusi perbankan swasta terbesar di Indonesia dengan keunggulan transaksi digital, dana murah (CASA) kokoh, dan rasio kredit macet (NPL) terendah di kelasnya. Aset underlying tersimpan dengan pengawasan kustodian resmi.
+        </p>
+</div>
+</div>
+</div>
+<!-- Investment Safety Notice -->
+<div class="mt-space-md px-gutter-mobile">
+<div class="p-space-sm rounded-xl bg-surface-container-high/60 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">security</span>
+<p class="font-body-sm text-[11px] text-on-surface-variant leading-tight">
+        Seluruh token fraksional memiliki hak dividen proporsional dan didukung bukti saham asli 1:1. Terdaftar dan diawasi di bawah kerangka sandbox aset digital OJK.
+      </p>
+</div>
+</div>
+<!-- Bottom Floating CTA Dock Bar -->
+<div class="fixed bottom-0 inset-x-0 z-40 bg-surface/90 backdrop-blur-xl border-t border-surface-container-high shadow-lg px-gutter-mobile py-space-sm pb-safe">
+<div class="flex items-center gap-space-sm max-w-lg mx-auto">
+<!-- Direct Sell / Rebalance compact secondary trigger -->
+<button class="h-12 px-4 rounded-xl bg-surface-container-lowest text-primary font-headline-sm text-body-md font-semibold border border-primary/20 hover:bg-surface-container active:scale-95 transition-all flex items-center justify-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+<span>Jual</span>
+</button>
+<!-- Primary Fractional Buy Action -->
+<button class="flex-1 h-12 rounded-xl bg-primary-container hover:bg-primary text-on-primary-container font-headline-sm text-body-lg font-bold shadow-md hover:shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2" onclick="handleFractionalBuy()">
+<span>Beli Token Fraksional</span>
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  function selectRange(button) {
+    document.querySelectorAll('.time-tab').forEach(tab => {
+      tab.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-semibold', 'shadow-sm');
+      tab.classList.add('text-on-surface-variant', 'font-medium');
+    });
+    button.classList.add('bg-primary-container', 'text-on-primary-container', 'font-semibold', 'shadow-sm');
+    button.classList.remove('text-on-surface-variant', 'font-medium');
+  }
+
+  function toggleFavorite() {
+    const icon = document.getElementById('favoriteIcon');
+    const isFavorited = icon.style.fontVariationSettings.includes("'FILL' 1");
+    if (isFavorited) {
+      icon.style.fontVariationSettings = "'FILL' 0";
+      icon.classList.remove('text-primary');
+      icon.classList.add('text-on-surface-variant');
+    } else {
+      icon.style.fontVariationSettings = "'FILL' 1";
+      icon.classList.remove('text-on-surface-variant');
+      icon.classList.add('text-primary');
+    }
+  }
+
+  function copyContractHash() {
+    const copyLabel = document.getElementById('copyText');
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText("0x71C92810482BCA8934278F9A");
+    }
+    copyLabel.innerText = "Tersalin!";
+    setTimeout(() => {
+      copyLabel.innerText = "Salin";
+    }, 2000);
+  }
+
+  function handleFractionalBuy() {
+    // Micro feedback indicator on purchase press
+    const originalText = "Beli Token Fraksional";
+    const btn = event.currentTarget;
+    btn.classList.add('opacity-90');
+    setTimeout(() => {
+      btn.classList.remove('opacity-90');
+    }, 200);
+  }
+</script></main></body></html>

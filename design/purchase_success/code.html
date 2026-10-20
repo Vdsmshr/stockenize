@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_blank" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container-lowest": "#ffffff", "secondary-fixed-dim": "#c3c0ff", "on-primary-fixed-variant": "#4500d8", "on-surface-variant": "#484556", "on-error": "#ffffff", "secondary": "#4c40e0", "surface-container": "#f0ebff", "surface-dim": "#dcd6f4", "on-primary-fixed": "#1b0063", "tertiary-container": "#6959db", "primary-fixed-dim": "#c9bfff", "outline-variant": "#c9c4d9", "surface-tint": "#5d36ef", "surface-container-low": "#f6f1ff", "on-primary-container": "#f4eeff", "surface-container-highest": "#e4dffd", "on-primary": "#ffffff", "on-error-container": "#93000a", "on-tertiary-fixed-variant": "#422db2", "on-secondary-fixed-variant": "#3522cb", "secondary-container": "#665dfa", "surface-container-high": "#eae5ff", "secondary-fixed": "#e3dfff", "error-container": "#ffdad6", "surface-variant": "#e4dffd", "on-secondary": "#ffffff", "on-secondary-fixed": "#100069", "background": "#fcf8ff", "tertiary-fixed": "#e4dfff", "primary-fixed": "#e5deff", "surface-bright": "#fcf8ff", "on-surface": "#1b192e", "primary-container": "#6d4aff", "on-tertiary-container": "#f3eeff", "error": "#ba1a1a", "on-secondary-container": "#fffbff", "tertiary-fixed-dim": "#c7bfff", "tertiary": "#513ec1", "inverse-on-surface": "#f3eeff", "primary": "#5427e6", "outline": "#797588", "surface": "#fcf8ff", "on-background": "#1b192e", "on-tertiary": "#ffffff", "inverse-primary": "#c9bfff", "on-tertiary-fixed": "#170065", "inverse-surface": "#302e44" }, spacing: { "space-sm": "0.5rem", "margin-mobile": "1rem", "gutter-mobile": "1rem", "gutter": "1.5rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "margin": "2rem", "space-xl": "2rem", "space-md": "1rem" }, fontFamily: { "display": ["Inter"], "label-mono": ["JetBrains Mono"], "body-lg": ["Inter"], "headline-lg": ["Inter"], "headline-sm": ["Inter"], "metric-headline": ["Inter"], "headline-md": ["Inter"], "body-sm": ["Inter"], "body-md": ["Inter"], "headline-lg-mobile": ["Inter"], "label-mono-sm": ["JetBrains Mono"] }, fontSize: { "display": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "label-mono": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "700" }], "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "metric-headline": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-mono-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#fcf8ff;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased pt-safe pb-safe min-h-screen flex flex-col"><main class="flex flex-col relative w-full flex-grow bg-surface"><div class="flex flex-col w-full px-margin-mobile pb-space-xl relative overflow-hidden">
+<!-- Subtle ambient celebratory backdrop elements -->
+<div class="absolute -top-16 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-gradient-to-b from-primary/10 via-primary-container/5 to-transparent blur-3xl pointer-events-none -z-10"></div>
+<!-- Canvas Confetti Container for Delight Interaction -->
+<canvas class="absolute inset-0 pointer-events-none z-30 w-full h-full" id="confettiCanvas"></canvas>
+<!-- 1. Top Status Verification Banner -->
+<div class="flex items-center justify-center gap-space-xs py-space-xs px-space-md mx-auto rounded-full bg-surface-container-high shadow-sm mb-space-lg">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant font-medium tracking-wide">
+      Transaction Confirmed · Block #481,294
+    </span>
+<span class="material-symbols-outlined text-sm text-secondary leading-none">verified</span>
+</div>
+<!-- 2. Hero Celebration Area -->
+<div class="flex flex-col items-center text-center mb-space-lg">
+<!-- Concentric Soft Glowing Success Ring Badge -->
+<div class="relative flex items-center justify-center w-28 h-28 my-space-xs">
+<div class="absolute inset-0 rounded-full bg-primary-container/10 animate-ping opacity-60 scale-105"></div>
+<div class="absolute inset-1 rounded-full bg-gradient-to-tr from-surface-container-highest via-surface-container to-surface-container-low shadow-sm"></div>
+<div class="absolute inset-3 rounded-full bg-surface-container-high flex items-center justify-center"></div>
+<!-- Primary Icon Core -->
+<div class="relative flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-tr from-primary to-primary-container text-on-primary shadow-lg transform transition-transform active:scale-95 duration-200">
+<span class="material-symbols-outlined text-3xl font-bold">check</span>
+</div>
+<!-- Playful Floating Sparkle Badges -->
+<div class="absolute -top-1 right-2 bg-surface-container-lowest text-primary p-1 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-xs block" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="absolute bottom-1 -left-1 bg-surface-container-lowest text-secondary p-1 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-xs block" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<!-- Title and Explanation -->
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mt-space-sm tracking-tight">
+      Purchase Successful!
+    </h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs max-w-xs leading-relaxed">
+      Your BBCA fractional equity token has been minted and secured in your vault.
+    </p>
+</div>
+<!-- 3. Asset Highlight Card -->
+<div class="relative bg-surface-container-lowest rounded-xl p-space-md shadow-sm mb-space-md overflow-hidden">
+<div class="absolute -right-8 -bottom-8 w-28 h-28 rounded-full bg-primary-fixed/30 pointer-events-none"></div>
+<div class="flex flex-col items-center text-center relative z-10">
+<div class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-surface-container text-on-primary-fixed font-body-sm text-body-sm font-medium mb-space-xs">
+<span class="material-symbols-outlined text-xs text-primary" style="font-variation-settings: 'FILL' 1;">pie_chart</span>
+<span>You now own</span>
+</div>
+<div class="font-metric-headline text-metric-headline text-primary tracking-tight font-extrabold my-0.5">
+        0.0114 BBCA
+      </div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        ≈ Rp 100.000 value at spot price Rp 8.750
+      </p>
+</div>
+</div>
+<!-- 4. Detailed Transaction Receipt Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm mb-space-md flex flex-col gap-space-sm">
+<!-- Card Header with Issuer Identity -->
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center p-1.5 shadow-sm">
+<img class="w-full h-full object-contain rounded-full" data-alt="Official Bank Central Asia geometric blue and white bank crest logo inside a crisp rounded container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJIXDgRJRdTqH9ilgNd6Y0XfqAztFvvq11Lhk4c2QLRB9jca-5GBZAHizcj3IL13FWH03aUmVQ2jKgzLSJ9qtXag3gjTD08dOIBJeMk6gK3uqHGNS9wo6lXiZiUGkOprP0pYRTImuiSQHqnQZ8qu5sbntEzcvrkeLwvliirOLp2VJYGLRAJrVoqLJriv9C1FkYM3CrwsnSb_2u0K2bjxxP2nIvtMvQcx3plEzMf89EPMAYslEdlCtL"/>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-tight">Bank Central Asia</span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">IDX: BBCA · Tokenized Equity</span>
+</div>
+</div>
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container text-primary font-body-sm text-body-sm font-semibold tracking-tight">
+        Fractional RWA
+      </span>
+</div>
+<!-- Receipt Details Table Structure (Zero Borders, Clean Surface Contrasts) -->
+<div class="flex flex-col gap-2 pt-space-xs font-body-md text-body-md">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span>Invested Capital</span>
+<span class="font-label-mono text-label-mono text-on-surface font-medium">Rp 100.000</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span>Token Allocation</span>
+<span class="font-label-mono text-label-mono text-on-surface font-medium">0.0114 BBCA</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span>Execution Price</span>
+<span class="font-label-mono text-label-mono text-on-surface font-medium">Rp 8.750 / token</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span>Transaction Fee</span>
+<span class="font-label-mono text-label-mono text-on-surface font-medium">Rp 500 (0.5%)</span>
+</div>
+<!-- Soft Surface Spacer Separation -->
+<div class="h-0.5 w-full bg-surface-container my-1"></div>
+<div class="flex justify-between items-center text-on-surface font-semibold">
+<span class="font-headline-sm text-headline-sm">Total Debited</span>
+<span class="font-label-mono text-label-mono text-primary text-base font-bold">Rp 100.500</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span>Settlement Source</span>
+<span class="flex items-center gap-1 text-on-surface font-medium">
+<span class="material-symbols-outlined text-sm text-secondary">account_balance_wallet</span>
+          Stockenize Cash Wallet
+        </span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant pt-1">
+<span>Settlement Status</span>
+<div class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-surface-container-high text-on-surface font-body-sm text-body-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+          Completed ✓
+        </div>
+</div>
+</div>
+</div>
+<!-- 5. Audit & Hash Metadata Card -->
+<div class="bg-surface-container rounded-xl p-space-md mb-space-lg flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Custody & On-Chain Audit</span>
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-primary font-medium">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">shield</span>
+<span>KSEI Vault 1:1 Backed</span>
+</div>
+</div>
+<!-- Hash Copy Field -->
+<div class="flex items-center justify-between bg-surface-container-lowest rounded-lg px-space-sm py-space-xs mt-1">
+<div class="flex items-center gap-space-xs overflow-hidden">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface font-medium truncate">
+          TxID: 0x7a918f4a8b29...32fd901c
+        </span>
+</div>
+<button class="flex items-center gap-0.5 text-primary hover:text-primary-container active:scale-95 transition-all text-xs font-body-sm font-semibold pl-2" id="copyHashBtn">
+<span class="material-symbols-outlined text-sm" id="copyIcon">content_copy</span>
+<span id="copyText">Copy</span>
+</button>
+</div>
+</div>
+<!-- 6. Action Buttons -->
+<div class="flex flex-col gap-space-sm w-full mt-auto">
+<button class="w-full bg-primary text-on-primary font-headline-sm text-headline-sm font-semibold py-space-md px-space-lg rounded-xl shadow-md flex items-center justify-center gap-space-xs active:scale-[0.98] transition-transform">
+<span>View Portfolio</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+<button class="w-full bg-surface-container-high text-primary font-body-lg text-body-lg font-medium py-3.5 px-space-lg rounded-xl flex items-center justify-center gap-space-xs active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-lg">storefront</span>
+<span>Back to Market</span>
+</button>
+</div>
+</div>
+<script>
+  // Interactive Delight: Copy Feedback & Celebration Sparks
+  const copyBtn = document.getElementById('copyHashBtn');
+  const copyIcon = document.getElementById('copyIcon');
+  const copyText = document.getElementById('copyText');
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard?.writeText('0x7a918f4a8b29f9e1205c4832fd901c');
+      copyIcon.textContent = 'done';
+      copyText.textContent = 'Copied';
+      copyBtn.classList.add('text-secondary');
+      
+      setTimeout(() => {
+        copyIcon.textContent = 'content_copy';
+        copyText.textContent = 'Copy';
+        copyBtn.classList.remove('text-secondary');
+      }, 2000);
+    });
+  }
+
+  // Micro Canvas Particle Burst on load
+  const canvas = document.getElementById('confettiCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const colors = ['#6D4AFF', '#8B7CFF', '#C4B5FD', '#5146E5', '#E5DEFF'];
+
+    function resizeCanvas() {
+      canvas.width = canvas.parentElement.offsetWidth;
+      canvas.height = canvas.parentElement.offsetHeight;
+    }
+    resizeCanvas();
+
+    function createParticles() {
+      for (let i = 0; i < 42; i++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: 140,
+          vx: (Math.random() - 0.5) * 8,
+          vy: (Math.random() - 0.9) * 9,
+          size: Math.random() * 5 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 6,
+          opacity: 1
+        });
+      }
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.22; // subtle gravity
+        p.rotation += p.rotSpeed;
+        p.opacity -= 0.014;
+
+        if (p.opacity > 0) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = Math.max(0, p.opacity);
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          ctx.restore();
+        } else {
+          particles.splice(idx, 1);
+        }
+      });
+
+      if (particles.length > 0) {
+        requestAnimationFrame(render);
+      }
+    }
+
+    createParticles();
+    requestAnimationFrame(render);
+  }
+</script></main></body></html>

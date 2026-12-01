@@ -1,0 +1,11 @@
+# Project overview
+
+Stockenize is a mobile-first Indonesian fractional-equity investment simulation with real user authentication and durable database-backed virtual accounts. It helps new investors and product reviewers understand investment amounts, fees, fractional allocations and portfolio effects without real payments or shares.
+
+The React UI/branding/mobile shell are retained. Account, investor preferences, zero-start wallet, market/reference charts, portfolio, orders, transactions, funding requests and ledger live in Supabase PostgreSQL. User identity is Supabase Auth; RLS and transactional functions provide server-side ownership/accounting. All 14 reference experiences have service-integrated routes plus profile, paginated history and receipts. Historical HTML/PNG and typed fixtures are preserved as evidence, never fallback account data.
+
+Source integration/local validation are implemented. The hosted Auth endpoint is reachable with email/signup enabled and Google disabled. The hosted equities API returned HTTP404/PGRST205, so database deployment/API availability and hosted end-to-end validation remain necessary. A publishable key cannot install SQL. An authorized administrator should follow SUPABASE_SETUP.md and supabase/README.md.
+
+Scope: simulated buys, explicit-demo top-ups, cash/portfolio/history and real Auth/onboarding. Excluded: actual exchange data/stock execution, payment gateways, blockchain, KYC/AML, selling, withdrawal, staking, dividends, watchlist, notification center, uploaded identity/avatars and admin dashboard. Secure DB-admin market privileges are implemented as a foundation without an unused admin UI. Storage/Realtime/unused tables are intentionally omitted.
+
+Context index: [Requirements](REQUIREMENTS.md), [Architecture](ARCHITECTURE.md), [Design system](DESIGN_SYSTEM.md), [Components](COMPONENTS.md), [Screens](SCREEN_INVENTORY.md), [Flows](USER_FLOWS.md), [Data model](DATA_MODEL.md), [Schema](DATABASE_SCHEMA.md), [ERD](DATABASE_ERD.md), [RLS](RLS_POLICIES.md), [API](API_REFERENCE.md), [Business logic](BUSINESS_LOGIC.md), [Auth](AUTHENTICATION.md), [Setup](SUPABASE_SETUP.md), [Migrations](DATABASE_MIGRATIONS.md), [Deployment](DEPLOYMENT.md), [Audit](AUDIT.md), [Decisions](DECISIONS.md), [Testing](TESTING.md), [Tasks](TASKS.md), [Roadmap](ROADMAP.md), [Security](SECURITY.md), [Handoff](HANDOFF.md).

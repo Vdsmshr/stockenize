@@ -1,0 +1,30 @@
+begin;
+insert into auth.users(id) values('00000000-0000-4000-8000-000000000001');
+set local role authenticated;
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',true);
+update public.investor_profiles set onboarding_completed=true;
+do $$ begin
+  begin perform public.create_demo_top_up(10000,'bca-va',gen_random_uuid()); raise exception 'Demo funding unexpectedly enabled'; exception when raise_exception then if sqlerrm <> 'DEMO_DISABLED' then raise; end if; end;
+end $$;
+reset role;
+update public.app_settings set value='true' where key='demo_enabled';
+set local role authenticated;
+do $$ declare t public.transactions; repeated public.transactions; k uuid:=gen_random_uuid(); begin
+  t:=public.create_demo_top_up(100000,'bca-va',k);
+  repeated:=public.create_demo_top_up(100000,'bca-va',k);
+  assert repeated.id=t.id, 'Idempotent creation';
+  t:=public.execute_transaction(t.id);
+  assert t.status='completed';
+  perform public.execute_transaction(t.id);
+  assert (select balance=100000 from public.wallets), 'Credit only once';
+  assert (select count(*) from public.wallet_ledger)=1;
+  assert (select balance_after-balance_before=amount from public.wallet_ledger);
+  t:=public.create_demo_top_up(20000,'bca-va',gen_random_uuid(),true);
+  t:=public.execute_transaction(t.id);
+  assert t.status='failed';
+  assert (select balance=100000 from public.wallets), 'Failed funding never credits';
+  begin perform public.create_demo_top_up(100000000,'bca-va',gen_random_uuid()); raise exception 'Wallet overflow accepted'; exception when raise_exception then if sqlerrm<>'WALLET_CAP_EXCEEDED' then raise; end if; end;
+  begin perform public.create_demo_top_up(1.5,'bca-va',gen_random_uuid()); raise exception 'Fractional rupiah accepted'; exception when raise_exception then if sqlerrm<>'INVALID_AMOUNT' then raise; end if; end;
+  begin perform public.create_demo_top_up(10000,'bad',gen_random_uuid()); raise exception 'Unknown method accepted'; exception when raise_exception then if sqlerrm<>'PAYMENT_METHOD_UNAVAILABLE' then raise; end if; end;
+end $$;
+rollback;

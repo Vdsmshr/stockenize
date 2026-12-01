@@ -1,0 +1,59 @@
+# Changelog
+
+## 2026-12-01 — Supabase integration
+
+### Added
+
+- Typed Supabase client, real email/password Auth, confirmation/recovery/update, restored sessions and route guards; Google integration prepared but disabled pending provider setup.
+- Sixteen-table PostgreSQL schema, three invoker views, ownership/admin policies, restricted grants, user initialization trigger and atomic quote/purchase/funding/settlement functions.
+- Three versioned migrations, generated fresh installer, safe simulated reference seed, schema-derived types/docs, isolated PostgreSQL/RLS/rollback tests and SDK Auth-contract tests.
+- Backend setup, schema, ERD, migration, authentication, policy, API, business and deployment documentation.
+
+### Changed
+
+- All account/market/trading screens query services; holdings/cash/history are server-backed with loading/error/retry states and no fixture fallback.
+- New accounts start at zero; database-controlled demo funding is disabled until explicitly enabled. Financial snapshots are memory-only; opaque retry keys are not an offline queue.
+- Offline money requests are blocked; Auth/financial responses remain outside shared service-worker caches; updates wait for active requests.
+- Supabase SDK is a separate cached vendor chunk. Compatible Router/cross-spawn security patches applied.
+
+### Removed
+
+- Active simulated login, local-money timer settlement and browser Reset Demo Data. Historical fixtures/ledger tests remain references only.
+
+### Security
+
+- No client balance/holding/ledger/role writes. Metadata cannot grant admin/funds. RPCs enforce ownership, exact math, locks, idempotency and rollback; privileged execution is narrowly granted.
+- Hosted schema deployment/email/OAuth/PostgREST verification remains manual; the provided publishable key does not grant schema administration. Four moderate upstream PWA-tool advisory entries remain.
+
+## 2026-12-01
+
+### Added
+
+- Typed demo account, pure ledger/financial helpers, validated versioned local persistence and reset.
+- Routed welcome/onboarding/market/details/portfolio/trading/funding/outcomes, profile, history and receipts.
+- Dependency-free critical regression suite and persistent project documentation.
+- Brand-derived PWA icons and user-controlled service-worker update prompt.
+
+### Changed
+
+- Dashboard and login reuse existing controls with shared runtime account data instead of disconnected sheet previews.
+- One demo token represents one share; normalized starting positions and valuations replace inconsistent runtime snapshots. Historical exports remain preserved.
+- Desktop shell is a capped portrait column; trading code loads separately; local SVG icons remove network font dependence.
+
+### Fixed
+
+- Cash/fees/allocations/average costs and portfolio totals now reconcile; failed/replayed transactions do not debit twice.
+- Invalid state/ticker/order recovery, insufficient-cash continuation and refresh persistence.
+- Focus/labels/statuses/dialog scroll behavior, reduced motion, selectable text and enabled viewport zoom.
+- Outdated README and contradictory palette authority.
+
+### Removed
+
+- Unsupported live-market, KYC/custody/regulatory/APY claims and disconnected withdrawal/analytics preview actions from active UI.
+
+### Security
+
+- Demo credentials never persisted; stored state parsed/validated and unknown properties discarded. This remains an editable local prototype, not production financial security.
+
+- Compatible serialize-javascript patch 7.1.2 → 7.1.4 resolves the low advisory. Four moderate PWA build-tool audit entries remain; breaking automatic remediation was not applied.
+- Maximum investment reserves wallet capacity for the fee; near-cap funding explains when the investment must be adjusted.

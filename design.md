@@ -1,10 +1,10 @@
 # Design tokens
 
-Implemented in `src/index.css` using Tailwind CSS 4.3 CSS-first `@theme static`. Fonts are loaded in `index.html` through Google Fonts with `display=swap`: Inter (400, 500, 600, 700), JetBrains Mono (400, 500, 600), and Material Symbols Outlined (variable icon font). Font loading requires network access.
+Implemented in `src/index.css` using Tailwind CSS 4.3 CSS-first `@theme static`. Fonts are loaded in `index.html` through Google Fonts with `display=swap`: Inter (400, 500, 600, 700), JetBrains Mono (400, 500, 600), with local SVG icons independent of font loading. Font loading requires network access.
 
 ## Sources and decisions
 
-- `design/stokenize/DESIGN.md` is the canonical source for the semantic palette, typography, spacing, and radii. This revision aligns its colors with the supplied **Stockenize logo**: royal blue transitioning to bright cyan, turquoise/teal, and deep teal, with dark navy typography.
+- `src/index.css`, this document, and the actual Stockenize logos are the current authority. `design/stokenize/DESIGN.md` is the preserved historical purple source for typography/layout concepts, not the current palette. This revision aligns its colors with the supplied **Stockenize logo**: royal blue transitioning to bright cyan, turquoise/teal, and deep teal, with dark navy typography.
 - The logo is the visual source for the brand colors. Hex values below are carefully chosen **design-system approximations** of the gradient, not exact sampled/official brand specifications.
 - **Primary** (`#086BDE`) is the main blue for primary actions, links, and active navigation; **secondary** (`#008E9C`) is a contrast-safe deep cyan/teal; **tertiary** (`#008C75`) is deep green-teal. Bright logo cyan (`#0AA9F5`) and teal (`#08CFAE`) are accents and chart colors, not default white-text button backgrounds.
 - Semantic containers use pale blue, cyan, and teal tones with dark foregrounds. White or pale surfaces pair with navy text. Keep `on-*` tokens paired with their corresponding backgrounds for contrast.
@@ -13,7 +13,7 @@ Implemented in `src/index.css` using Tailwind CSS 4.3 CSS-first `@theme static`.
 - Additional tokens cover narrative tablet spacing, checkbox/card radii, chart colors, and Google logo colors. Google's brand colors remain unchanged.
 - Color, font-family, font-size, and radius defaults are cleared so their named utilities use the project tokens. Numeric spacing uses the explicit 0.25rem unit; named spacing adds the design roles. Tailwind layout utilities remain available.
 - Typography sizes and line heights are converted from pixels to rem at 16px per rem. Each text role includes weight and tracking (0em where unspecified). Pair `font-{role}` with `text-{role}`; mono roles require their mono family. Use `tabular-nums` for financial metrics.
-- No components, screens, routes, or page layouts are introduced. Future layouts must use flexbox and 100dvh for the tall 9:21 mobile viewport; spacing tokens are not fixed page heights.
+- Routed screens now use the shared AppShell with flexbox and 100dvh, safe areas and a capped mobile column on desktop; spacing tokens are not fixed page heights. See docs/DESIGN_SYSTEM.md.
 
 ## Brand color application
 

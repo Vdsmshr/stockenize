@@ -1,0 +1,14 @@
+# Deployment
+
+The repository is a Vite SPA and can use existing static hosting or Vercel; no separate Node/Express server is needed. Hosted schema deployment was not performed because no administrator authorization was provided.
+
+1. Deploy database using exactly one method in [Supabase setup](SUPABASE_SETUP.md). Seed reference data separately if using CLI migrations. Verify RLS/grants, zero-wallet Auth initialization and function ownership before inviting users.
+2. Configure Auth Site URL and exact redirect allowlist for the final HTTPS origin plus /auth/callback and /update-password. Configure SMTP/email confirmation; enable Google only after provider setup and testing.
+3. Set frontend build environment variables VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY. Optional VITE_ENABLE_GOOGLE_AUTH defaults false. These VITE values are public in the bundle. Service-role/database/admin credentials must remain outside frontend variables and Git.
+4. Run npm ci, npm run db:check, npm test, npm run lint, npm run build. Deploy dist as static assets. Configure a rewrite from application paths to /index.html, preserving actual JS/CSS/image files. Vercel can use vite detection or the included vercel.json rewrite.
+5. Use HTTPS for persistent sessions and PWA service workers. Production shell/assets are cached, not Supabase API/Auth responses. Retain the prompt-based update behavior. API/auth failures show retry states; offline transactions are disabled and never queued. Financial snapshots are in memory and labeled with sync time.
+6. For a separately designated virtual-money demo only, explicitly enable demo_enabled via trusted SQL administration; never enable it in a real-money environment. No real payments/stocks/KYC are included.
+
+Smoke test after installation: create and confirm two independent accounts; verify own-only profile/wallet/holding/history; ensure investor and browser-admin sessions cannot edit money/roles; complete onboarding; top-up demo funds; review/buy/verify portfolio+ledger; retry the same intent and execute twice; fail a purchase; verify another identity cannot read/execute its receipt; reset password; logout and confirm no private snapshot remains; test offline disabling and reconnect read recovery. Check native install and multi-version update behavior on physical devices.
+
+The initial hosted public key/auth endpoint were reachable but equities returned404/PGRST205, so these hosted end-to-end steps remain required. Local SQL/Auth-contract tests do not establish email delivery/OAuth or hosted JWT/PostgREST behavior. Back up populated databases before future migrations. Never use db reset on the hosted project. Four moderate upstream PWA build-tool advisory entries remain tracked; compatible Router/cross-spawn security patches were applied without a major stack change.

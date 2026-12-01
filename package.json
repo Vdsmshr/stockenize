@@ -7,15 +7,24 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "test": "node --test --test-isolation=none tests/*.test.mjs",
+    "preview": "vite preview",
+    "db:bundle": "node scripts/build-supabase-setup.mjs",
+    "db:check": "node scripts/build-supabase-setup.mjs --check",
+    "db:types": "node scripts/generate-database-types.mjs",
+    "test:db": "node --test --test-isolation=none tests/database.test.mjs",
+    "db:docs": "node scripts/generate-schema-docs.mjs",
+    "backend:check": "node scripts/check-supabase.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "framer-motion": "^14.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.4"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
     "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",

@@ -5,6 +5,15 @@ Import screen data from `src/data` and types from `src/types`. All fixtures use
 types. Data is readonly seed content: copy it into state before allowing edits.
 No data is fetched, no UI is created, and no app behavior is wired up here.
 
+The above describes historical fixture exports. The current simulation uses
+Supabase-backed services for current market/account data and `src/types/runtime.ts`
+as a presentation adapter. `runtime.ts` and `src/utils/ledger.ts` now remain only
+historical local-prototype test references, never runtime fallbacks. Active
+account mutations live in transactional PostgreSQL RPCs under `supabase/`.
+`navigation.ts` contains static navigation only. See `docs/DATA_MODEL.md` and
+`docs/BUSINESS_LOGIC.md` for current zero-start accounts, SQL rules and preservation
+of original snapshots.
+
 | Design folder | Data export | Type |
 | --- | --- | --- |
 | `splash_welcome` | `splashWelcomeData` | `SplashWelcomeData` |

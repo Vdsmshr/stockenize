@@ -23,7 +23,7 @@ export function BottomSheet({ open, title, description, onClose, children }: Bot
   return (
     <dialog ref={ref} aria-labelledby={titleId} aria-describedby={description ? descriptionId : undefined}
       onCancel={onClose} onClose={onClose} onClick={event => { if (event.target === event.currentTarget) onClose() }}
-      className="fixed inset-x-0 bottom-0 top-auto m-0 mx-auto max-h-[85dvh] w-full max-w-full overflow-hidden rounded-t-xl border border-border-brand bg-surface p-0 text-on-surface backdrop:bg-scrim open:flex open:flex-col md:max-w-[calc(100dvh*9/21)]">
+      className="fixed inset-x-0 bottom-0 top-auto m-0 mx-auto max-h-[85dvh] w-full max-w-lg overflow-hidden rounded-t-xl border border-border-brand bg-surface p-0 text-on-surface backdrop:bg-scrim open:flex open:flex-col">
       <div className="flex min-h-0 flex-col" onClick={event => event.stopPropagation()}>
         <div className="mx-auto mt-space-sm h-1 w-10 shrink-0 rounded-full bg-outline-variant" />
         <header className="flex shrink-0 items-start gap-space-sm px-space-md pb-space-md pt-space-sm">

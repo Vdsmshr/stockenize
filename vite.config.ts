@@ -15,12 +15,17 @@ function themeColor(name: string): string {
 
 // https://vite.dev/config/
 export default defineConfig({
+  build: {
+    rolldownOptions: {
+      output: { codeSplitting: { groups: [{ name: 'supabase', test: /node_modules[\\/]@supabase[\\/]/ }] } },
+    },
+  },
   plugins: [
     react(),
     tailwindcss(),
     VitePWA({
-      registerType: 'autoUpdate',
-      injectRegister: 'script-defer',
+      registerType: 'prompt',
+      injectRegister: false,
       manifest: {
         id: '/',
         name: 'Stockenize',
@@ -53,7 +58,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        skipWaiting: true,
+        // Only app assets/fonts are cached. Auth and financial API calls always
+        // use the network and must never enter a shared service-worker cache.
+        skipWaiting: false,
         clientsClaim: true,
         globPatterns: ['**/*.{js,css,html,png,svg,ico,woff,woff2}'],
         navigateFallback: '/index.html',

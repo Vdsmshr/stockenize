@@ -1,48 +1,48 @@
 # Stockenize
 
-Vite + React + TypeScript scaffold with Tailwind CSS, React Router, and Framer Motion.
+A mobile-first investment simulation with real Supabase authentication and database-backed virtual wallets, purchases, portfolios and history. No real payments, stock trading, blockchain settlement or KYC is performed.
 
-No screens or routes have been implemented. App currently renders nothing.
+The React UI and current blue/cyan/teal branding are preserved. Implemented source includes all 14 reference experiences, email registration/login/verification handling, password recovery/update, onboarding, market search/filter/sort, purchases, demo top-ups, receipts and paginated transaction history. New accounts start with zero cash and empty holdings. No browser demo balances are imported or silently substituted when the server fails.
 
-## Development
+## Setup
 
-Run: npm run dev
+Use Node22.18+ and npm:
 
-## Validation
+```sh
+npm ci
+# Copy .env.example to .env.local and configure public client values.
+npm run dev
+npm test
+npm run lint
+npm run build
+npm run preview
+```
 
-- npm run build
-- npm run lint
+Install the database before expecting authenticated account screens to work. Choose **either** [supabase/setup.sql](supabase/setup.sql) in the Supabase SQL Editor **or** the ordered CLI migrations followed by [seed.sql](supabase/seed.sql). See [installation instructions](supabase/README.md). A public client key cannot deploy SQL. Hosted Auth was reachable during validation, but the equities API returned PGRST205: the required hosted schema is unavailable through the Data API, and hosted financial flows remain unverified.
 
-## PWA and offline preview
+Seed sets simulated funding disabled. An administrator must explicitly opt in for a demo-only environment; real-money deployments must never expose arbitrary client crediting. Configure Auth Site URL, callback/recovery allowlist and SMTP. Google is prepared but disabled until dashboard configuration and testing. No accounts, credentials or administrators are seeded.
 
-`vite-plugin-pwa` generates `dist/manifest.webmanifest`, `dist/sw.js`, and the
-service worker registration script during `npm run build`. The production app
-registers the worker automatically and installs updates automatically.
+## Architecture and commands
 
-Manifest colors are read from `src/index.css`: `primary` for the theme
-and `surface` for the background. The app uses standalone display and portrait
-orientation.
+Stack: React, strict TypeScript, Vite, Tailwind CSS, React Router, Framer Motion, Vite PWA, Oxlint and supabase-js. PGlite is development-only SQL test infrastructure. Existing compatible Router/cross-spawn security patches were applied; four moderate upstream PWA-tool advisory entries remain.
 
-To preview offline behavior:
+- src/screens and components: existing presentation, routes and reusable UI.
+- src/lib, services, hooks, context: typed client, database queries, Auth and in-memory server snapshots.
+- src/types/database.types.ts: generated from migrated isolated PostgreSQL; financial rules live in SQL RPCs.
+- src/data: navigation/copy/historical fixtures; no active financial fallback.
+- supabase: three ordered migrations, generated consolidated installer, safe reference seeds and SQL assertions.
+- tests and scripts: Auth contracts, PostgreSQL/RLS/accounting tests and generated artifacts.
 
-1. Run `npm run build`, then `npm run preview`.
-2. Open the printed localhost URL while online and wait for the service worker
-   to activate. Reload once so the page is controlled by the worker.
-3. Switch the browser network to offline and reload. The app shell and bundled
-   assets are precached; navigation falls back to the cached `index.html`.
+```sh
+npm run db:bundle  # regenerate setup.sql
+npm run db:check   # reject unsynchronized installer
+npm run db:types   # generate types from migrated PostgreSQL
+npm run db:docs    # generate schema and policy inventory
+npm run test:db    # isolated database assertions; no hosted writes
+```
 
-Google Fonts stylesheets and font files are cached after they are fetched.
-Uncached fonts use the configured fallback font while offline. Service workers
-require HTTPS when deployed (localhost is supported for preview). The development
-server does not register the production service worker.
+## PWA and account data
 
-Replace these placeholder PNGs with your real logo, keeping the filenames and
-dimensions:
+Production caches the app shell/assets and optional fonts. Supabase Auth/financial responses are never added to service-worker caches. Offline mutations are blocked and never replayed automatically. Retained in-memory snapshots show their timestamp/stale state. Logout clears private application state; Supabase manages its persistent session and token refresh. Old local prototype storage is discarded. Reset Demo Data is removed because stored financial records are not browser-editable.
 
-- `public/pwa-192x192.png` - standard 192 x 192 icon, also linked as the Apple touch icon.
-- `public/pwa-512x512.png` - standard 512 x 512 icon.
-- `public/pwa-maskable-512x512.png` - maskable 512 x 512 icon. Use an opaque,
-  full-bleed background and keep essential artwork within the central circle
-  whose diameter is 80% of the image width.
-
-Rebuild after replacing icons so the manifest and precache revisions update.
+Read [AGENTS.md](AGENTS.md) before coding. Start with [Supabase setup](docs/SUPABASE_SETUP.md), [Architecture](docs/ARCHITECTURE.md), [Database schema](docs/DATABASE_SCHEMA.md), [ERD](docs/DATABASE_ERD.md), [RLS](docs/RLS_POLICIES.md), [API](docs/API_REFERENCE.md), [Testing](docs/TESTING.md) and [Handoff](docs/HANDOFF.md). Historical design exports remain unchanged.

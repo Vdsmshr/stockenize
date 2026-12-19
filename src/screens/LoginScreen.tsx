@@ -57,8 +57,8 @@ export function LoginScreen() {
   return <DemoPage title={register ? 'Create account' : 'Sign in'} back="/welcome">
     <SurfaceCard><div className="flex flex-col items-center gap-space-md text-center">
       <img {...screenBrandImages.login} width={1608} height={520} className="h-auto w-44" />
-      <div><h2 className="text-headline-lg-mobile font-bold">{register ? 'Start investing with demo funds' : 'Welcome back'}</h2>
-      <p className="mt-space-sm text-body-md text-on-surface-variant">{register ? 'Create an account to explore fractional Indonesian equities.' : 'Sign in to continue your investing simulation.'}</p></div>
+      <div><h2 className="text-headline-lg-mobile font-bold">{register ? 'Start investing with your funds' : 'Welcome back'}</h2>
+      <p className="mt-space-sm text-body-md text-on-surface-variant">{register ? 'Create an account to explore fractional Indonesian equities.' : 'Sign in to continue your investing.'}</p></div>
     </div></SurfaceCard>
     {auth.error && <NoticePanel variant="error">{auth.error}</NoticePanel>}
     <SurfaceCard>

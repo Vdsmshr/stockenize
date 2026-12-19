@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { DemoPage } from '../components/layout/DemoPage'
 import { AmountPresets, AssetIdentity, Button, CurrencyInput, KeyValueSummary, NoticePanel, PaymentMethodOption, SurfaceCard } from '../components/ui'
@@ -11,6 +11,8 @@ import { orderService } from '../services/order.service'
 import { transactionService } from '../services/transaction.service'
 import { friendlyError } from '../services/errors'
 import type { DemoOrder, PurchaseQuote } from '../types/runtime'
+
+const BlockchainPurchase = lazy(() => import('../components/ui/BlockchainPurchase'))
 
 const presets = [50000,100000,250000,500000].map(value => ({value,label:idr(value)}))
 export function BuyScreen({ phase='buy' }: { phase?: 'buy' | 'review' | 'insufficient' }) {
@@ -39,7 +41,7 @@ export function BuyScreen({ phase='buy' }: { phase?: 'buy' | 'review' | 'insuffi
     },200)
     return ()=>{active=false;clearTimeout(timer)}
   },[valid,ticker,numeric,online,revision,rules.feeBps,rules.walletCap,minimum,equity?.priceIdr])
-  const currentQuote=q?.amountIdr===numeric ? q : null
+  const currentQuote=online && q?.amountIdr===numeric ? q : null
   const suffix=`?amount=${valid ? numeric : 100000}`
   const buyUrl=`/buy/${ticker}${suffix}`
   if(!equity) return <Navigate to="/market" replace />
@@ -49,9 +51,9 @@ export function BuyScreen({ phase='buy' }: { phase?: 'buy' | 'review' | 'insuffi
   if(phase==='insufficient' && currentQuote && !insufficient) return <Navigate to={`/review/${ticker}${suffix}`} replace />
   async function confirm() {
     if(!currentQuote || !agreed || !session || busy || !online) return
-    const intent=requestKey(session.user.id,`buy:${ticker}:${numeric}:${fail}`)
+    const intent=requestKey(session.user.id,`buy:${ticker}:${numeric}:${fail}:${currentQuote.priceIdr}:${currentQuote.feeIdr}`)
     setError('')
-    try { const id=await submit({ id:intent.id,kind:'buy',ticker,amountIdr:numeric,method:'cash-wallet',outcome:fail?'failed':'success' }); intent.complete(); navigate(`/processing/${id}`,{replace:true}) }
+    try { const id=await submit({ id:intent.id,kind:'buy',ticker,amountIdr:numeric,method:'cash-wallet',outcome:fail?'failed':'success', quote:currentQuote }); intent.complete(); navigate(`/processing/${id}`,{replace:true}) }
     catch(err){setError(friendlyError(err))}
   }
   return <DemoPage title={phase==='buy'?'Buy fractional token':phase==='review'?'Review purchase':'Insufficient balance'} back={phase==='buy'?`/stocks/${ticker}`:buyUrl}>
@@ -62,8 +64,8 @@ export function BuyScreen({ phase='buy' }: { phase?: 'buy' | 'review' | 'insuffi
     {currentQuote && <SurfaceCard><KeyValueSummary title="Server quote" items={[{id:'price',label:'Demo price per token',value:idr(currentQuote.priceIdr)},{id:'amount',label:'Investment',value:idr(numeric)},{id:'units',label:'Allocation',value:`${units(currentQuote.microUnits)} ${ticker}`},{id:'fee',label:`Fee · ${rules.feeBps/100}% rounded up`,value:idr(currentQuote.feeIdr)},{id:'total',label:'Total debit',value:idr(currentQuote.totalIdr),emphasis:'total'}]} /></SurfaceCard>}
     {phase==='buy' && <Button disabled={!currentQuote || !online || busy} onClick={()=>navigate(insufficient?`/insufficient/${ticker}${suffix}`:`/review/${ticker}${suffix}`)}>Review purchase</Button>}
     {phase==='buy' && !valid && <NoticePanel>Enter a whole-rupiah amount within the limits above.</NoticePanel>}
-    {phase==='insufficient' && currentQuote && <><NoticePanel variant="error" title="More simulated cash needed">Available snapshot {idr(state.cashIdr)}. Shortfall {idr(currentQuote.totalIdr-state.cashIdr)}. No money has been deducted.</NoticePanel>{!rules.demoEnabled && <NoticePanel>Simulated funding is disabled by the project administrator.</NoticePanel>}<Button disabled={!rules.demoEnabled || rules.walletCap-state.cashIdr<10000 || !online} onClick={()=>navigate(`/add-funds?resume=${ticker}&amount=${numeric}&topup=${Math.max(10000,currentQuote.totalIdr-state.cashIdr)}`)}>Add funds & return to purchase</Button>{rules.walletCap-state.cashIdr<10000 && <NoticePanel>The minimum top-up exceeds remaining wallet capacity. Adjust your investment.</NoticePanel>}<Button variant="secondary" onClick={()=>navigate(buyUrl)}>Adjust investment amount</Button><Button variant="ghost" onClick={()=>navigate('/market')}>Cancel & explore market</Button></>}
-    {phase==='review' && <><NoticePanel title="Purchase simulation">The database rechecks price, fees and available balance at execution. A changed quote can fail safely; no real shares are purchased.</NoticePanel><label className="flex min-h-11 items-center gap-space-sm text-body-md"><input type="checkbox" checked={agreed} onChange={e=>setAgreed(e.target.checked)} className="size-5 accent-primary" />I understand this is a simulated purchase.</label>{rules.demoEnabled && <label className="flex min-h-11 items-center gap-space-sm text-body-sm"><input type="checkbox" checked={fail} onChange={e=>setFail(e.target.checked)} className="size-5 accent-primary" />Simulate a failed purchase (no debit)</label>}<Button loading={busy} disabled={!agreed || !currentQuote || !online} onClick={()=>{void confirm()}}>Confirm simulated purchase</Button><Button variant="ghost" onClick={()=>navigate(buyUrl)}>Edit order</Button></>}
+    {phase==='insufficient' && currentQuote && <><NoticePanel variant="error" title="More simulated cash needed">Available snapshot {idr(state.cashIdr)}. Shortfall {idr(currentQuote.totalIdr-state.cashIdr)}. No money has been deducted.</NoticePanel>{!rules.demoEnabled && <NoticePanel>Simulated funding is disabled by the project administrator.</NoticePanel>}<Button disabled={!rules.demoEnabled || rules.walletCap-state.cashIdr-(state.reservedCashIdr ?? 0)<10000 || !online} onClick={()=>navigate(`/add-funds?resume=${ticker}&amount=${numeric}&topup=${Math.max(10000,currentQuote.totalIdr-state.cashIdr)}`)}>Add funds & return to purchase</Button>{rules.walletCap-state.cashIdr-(state.reservedCashIdr ?? 0)<10000 && <NoticePanel>The minimum top-up exceeds remaining wallet capacity. Adjust your investment.</NoticePanel>}<Button variant="secondary" onClick={()=>navigate(buyUrl)}>Adjust investment amount</Button><Button variant="ghost" onClick={()=>navigate('/market')}>Cancel & explore market</Button></>}
+    {phase==='review' && <><NoticePanel title={rules.blockchainEnabled ? 'Test-chain demo purchase' : 'Purchase simulation'}>{rules.blockchainEnabled && 'This purchase requires a test wallet and a confirmed token allocation. '}The database rechecks price, fees and available balance at execution. A changed quote can fail safely; no real shares are purchased.</NoticePanel><label className="flex min-h-11 items-center gap-space-sm text-body-md"><input type="checkbox" checked={agreed} onChange={e=>setAgreed(e.target.checked)} className="size-5 accent-primary" />I understand this is a simulated purchase.</label>{rules.demoEnabled && !rules.blockchainEnabled && <label className="flex min-h-11 items-center gap-space-sm text-body-sm"><input type="checkbox" checked={fail} onChange={e=>setFail(e.target.checked)} className="size-5 accent-primary" />Simulate a failed purchase (no debit)</label>}<Button loading={busy} disabled={!agreed || !currentQuote || !online} onClick={()=>{void confirm()}}>Confirm simulated purchase</Button><Button variant="ghost" onClick={()=>navigate(buyUrl)}>Edit order</Button></>}
   </DemoPage>
 }
 
@@ -83,7 +85,7 @@ export function AddFundsScreen() {
   const continuation=resume && Number.isSafeInteger(resumeAmount) && resumeAmount>=rules.minimum ? `?resume=${resume}&amount=${resumeAmount}`:''
   async function pay() {
     if(!session || busy)return
-    if(!/^\d+$/.test(amount) || !Number.isSafeInteger(numeric) || numeric<10000 || state.cashIdr+numeric>rules.walletCap){setError('Enter whole rupiah from Rp10.000 within the wallet limit.');return}
+    if(!/^\d+$/.test(amount) || !Number.isSafeInteger(numeric) || numeric<10000 || state.cashIdr+(state.reservedCashIdr ?? 0)+numeric>rules.walletCap){setError('Enter whole rupiah from Rp10.000 within the wallet limit.');return}
     const intent=requestKey(session.user.id,`topup:${numeric}:${method}:${fail}`)
     setError('')
     try {const id=await submit({id:intent.id,kind:'top-up',amountIdr:numeric,method,outcome:fail?'failed':'success'});intent.complete();navigate(`/processing/${id}${continuation}`,{replace:true})}
@@ -102,26 +104,96 @@ export function TransactionScreen() {
   const [error,setError]=useState('')
   const [loading,setLoading]=useState(true)
   const [revision,setRevision]=useState(0)
+  const settling = useRef(false)
   useEffect(()=>{
     let active=true
     async function load() {
       setLoading(true);setError('')
       try {
         if(!id)throw new Error('Missing ID')
-        let found=await transactionService.get(id)
-        if(!active)return
-        if(found.status==='pending' && window.location.pathname.startsWith('/processing/'))found=await execute(id)
+        const found=await transactionService.get(id)
         if(active)setOrder(found)
       }catch(err){if(active)setError(friendlyError(err))}
       finally{if(active)setLoading(false)}
     }
     void load()
     return()=>{active=false}
-    // Explicit mount/user retry only: reconnection never queues settlement.
-  },[id,revision,execute])
-  const resume=params.get('resume'),amount=Number(params.get('amount'))
-  const continuation=resume && Number.isSafeInteger(amount) && amount>=10000?`/review/${encodeURIComponent(resume)}?amount=${amount}`:'/portfolio'
-  const pending=order?.status==='pending',success=order?.status==='success'
-  const title=loading?'Processing transaction':error?'Transaction unavailable':pending?'Pending transaction':success?order?.kind==='buy'?'Purchase successful':'Funds added':'Transaction failed'
-  return <DemoPage title={title} back="/activity">{loading && <p role="status">Retrieving and validating the stored transaction…</p>}{error && <NoticePanel variant="error" action={<Button onClick={()=>setRevision(v=>v+1)} disabled={!online}>Retry request</Button>}>{error}</NoticePanel>}{order && !loading && <><NoticePanel variant={pending?'info':success?'success':'error'} title={pending?'Awaiting execution':success?'Simulation completed':'No funds applied'}>{pending?'This stored request has not completed. You can explicitly retry it while online.':success?'The database committed the transaction.':'The transaction failed or was cancelled; it did not change your balance or holdings.'}{order.failureCode && <p className="mt-space-sm">Reason: {order.failureCode.replaceAll('_',' ').toLowerCase()}</p>}</NoticePanel><SurfaceCard><KeyValueSummary title="Stored transaction" items={[{id:'type',label:'Type',value:order.kind==='buy'?`Buy ${order.ticker}`:'Add funds'},{id:'status',label:'Status',value:order.status},{id:'amount',label:'Investment / top-up',value:idr(order.amountIdr)},{id:'fee',label:'Fee',value:idr(order.feeIdr)},...(order.kind==='buy'?[{id:'units',label:'Tokens',value:units(order.microUnits)}]:[]),{id:'applied',label:pending?'Planned amount':'Applied debit / credit',value:idr(order.status==='failed'?0:order.amountIdr+order.feeIdr)},{id:'cash',label:'Current cash snapshot',value:idr(state.cashIdr)},{id:'time',label:'Created · Jakarta',value:new Date(order.createdAt).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'})}]} /><p className="mt-space-lg break-all text-body-sm font-mono">Transaction ID: {order.id}</p></SurfaceCard>{pending?<Button disabled={!online || loading} onClick={()=>{setLoading(true);void execute(order.id).then(setOrder).catch(err=>setError(friendlyError(err))).finally(()=>setLoading(false))}}>Execute pending simulation</Button>:success?<Button onClick={()=>navigate(order.kind==='top-up'?continuation:'/portfolio')}>{order.kind==='top-up' && resume?'Return to purchase':'View portfolio'}</Button>:<Button onClick={()=>navigate(order.kind==='buy'?`/buy/${order.ticker}?amount=${order.amountIdr}`:`/add-funds${params.size?`?${params}`:''}`)}>Start a new attempt</Button>}</>}<Button variant="secondary" onClick={()=>{void refresh();navigate('/activity')}}>View transaction history</Button></DemoPage>
+  },[id,revision])
+  async function settle() {
+    if (!order || settling.current || !online) return
+    settling.current = true
+    setLoading(true)
+    setError('')
+    try { setOrder(await execute(order.id)) }
+    catch (err) { setError(friendlyError(err)) }
+    finally { settling.current = false; setLoading(false) }
+  }
+  const resume = params.get('resume')
+  const amount = Number(params.get('amount'))
+  const continuation = resume && Number.isSafeInteger(amount) && amount >= 10000
+    ? `/review/${encodeURIComponent(resume)}?amount=${amount}`
+    : '/portfolio'
+  const pending = order?.status === 'pending'
+  const success = order?.status === 'success'
+  const purchase = order?.kind === 'buy'
+  const allocation = order?.allocation
+  const title = loading ? 'Processing transaction'
+    : error ? 'Transaction unavailable'
+    : pending ? 'Pending transaction'
+    : success ? (purchase ? 'Purchase successful' : 'Funds added')
+    : 'Transaction failed'
+
+  return <DemoPage title={title} back="/activity">
+    {loading && <p role="status">Retrieving and validating the stored transaction…</p>}
+    {error && <NoticePanel variant="error" action={
+      <Button onClick={() => setRevision(v => v + 1)} disabled={!online}>Retry request</Button>
+    }>{error}</NoticePanel>}
+    {order && !loading && <>
+      <NoticePanel variant={pending ? 'info' : success ? 'success' : 'error'}
+        title={pending ? 'Awaiting execution' : success ? 'Simulation completed' : 'No funds applied'}>
+        {pending ? 'This stored request has not completed. You can continue while online.'
+          : success ? 'The database committed the transaction.'
+          : 'The transaction did not change your balance or holdings.'}
+        {order.failureCode && <p className="mt-space-sm">{friendlyError({ message: order.failureCode })}</p>}
+      </NoticePanel>
+      <SurfaceCard>
+        <KeyValueSummary title="Stored transaction" items={[
+          { id: 'type', label: 'Type', value: purchase ? `Buy ${order.ticker}` : 'Add funds' },
+          { id: 'status', label: 'Status', value: order.status },
+          { id: 'amount', label: 'Investment / top-up', value: idr(order.amountIdr) },
+          { id: 'fee', label: 'Fee', value: idr(order.feeIdr) },
+          ...(purchase ? [{ id: 'units', label: 'Tokens', value: units(order.microUnits) }] : []),
+          { id: 'applied', label: pending ? 'Planned amount' : 'Applied debit / credit',
+            value: idr(order.status === 'failed' ? 0 : order.amountIdr + order.feeIdr) },
+          { id: 'cash', label: 'Available cash snapshot', value: idr(state.cashIdr) },
+          { id: 'time', label: 'Created · Jakarta', value: new Date(order.createdAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }) },
+        ]} />
+        <p className="mt-space-lg break-all text-body-sm font-mono">Transaction ID: {order.id}</p>
+      </SurfaceCard>
+      {allocation && <SurfaceCard>
+        <KeyValueSummary title="Test-chain allocation" items={[
+          { id: 'wallet', label: 'Wallet', value: <span className="break-all">{allocation.wallet_address}</span> },
+          { id: 'chain', label: 'Network', value: allocation.chain_id === 11155111 ? 'Ethereum Sepolia' : 'Local test chain' },
+          { id: 'chain-status', label: 'Allocation', value: allocation.status },
+          ...(allocation.status === 'reserved' ? [{ id: 'deadline', label: 'Expires · Jakarta',
+            value: new Date(allocation.deadline * 1000).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }) }] : []),
+          ...(allocation.block_number ? [{ id: 'block', label: 'Block', value: allocation.block_number }] : []),
+        ]} />
+        {allocation.tx_hash && allocation.chain_id === 11155111 && <a className="mt-space-sm inline-flex min-h-11 items-center text-primary underline"
+          href={`https://sepolia.etherscan.io/tx/${allocation.tx_hash}`}>View Sepolia transaction</a>}
+      </SurfaceCard>}
+      {pending && (order.settlementMode === 'blockchain'
+        ? <Suspense fallback={<p role="status">Loading test-wallet controls…</p>}>
+          <BlockchainPurchase id={order.id} onRefresh={() => { setRevision(v => v + 1); void refresh() }} />
+        </Suspense>
+        : <Button disabled={!online} onClick={() => { void settle() }}>Execute pending simulation</Button>)}
+      {success && <Button onClick={() => navigate(purchase ? '/portfolio' : continuation)}>
+        {!purchase && resume ? 'Return to purchase' : 'View portfolio'}
+      </Button>}
+      {!pending && !success && <Button onClick={() => navigate(purchase
+        ? `/buy/${order.ticker}?amount=${order.amountIdr}`
+        : `/add-funds${params.size ? `?${params}` : ''}`)}>Start a new attempt</Button>}
+    </>}
+    <Button variant="secondary" onClick={() => { void refresh(); navigate('/activity') }}>View transaction history</Button>
+  </DemoPage>
 }

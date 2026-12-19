@@ -23,6 +23,58 @@ Indexes:
 
 - `app_settings_pkey`: `CREATE UNIQUE INDEX app_settings_pkey ON public.app_settings USING btree (key)`
 
+## blockchain_allocations
+
+| Column | PostgreSQL type | Nullable | Default / generation |
+| --- | --- | --- | --- |
+| transaction_id | uuid | No | — |
+| user_id | uuid | No | — |
+| wallet_id | uuid | No | — |
+| chain_id | integer | No | — |
+| contract_address | text | No | — |
+| wallet_address | text | No | — |
+| symbol | text | No | — |
+| micro_units | bigint | No | — |
+| deadline | bigint | No | — |
+| status | text | No | 'reserved'::text |
+| tx_hash | text | Yes | — |
+| block_number | bigint | Yes | — |
+
+Constraints:
+
+- `blockchain_allocations_block_number_check`: CHECK ((block_number > 0))
+- `blockchain_allocations_chain_id_check`: CHECK ((chain_id = ANY (ARRAY[31337, 11155111])))
+- `blockchain_allocations_chain_id_contract_address_tx_hash_key`: UNIQUE (chain_id, contract_address, tx_hash)
+- `blockchain_allocations_chain_id_not_null`: NOT NULL chain_id
+- `blockchain_allocations_check`: CHECK ((((status = 'confirmed'::text) AND (tx_hash IS NOT NULL) AND (block_number IS NOT NULL)) OR ((status <> 'confirmed'::text) AND (tx_hash IS NULL) AND (block_number IS NULL))))
+- `blockchain_allocations_contract_address_check`: CHECK ((contract_address ~ '^0x[0-9a-f]{40}$'::text))
+- `blockchain_allocations_contract_address_not_null`: NOT NULL contract_address
+- `blockchain_allocations_deadline_check`: CHECK ((deadline > 0))
+- `blockchain_allocations_deadline_not_null`: NOT NULL deadline
+- `blockchain_allocations_micro_units_check`: CHECK ((micro_units > 0))
+- `blockchain_allocations_micro_units_not_null`: NOT NULL micro_units
+- `blockchain_allocations_pkey`: PRIMARY KEY (transaction_id)
+- `blockchain_allocations_status_check`: CHECK ((status = ANY (ARRAY['reserved'::text, 'confirmed'::text, 'expired'::text])))
+- `blockchain_allocations_status_not_null`: NOT NULL status
+- `blockchain_allocations_symbol_check`: CHECK ((symbol ~ '^[A-Z0-9]{1,12}$'::text))
+- `blockchain_allocations_symbol_not_null`: NOT NULL symbol
+- `blockchain_allocations_transaction_id_fkey`: FOREIGN KEY (transaction_id) REFERENCES transactions(id) ON DELETE RESTRICT
+- `blockchain_allocations_transaction_id_not_null`: NOT NULL transaction_id
+- `blockchain_allocations_tx_hash_check`: CHECK ((tx_hash ~ '^0x[0-9a-f]{64}$'::text))
+- `blockchain_allocations_user_id_fkey`: FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE RESTRICT
+- `blockchain_allocations_user_id_not_null`: NOT NULL user_id
+- `blockchain_allocations_wallet_address_check`: CHECK ((wallet_address ~ '^0x[0-9a-f]{40}$'::text))
+- `blockchain_allocations_wallet_address_not_null`: NOT NULL wallet_address
+- `blockchain_allocations_wallet_id_fkey`: FOREIGN KEY (wallet_id) REFERENCES wallets(id) ON DELETE RESTRICT
+- `blockchain_allocations_wallet_id_not_null`: NOT NULL wallet_id
+
+Indexes:
+
+- `blockchain_allocations_chain_id_contract_address_tx_hash_key`: `CREATE UNIQUE INDEX blockchain_allocations_chain_id_contract_address_tx_hash_key ON public.blockchain_allocations USING btree (chain_id, contract_address, tx_hash)`
+- `blockchain_allocations_pkey`: `CREATE UNIQUE INDEX blockchain_allocations_pkey ON public.blockchain_allocations USING btree (transaction_id)`
+- `blockchain_allocations_user`: `CREATE INDEX blockchain_allocations_user ON public.blockchain_allocations USING btree (user_id)`
+- `blockchain_one_reservation`: `CREATE UNIQUE INDEX blockchain_one_reservation ON public.blockchain_allocations USING btree (wallet_id) WHERE (status = 'reserved'::text)`
+
 ## companies
 
 | Column | PostgreSQL type | Nullable | Default / generation |
@@ -440,12 +492,14 @@ Indexes:
 | simulate_failure | boolean | No | false |
 | created_at | timestamp with time zone | No | now() |
 | completed_at | timestamp with time zone | Yes | — |
+| settlement_mode | text | No | 'simulation'::text |
 
 Constraints:
 
 - `transactions_amount_check`: CHECK (((amount >= (1)::numeric) AND (amount <= (100000000)::numeric)))
 - `transactions_amount_not_null`: NOT NULL amount
 - `transactions_check`: CHECK (((status = ANY (ARRAY['pending'::operation_status, 'processing'::operation_status])) = (completed_at IS NULL)))
+- `transactions_check1`: CHECK (((settlement_mode = ANY (ARRAY['simulation'::text, 'blockchain'::text])) AND ((settlement_mode = 'simulation'::text) OR (transaction_type = 'purchase'::transaction_kind))))
 - `transactions_created_at_not_null`: NOT NULL created_at
 - `transactions_currency_check`: CHECK ((currency = 'IDR'::text))
 - `transactions_currency_not_null`: NOT NULL currency
@@ -455,6 +509,7 @@ Constraints:
 - `transactions_pkey`: PRIMARY KEY (id)
 - `transactions_reference_number_key`: UNIQUE (reference_number)
 - `transactions_reference_number_not_null`: NOT NULL reference_number
+- `transactions_settlement_mode_not_null`: NOT NULL settlement_mode
 - `transactions_simulate_failure_not_null`: NOT NULL simulate_failure
 - `transactions_status_not_null`: NOT NULL status
 - `transactions_transaction_type_not_null`: NOT NULL transaction_type
@@ -572,6 +627,20 @@ Indexes:
 
 All views use `security_invoker=true` and therefore check underlying table grants and RLS.
 
+### v_blockchain_balances
+
+```sql
+ SELECT user_id,
+    chain_id,
+    contract_address,
+    wallet_address,
+    symbol,
+    (sum(micro_units))::text AS settled_micro_units
+   FROM blockchain_allocations
+  WHERE (status = 'confirmed'::text)
+  GROUP BY user_id, chain_id, contract_address, wallet_address, symbol;
+```
+
 ### v_equity_market_summary
 
 ```sql
@@ -629,4 +698,17 @@ All views use `security_invoker=true` and therefore check underlying table grant
      LEFT JOIN holdings h ON ((h.portfolio_id = p.id)))
      LEFT JOIN equities e ON ((e.id = h.equity_id)))
   GROUP BY p.id, p.user_id;
+```
+
+### v_wallet_balances
+
+```sql
+ SELECT w.user_id,
+    w.currency,
+    w.balance,
+    COALESCE(t.amount, (0)::numeric) AS reserved_balance,
+    (w.balance - COALESCE(t.amount, (0)::numeric)) AS available_balance
+   FROM ((wallets w
+     LEFT JOIN blockchain_allocations a ON (((a.wallet_id = w.id) AND (a.status = 'reserved'::text))))
+     LEFT JOIN transactions t ON ((t.id = a.transaction_id)));
 ```

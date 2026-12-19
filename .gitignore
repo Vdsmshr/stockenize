@@ -11,6 +11,9 @@ node_modules
 .npm-cache/
 dist
 dist-ssr
+artifacts/
+test-results/
+playwright-report/
 *.local
 .env.local
 .env.*.local

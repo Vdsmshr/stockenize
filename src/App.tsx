@@ -10,6 +10,7 @@ import { MarketScreen } from './screens/MarketScreen'
 import { PortfolioScreen, StockScreen } from './screens/AssetScreens'
 import { ActivityScreen } from './screens/ActivityScreen'
 import { UpdatePrompt } from './components/ui/UpdatePrompt'
+import { RouteErrorBoundary } from './components/layout/RouteErrorBoundary'
 
 const BuyScreen = lazy(() => import('./screens/TradeScreens').then(m => ({ default: m.BuyScreen })))
 const AddFundsScreen = lazy(() => import('./screens/TradeScreens').then(m => ({ default: m.AddFundsScreen })))
@@ -18,7 +19,7 @@ const TransactionScreen = lazy(() => import('./screens/TradeScreens').then(m => 
 function AppRoutes() {
   const location = useLocation()
   return (
-      <Routes key={location.pathname + location.search}>
+      <RouteErrorBoundary key={location.pathname + location.search}><Routes>
         <Route path="/welcome" element={<WelcomeScreen />} />
         <Route path="/login" element={<LoginScreen />} />
         <Route path="/auth/callback" element={<AuthCallbackScreen />} />
@@ -41,7 +42,7 @@ function AppRoutes() {
           <Route path="/transactions/:id" element={<TransactionScreen />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      </Routes></RouteErrorBoundary>
   )
 }
 

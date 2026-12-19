@@ -1,3 +1,5 @@
+import type { Row } from './database.types'
+
 export interface DemoProfile {
   alias: string
   risk: 'conservative' | 'moderate' | 'aggressive'
@@ -18,19 +20,23 @@ export interface DemoOrder {
   status: 'pending' | 'success' | 'failed'
   createdAt: string
   failureCode?: string | null
+  description?: string
+  settlementMode?: string
+  allocation?: Row<'blockchain_allocations'> | null
 }
 export interface RuntimeEquity {
   id: string; ticker: string; name: string; legalName: string; industry: string; categoryLabel: string
   priceIdr: number; dailyChangePercent: number; minimumInvestmentIdr: number; sparkline: readonly number[]; dataLabel: string; isActive: boolean
 }
-export interface TradingRules { feeBps: number; minimum: number; walletCap: number; demoEnabled: boolean }
-export interface Submission { id: string; kind: 'buy' | 'top-up'; ticker?: string; amountIdr: number; method: string; outcome: 'success' | 'failed' }
+export interface TradingRules { feeBps: number; minimum: number; walletCap: number; demoEnabled: boolean; blockchainEnabled?: boolean }
+export interface Submission { id: string; kind: 'buy' | 'top-up'; ticker?: string; amountIdr: number; method: string; outcome: 'success' | 'failed'; quote?: PurchaseQuote }
 export interface PurchaseQuote { feeIdr: number; totalIdr: number; microUnits: number; priceIdr: number; amountIdr: number }
 export interface DemoState {
   version: 1
   authenticated: boolean
   profile: DemoProfile
   cashIdr: number
+  reservedCashIdr?: number
   holdings: Position[]
   orders: DemoOrder[]
 }

@@ -10,12 +10,16 @@ Backend request supersedes former local-auth/local-ledger acceptance. TASK-001�
 - [x] B-TASK-006 Connect all existing screens, market/settings/funding/history/receipts; add errors/retry/stale/offline handling (FR-002–006, NFR-003).
 - [x] B-TASK-007 Execute PostgreSQL/RLS/accounting/Auth-contract checks and public browser tests; strict build/lint (NFR-001/002).
 - [x] B-TASK-008 Synchronize architecture/schema/API/security/deployment docs and handoff (FR-008, NFR-004).
-- [ ] B-TASK-009 Authorized administrator: install setup.sql OR migrations+seed in hosted project, inspect conflicts first; never both and never hosted reset (NFR-005).
-- [ ] B-TASK-010 Configure Site URL/redirects/SMTP/email confirmation; test successful registration/recovery/session/logout using two real test accounts (FR-001, NFR-005).
-- [ ] B-TASK-011 Opt in demo_enabled only for a designated virtual-money environment; run hosted two-user RLS/PostgREST/full purchase/top-up/history tests and true multi-connection concurrency (FR-004–007).
+- [x] B-TASK-009 Verify the existing hosted schema and apply only the approved forward migration after backup (NFR-005).
+- [ ] B-TASK-010 Verify Site URL, redirects, SMTP and public registration/recovery delivery. Two Dashboard-confirmed users passed hosted onboarding, session restoration, password change and sign-out (FR-001, NFR-005).
+- [ ] B-TASK-011 Finish instrumented independent-connection concurrency testing. The designated demo environment passed two-user hosted Auth, PostgREST, purchase, top-up, receipt and history checks. Requests from two tabs resulted in one ledger debit (FR-004–007).
 - [ ] B-TASK-012 Review/backfill only intended pre-existing Auth users if needed; never import old local money or promote from metadata (FR-002/008).
 - [ ] B-TASK-013 Physical-device full disconnect/native installation/update/safe-area/keyboard/zoom/screen-reader/contrast checks (NFR-002/003).
-- [ ] B-TASK-014 Resolve four moderate upstream PWA build-tool advisories with compatible versions; no forced major downgrade (ADR-015).
+- [ ] B-TASK-014 Resolve four Workbox/glob and three Hardhat/Zod development advisory entries when compatible updates are available. The current runtime audit passes.
 - [ ] B-TASK-015 Enable/test Google only if desired after provider configuration; flag remains disabled. No claim of working OAuth yet (FR-001).
 
-Next task is B-TASK-009. Hosted deployment and successful Auth/financial end-to-end validation cannot be completed with the publishable key alone. Local validation is complete; future sessions must preserve this boundary and not weaken RLS or invent success.
+- [x] B-TASK-016 Restore the supplied purple brand, logo derivatives, favicon, manifest and local Stitch public-screen cues.
+- [x] B-TASK-017 Integrate optional test-chain allocations and reserve/reconcile RPCs. Verify contract and ledger behavior locally.
+- [ ] B-TASK-018 Configure the authorized Sepolia and Vercel Preview environments. Verify wallet extension, confirmed receipts and update flow in staging.
+
+See [Final QA](FINAL_QA_REPORT.md) for the current hosted and browser results.

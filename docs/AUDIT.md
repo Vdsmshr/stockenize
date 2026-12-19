@@ -11,7 +11,7 @@ The records below this section preserve the earlier local-prototype audit. Its l
 | B-AUD-003 | High | Former positive balances/holdings must not migrate into users | New Auth trigger initializes investor/zero wallet/empty portfolio; metadata ignored; tested locally |
 | B-AUD-004 | High | Offline local trading was possible; require online-only operations and no stale-current/fake fallback | No API caches, explicit online guards/retry, timestamped memory snapshots and identity cleanup; source/contracts checked; device disconnect remains |
 | B-AUD-005 | Medium | Docs described obsolete frontend-only architecture | README/AGENTS/current docs replaced or annotated; backend schema/policies generated; historical testing archived |
-| B-AUD-006 | High | Hosted market API is absent (404/PGRST205), and no schema-admin authorization exists | Source/SQL completed locally; authorized installation and hosted two-user flows remain open B-TASK-009–012. No bypass or false success |
+| B-AUD-006 | High | Historical PGRST205 from the public API | The current API returns the expected anonymous denial. The approved forward migration is installed. Confirmed-user browser acceptance remains open–012. No bypass or false success |
 | B-AUD-007 | Medium | SDK increased entry above500kB | Split SDK vendor chunk; production entry ~458kB, SDK ~219kB; build passes without chunk-size warning |
 
 ## Historical frontend prototype audit

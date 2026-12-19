@@ -24,7 +24,9 @@ export function BottomTabBar({ items, activeId, onChange, label = 'Main navigati
         <button key={item.id} type="button" aria-current={activeId === item.id ? 'page' : undefined} disabled={item.disabled}
           onClick={() => onChange(item.id)}
           className={`flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-md px-1 py-1 transition-colors active:bg-surface-container focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-40 ${activeId === item.id ? 'text-primary' : 'text-on-surface-variant'}`}>
-          {typeof item.icon === 'string' ? <Icon name={item.icon} className="text-headline-md" /> : item.icon}
+          <span className={`flex size-7 items-center justify-center rounded-full ${activeId === item.id ? 'bg-primary text-on-primary' : ''}`}>
+            {typeof item.icon === 'string' ? <Icon name={item.icon} className="size-4" /> : item.icon}
+          </span>
           <span className="max-w-full truncate font-label-mono-sm text-label-mono-sm">{item.label}</span>
         </button>
       ))}

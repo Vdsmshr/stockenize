@@ -16,7 +16,7 @@ Context: no backend and few assets. Alternatives: Redux/external store or local 
 
 Context: sheet-only market and funding previews have no browser-history semantics. Selected: routes for all 14 experiences, URL order amounts/IDs, native sheets only for authentication explanations. Alternatives: large dashboard component or nested modal router. Consequence: review refresh needs no hidden state, stale/invalid routes recover; screen exports may share files without implying partial implementations.
 
-## ADR-005 — Current blue brand outranks historical purple (Accepted)
+## ADR-005 — Previous blue palette (Superseded)
 
 Context: logo and implemented CSS disagree with historical DESIGN.md. Selected: CSS/design.md/logo as authority; original exports unmodified. Consequence: navy text, blue actions, restrained teal/cyan accents, local SVG icons; no fabricated custody badges/returns.
 

@@ -1,6 +1,6 @@
 begin;
 do $$ begin
-  assert (select count(*) from pg_tables where schemaname='public' and rowsecurity)=16, 'Every app table must enable RLS';
+  assert not exists(select 1 from pg_tables where schemaname='public' and not rowsecurity), 'Every app table must enable RLS';
   assert (select count(*) from public.equities)=4, 'Four seeded equities';
   assert not exists(select 1 from public.wallets), 'Seed must never create funded users';
   assert (select bool_and('security_invoker=true'=any(reloptions)) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and relkind='v'), 'Views must honor invoker RLS';

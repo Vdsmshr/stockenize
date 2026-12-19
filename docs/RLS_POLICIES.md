@@ -1,5 +1,7 @@
 # Row-level security and grants
 
+Test-chain allocations are owner-readable in `public.blockchain_allocations`. Wallet and test-chain balance views run with invoker privileges. Signed-in investors and browser administrators have no direct write grant on allocations or execution grant on the test-chain reserve and finish RPCs. The wallet-ownership table lives in the private schema.
+
 Every exposed application table enables RLS. Anonymous sessions have no table/view/RPC access: the existing market routes require authentication. Supabase Auth endpoints still accept registration/login using the public key. RLS evaluates the verified session's auth.uid(), never a frontend user ID or metadata role.
 
 | Table | Anonymous | Authenticated investor | Database-controlled admin |

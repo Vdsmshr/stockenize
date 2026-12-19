@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react'
 
 export interface IconProps {
   name: string
@@ -30,6 +30,7 @@ export function Icon({ name, className = '' }: IconProps) {
 }
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  ref?: Ref<HTMLButtonElement>
   variant?: 'primary' | 'secondary' | 'ghost' | 'inverse' | 'danger'
   size?: 'default' | 'compact' | 'icon'
   leadingIcon?: ReactNode

@@ -4,7 +4,7 @@ Project URL: `https://pckthfvhwugseptzebwm.supabase.co`. `.env.local` contains t
 
 ## Database
 
-Choose SQL Editor (`supabase/setup.sql`) **or** ordered CLI migrations followed by seed.sql. Follow [installation instructions](../supabase/README.md). Installation has not been applied to the hosted project: its equities API returned HTTP404/PGRST205 on the read-only probe. The repository is ready for an authorized administrator to deploy it.
+Choose SQL Editor (`supabase/setup.sql`) **or** ordered CLI migrations followed by seed.sql. Follow [installation instructions](../supabase/README.md). Before applying a fresh installer, inspect the existing schemas and migration history. The hosted project already had the original schema. After the SQL connector recovered, the approved forward migration was applied and the financial checkpoints matched. See [Final QA](FINAL_QA_REPORT.md) for the recorded migration version and API results.
 
 New registrations initialize profile, investor profile, investor role, zero-IDR wallet and default portfolio in one trigger transaction. Metadata roles/balances/names are ignored. No accounts or holdings are seeded. The new trigger does not backfill Auth users who already exist. Before allowing pre-existing users to sign in, an administrator must review those users and initialize their missing profile/role/investor/wallet/portfolio records using conflict-do-nothing inserts for the **reviewed user IDs**, starting missing wallets at zero. Never copy the former browser demo balance, overwrite existing balances or infer an admin role from metadata.
 
@@ -20,7 +20,7 @@ For an exact targeted backfill template, use [backfill-reviewed-user.sql](../sup
 
 ## Google OAuth
 
-Hosted settings report Google disabled. The integration uses `signInWithOAuth`, but the button is disabled by default. To enable: configure a Google OAuth client, Supabase's project callback URL in Google's authorized redirect URIs, and app callback URLs in Supabase; enable the Google provider and set its client credentials **only in the provider dashboard**. Then set VITE_ENABLE_GOOGLE_AUTH=true and rebuild. Verify OAuth end to end before claiming it works. Biometric authentication is not implemented and is explicitly described as unavailable.
+Hosted settings report Google disabled. The integration uses `signInWithOAuth`, but the button is hidden by default. To enable: configure a Google OAuth client, Supabase's project callback URL in Google's authorized redirect URIs, and app callback URLs in Supabase; enable the Google provider and set its client credentials **only in the provider dashboard**. Then set VITE_ENABLE_GOOGLE_AUTH=true and rebuild. Verify OAuth end to end before claiming it works. The sign-in form offers email and the configured OAuth provider.
 
 ## Demo environment
 

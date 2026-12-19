@@ -19,6 +19,7 @@ export const marketService = {
     if (!value || typeof value !== 'object' || Array.isArray(value)) throw new ServiceError('Trading settings are missing. Complete database setup.')
     const feeBps = Number(value.fee_bps), minimum = Number(value.minimum_amount), walletCap = Number(value.wallet_cap)
     if (![feeBps, minimum, walletCap].every(Number.isSafeInteger) || feeBps < 0 || feeBps > 1000 || minimum < 10000 || walletCap > 100000000 || walletCap < minimum) throw new ServiceError('Trading settings are invalid. Contact the project administrator.')
-    return { feeBps, minimum, walletCap, demoEnabled: rows.find(s => s.key === 'demo_enabled')?.value === true }
+    return { feeBps, minimum, walletCap, demoEnabled: rows.find(s => s.key === 'demo_enabled')?.value === true,
+      blockchainEnabled: rows.find(s => s.key === 'blockchain_enabled')?.value === true }
   },
 }

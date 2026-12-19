@@ -17,7 +17,13 @@ export function createOrderService(getClient: () => SupabaseClient<Database>) {
       requireOnline()
       // PostgREST exposes composite-returning functions as a row resource.
       // Explicit object representation is required even for a scalar SQL row.
-      if(command.kind==='buy') return check(await getClient().rpc('create_purchase_order',{p_symbol:command.ticker??'',p_amount:command.amountIdr,p_idempotency_key:command.id,p_simulate_failure:command.outcome==='failed'}).single())
+      if (command.kind === 'buy') {
+        const args = { p_symbol: command.ticker ?? '', p_amount: command.amountIdr, p_idempotency_key: command.id, p_simulate_failure: command.outcome === 'failed' }
+        if (command.quote) return check(await getClient().rpc('create_reviewed_purchase_order', {
+          ...args, p_price: command.quote.priceIdr, p_fee: command.quote.feeIdr,
+        }).single())
+        return check(await getClient().rpc('create_purchase_order', args).single())
+      }
       return check(await getClient().rpc('create_demo_top_up',{p_amount:command.amountIdr,p_payment_code:command.method,p_idempotency_key:command.id,p_simulate_failure:command.outcome==='failed'}).single())
     },
     async execute(id: string) {requireOnline();return check(await getClient().rpc('execute_transaction',{p_transaction_id:id}).single())},

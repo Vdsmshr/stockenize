@@ -2,12 +2,16 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '../types/database.types.ts'
 import { check, requireOnline } from './errors.ts'
 import { clearRequestKeys } from '../utils/requestKey.ts'
-type AuthClient = Pick<SupabaseClient<Database>['auth'], 'signInWithPassword' | 'signUp' | 'resetPasswordForEmail' | 'updateUser' | 'signOut' | 'signInWithOAuth'>
+type AuthClient = Pick<SupabaseClient<Database>['auth'], 'signInWithPassword' | 'signUp' | 'resend' | 'resetPasswordForEmail' | 'updateUser' | 'signOut' | 'signInWithOAuth'>
 export function createAuthService(auth: () => AuthClient, origin: () => string) {
   const redirect = (path: string) => new URL(path,origin()).href
   return {
     async login(email: string,password: string) { requireOnline(); return check(await auth().signInWithPassword({email,password})) },
     async register(email: string,password: string) { requireOnline(); return check(await auth().signUp({email,password,options:{emailRedirectTo:redirect('/auth/callback')}})) },
+    async resendConfirmation(email: string) {
+      requireOnline()
+      check(await auth().resend({ type: 'signup', email, options: { emailRedirectTo: redirect('/auth/callback') } }))
+    },
     async resetPassword(email: string) { requireOnline(); check(await auth().resetPasswordForEmail(email,{redirectTo:redirect('/update-password')})) },
     async updatePassword(password: string) { requireOnline(); check(await auth().updateUser({password})) },
     async logout() {

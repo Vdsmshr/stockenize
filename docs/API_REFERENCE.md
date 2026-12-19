@@ -1,22 +1,25 @@
 # API and service reference
 
-All money RPCs require an authenticated Supabase session; user identity is derived from auth.uid(). No RPC accepts a wallet balance, final fee, execution price, portfolio ID or ownership ID from the browser. PUBLIC and anon execution is revoked. The publishable key alone cannot invoke them.
+Browser money RPCs derive user identity from auth.uid(). The test-chain settlement function takes identity from a verified Supabase access token and invokes service-role RPCs. No RPC accepts a wallet balance, final fee, execution price, portfolio ID or ownership ID from the browser. PUBLIC and anon execution is revoked. The publishable key alone cannot invoke them.
 
 | RPC | Parameters | Result | Validation / errors |
 | --- | --- | --- | --- |
 | quote_purchase | p_symbol text, p_amount numeric | JSON equity_id, unit_price, subtotal, fee, total_amount, quantity | Active equity; whole positive IDR; configured/equity minimum; fee-inclusive cap. AUTH_REQUIRED, EQUITY_UNAVAILABLE, INVALID_AMOUNT, AMOUNT_EXCEEDS_CAP, CONFIGURATION_REQUIRED |
 | create_purchase_order | p_symbol, p_amount, p_idempotency_key UUID, optional p_simulate_failure=false | Stored transactions composite row, initially pending; creates matching order | Complete onboarding, own zero-or-funded wallet/portfolio, authoritative quote; replay must match payload. ONBOARDING_REQUIRED, ACCOUNT_NOT_INITIALIZED, IDEMPOTENCY_CONFLICT, quote errors; simulated failure opt-in requires demo enabled |
 | create_demo_top_up | p_amount, p_payment_code, p_idempotency_key UUID, optional p_simulate_failure=false | Pending transaction plus top_up_requests row | Explicit demo_enabled, complete onboarding, active payment method, integer minimum Rp10.000 and wallet capacity. DEMO_DISABLED, INVALID_AMOUNT, PAYMENT_METHOD_UNAVAILABLE, WALLET_CAP_EXCEEDED, IDEMPOTENCY_CONFLICT |
+| create_reviewed_purchase_order | Purchase fields plus p_price and p_fee | Stored transaction | Checks that price and fee match the authoritative stored order. A changed quote aborts creation. |
+| reserve_blockchain_purchase | p_user_id, p_transaction_id, p_chain_id, p_contract, p_wallet, p_deadline | Processing or stored terminal transaction | Service role only. Locks and verifies the purchase and creates one cash reservation. |
+| finish_blockchain_purchase | p_user_id, p_transaction_id, optional p_tx_hash and p_block_number | Completed or expired failed transaction | Service role only. Called after canonical event and receipt verification or expiry verification. |
 | execute_transaction | p_transaction_id UUID | Stored terminal transaction, or same completed/failed row on replay | Own wallet/transaction locks, current quote recheck, cash/cap checks; applies ledger/holdings atomically. TRANSACTION_UNAVAILABLE, ACCOUNT_NOT_INITIALIZED, DEMO_DISABLED; business failures persist failed status without money changes |
 | is_admin | none | boolean | DB user_roles lookup for current caller; not user metadata. Policy helper, not role assignment |
 
 Recorded failure_code values: SIMULATED_FAILURE, INSUFFICIENT_BALANCE, QUOTE_CHANGED, EQUITY_UNAVAILABLE, PAYMENT_METHOD_UNAVAILABLE, WALLET_CAP_EXCEEDED. Unexpected SQL errors abort the whole RPC and leave prior pending records unchanged. The frontend maps errors to curated messages; it never renders raw SQL error text. Start a new attempt after a stored failed result; retry an uncertain pending request with the same ID/key.
 
 ```ts
-const { data, error } = await supabase.rpc('create_purchase_order', {
+const { data, error } = await supabase.rpc('create_reviewed_purchase_order', {
   p_symbol: 'BBCA', p_amount: 100000,
   p_idempotency_key: requestId,
-  p_simulate_failure: false,
+  p_simulate_failure: false, p_price: displayedPrice, p_fee: displayedFee,
 }).single()
 // Only after creation is acknowledged, execute using data.id.
 // A completed result is required before showing purchase success.
@@ -42,4 +45,4 @@ Queries live outside screen components. src/lib/supabase.ts exposes the one type
 | transactionService.list | own userId, page=0, status=all, ascending=false → rows+exact count | 20 per page, date+ID stable ordering; status filters pending/completed/failed |
 | transactionService.get | transaction UUID → presentation DemoOrder | Own receipt via RLS; resolves related order/equity or top-up/method; missing/unsupported rows produce safe error |
 
-AccountProvider combines independent queries once per refresh, clears stale identities, refreshes after writes and on focus/reconnection, and exposes explicit retry. It does not replay financial calls on reconnection. TransactionScreen alone executes the explicitly submitted pending intent on its processing route; history pending receipts require explicit execution. Browser financial snapshots are in-memory only and timestamped. Session restoration/token refresh is handled by AuthProvider and the SDK.
+AccountProvider combines independent queries once per refresh, clears stale identities, refreshes after writes and on focus/reconnection, and exposes explicit retry. It does not replay financial calls on reconnection. TransactionScreen reads on mount. Execution and test-chain reconciliation require explicit online actions. The same-origin `POST /api/allocation` accepts authenticated details, reserve, reconcile and balances requests. Its responses use Cache-Control no-store. Browser financial snapshots are in-memory only and timestamped. Session restoration/token refresh is handled by AuthProvider and the SDK.

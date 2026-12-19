@@ -44,22 +44,6 @@ export interface Database {
           created_at: string
           updated_at: string
         }; Insert: Partial<Database['public']['Tables']['portfolios']['Row']>; Update: Partial<Database['public']['Tables']['portfolios']['Row']>; Relationships: [] }
-      transactions: { Row: {
-          id: string
-          user_id: string
-          wallet_id: string
-          transaction_type: Database['public']['Enums']['transaction_kind']
-          amount: number
-          currency: string
-          status: Database['public']['Enums']['operation_status']
-          reference_number: string
-          idempotency_key: string
-          description: string
-          failure_code: string | null
-          simulate_failure: boolean
-          created_at: string
-          completed_at: string | null
-        }; Insert: Partial<Database['public']['Tables']['transactions']['Row']>; Update: Partial<Database['public']['Tables']['transactions']['Row']>; Relationships: [] }
       orders: { Row: {
           id: string
           transaction_id: string
@@ -165,6 +149,37 @@ export interface Database {
           description: string
           updated_at: string
         }; Insert: Partial<Database['public']['Tables']['app_settings']['Row']>; Update: Partial<Database['public']['Tables']['app_settings']['Row']>; Relationships: [] }
+      transactions: { Row: {
+          id: string
+          user_id: string
+          wallet_id: string
+          transaction_type: Database['public']['Enums']['transaction_kind']
+          amount: number
+          currency: string
+          status: Database['public']['Enums']['operation_status']
+          reference_number: string
+          idempotency_key: string
+          description: string
+          failure_code: string | null
+          simulate_failure: boolean
+          created_at: string
+          completed_at: string | null
+          settlement_mode: string
+        }; Insert: Partial<Database['public']['Tables']['transactions']['Row']>; Update: Partial<Database['public']['Tables']['transactions']['Row']>; Relationships: [] }
+      blockchain_allocations: { Row: {
+          transaction_id: string
+          user_id: string
+          wallet_id: string
+          chain_id: number
+          contract_address: string
+          wallet_address: string
+          symbol: string
+          micro_units: number
+          deadline: number
+          status: string
+          tx_hash: string | null
+          block_number: number | null
+        }; Insert: Partial<Database['public']['Tables']['blockchain_allocations']['Row']>; Update: Partial<Database['public']['Tables']['blockchain_allocations']['Row']>; Relationships: [] }
     }
     Views: {
       v_portfolio_holdings: { Row: {
@@ -207,6 +222,21 @@ export interface Database {
           equity_value: number | null
           acquisition_cost: number | null
         }; Relationships: [] }
+      v_wallet_balances: { Row: {
+          user_id: string | null
+          currency: string | null
+          balance: number | null
+          reserved_balance: number | null
+          available_balance: number | null
+        }; Relationships: [] }
+      v_blockchain_balances: { Row: {
+          user_id: string | null
+          chain_id: number | null
+          contract_address: string | null
+          wallet_address: string | null
+          symbol: string | null
+          settled_micro_units: string | null
+        }; Relationships: [] }
     }
     Functions: {
       is_admin: { Args: Record<string, never>; Returns: boolean }
@@ -214,6 +244,9 @@ export interface Database {
       create_purchase_order: { Args: { p_symbol: string; p_amount: number; p_idempotency_key: string; p_simulate_failure?: boolean }; Returns: Database['public']['Tables']['transactions']['Row'][] }
       create_demo_top_up: { Args: { p_amount: number; p_payment_code: string; p_idempotency_key: string; p_simulate_failure?: boolean }; Returns: Database['public']['Tables']['transactions']['Row'][] }
       execute_transaction: { Args: { p_transaction_id: string }; Returns: Database['public']['Tables']['transactions']['Row'][] }
+      create_reviewed_purchase_order: { Args: { p_symbol: string; p_amount: number; p_idempotency_key: string; p_simulate_failure: boolean; p_price: number; p_fee: number }; Returns: Database['public']['Tables']['transactions']['Row'][] }
+      reserve_blockchain_purchase: { Args: { p_user_id: string; p_transaction_id: string; p_chain_id: number; p_contract: string; p_wallet: string; p_deadline: number }; Returns: Database['public']['Tables']['transactions']['Row'][] }
+      finish_blockchain_purchase: { Args: { p_user_id: string; p_transaction_id: string; p_tx_hash?: string; p_block_number?: number }; Returns: Database['public']['Tables']['transactions']['Row'][] }
     }
     Enums: {
       app_role: 'investor' | 'admin'

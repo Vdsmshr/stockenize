@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from 'react'
-import type { ReactNode } from 'react'
+import type { ReactNode, RefObject } from 'react'
 import { Button, Icon } from './Button'
 
 export interface BottomSheetProps {
@@ -7,11 +7,12 @@ export interface BottomSheetProps {
   title: string
   description?: string
   onClose: () => void
+  returnFocus?: RefObject<HTMLElement | null>
   children: ReactNode
 }
 
 /** Native modal semantics provide focus trapping, Escape, and focus restoration. */
-export function BottomSheet({ open, title, description, onClose, children }: BottomSheetProps) {
+export function BottomSheet({ open, title, description, onClose, returnFocus, children }: BottomSheetProps) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const descriptionId = useId()
@@ -22,7 +23,8 @@ export function BottomSheet({ open, title, description, onClose, children }: Bot
   }, [open])
   return (
     <dialog ref={ref} aria-labelledby={titleId} aria-describedby={description ? descriptionId : undefined}
-      onCancel={onClose} onClose={onClose} onClick={event => { if (event.target === event.currentTarget) onClose() }}
+      onCancel={onClose} onClose={() => { onClose(); returnFocus?.current?.focus({ preventScroll: true }) }}
+      onClick={event => { if (event.target === event.currentTarget) onClose() }}
       className="fixed inset-x-0 bottom-0 top-auto m-0 mx-auto max-h-[85dvh] w-full max-w-lg overflow-hidden rounded-t-xl border border-border-brand bg-surface p-0 text-on-surface backdrop:bg-scrim open:flex open:flex-col">
       <div className="flex min-h-0 flex-col" onClick={event => event.stopPropagation()}>
         <div className="mx-auto mt-space-sm h-1 w-10 shrink-0 rounded-full bg-outline-variant" />

@@ -43,7 +43,7 @@ export function ChartCard({ label, value, points, change, badge, caption, startL
   }).join(' ')
   const last = coordinates[coordinates.length - 1]
   const area = last ? `${path} L${last.x},144 L${coordinates[0].x},144 Z` : ''
-  const color = tone === 'positive' ? 'var(--color-positive)' : tone === 'negative' ? 'var(--color-negative)' : 'var(--color-chart-blue)'
+  const color = tone === 'positive' ? 'var(--color-positive)' : tone === 'negative' ? 'var(--color-negative)' : 'var(--color-chart-primary)'
   const highlightColor = tone === 'primary' ? 'var(--color-chart-highlight)' : color
   return (
     <SurfaceCard className={className}>

@@ -2,11 +2,11 @@
 
 ## Authority and brand
 
-`src/index.css` is the executable Tailwind 4 theme. `design.md` inventories its colors/fonts/spacing/radii. Actual assets `public/stockenize-full.png` and `stockenize-mini.png` define Stockenize branding. Historical `design/stokenize/DESIGN.md` and HTML/PNG exports remain purple archival references; they do not override the blue theme. User-facing product spelling is Stockenize; historical filenames/data strings are retained.
+`src/index.css` is the executable Tailwind 4 theme. `design.md` inventories its colors/fonts/spacing/radii. Actual assets `public/stockenize-full.png` and `stockenize-mini.png` define Stockenize branding. The supplied purple palette defines the live theme. The local Stitch HTML and PNG exports guide layouts, hierarchy and density. User-facing product spelling is Stockenize; historical filenames/data strings are retained.
 
 ## Foundations
 
-- Brand: royal blue primary, cyan/teal accents, navy foreground, pale blue surfaces. Pair `primary/on-primary`, `error-container/on-error-container`, `tertiary-container/on-tertiary-container`. Positive/negative figures use dark semantic text plus signed amounts and trend icons; color is supplemental.
+- Brand uses #6D4AFF primary, #5146E5 secondary, #8B7CFF tertiary and #17152A neutral with white cards and lavender surfaces. Pair `primary/on-primary`, `error-container/on-error-container`, `tertiary-container/on-tertiary-container`. Positive/negative figures use dark semantic text plus signed amounts and trend icons; color is supplemental.
 - Typography: Inter with system sans fallback, JetBrains Mono with system mono fallback. Roles: headline-lg-mobile (1.75rem), headline-md (1.5rem), headline-sm (1.25rem), body-lg/md/sm (1/.875/.75rem), metric-headline (2rem), label-mono/sm (.75/.625rem). Financial values use tabular numerals.
 - Spacing: numeric spacing is theme .25rem; space-xs/sm/md/lg/xl and gutter-mobile express consistent rhythm. Layout uses flex, 100dvh and min-h-0 scrolling, not fixed pixel page heights.
 - Radius: theme sm/default/md/lg/xl/full, with named investment/featured card radii retained. Elevation is restrained: border/surface contrast, optional shadow-sm; no elaborate glass effects.
@@ -28,7 +28,7 @@ States: route Suspense status for loading, pending transaction live announcement
 
 Shell fills width up to 32rem, centered on a pale desktop canvas. Header/tabs sit outside the scrollable main, safe-area padding at both ends. At 320px, cards wrap financial facts; industry pills scroll locally. Inputs stay in main flow for keyboard access. Text can be selected and viewport zoom is enabled. Global focus-visible outline, reduced-motion rules, semantic forms and signed gain/loss values are required. Route changes set the document title and focus the content container.
 
-Browser evidence covers representative sizes and dialog focus restoration (TESTING.md). Full screen-reader, contrast certification, native installation and physical keyboard/safe-area testing are not claimed.
+See FINAL_QA_REPORT for the browser evidence and the reference-screen verification checklist. Full screen-reader, contrast certification, native installation and physical keyboard/safe-area testing are not claimed.
 
 ## Supabase states
 

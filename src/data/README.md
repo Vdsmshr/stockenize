@@ -44,7 +44,7 @@ and `src/types/screens.ts`.
   Vite bundle those assets when the data is used.
 - Equity logo URLs are copied from the market HTML; these remain external image
   references and need a connection unless cached. No remote assets are downloaded.
-- `brandLogo.ts` / `BrandLogoData` preserves the logo reference as a decoded SVG
+- `brandLogo.ts` references the supplied purple PNG variants
   data URI. The reference HTML and screenshot actually display raw base64 text.
   The original design files and PWA placeholders remain unchanged.
 

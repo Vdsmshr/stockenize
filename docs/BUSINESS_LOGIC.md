@@ -1,6 +1,6 @@
 # Financial business rules
 
-Authoritative accounting is PostgreSQL, not the former local ledger. Currency is IDR, money fields are exact numeric scale0, quantities numeric(24,6), and one token represents one share in the simulation. One traditional lot is 100 shares. No real asset backing/minting/payment is implied. New accounts start with zero cash and empty holdings.
+Authoritative accounting is PostgreSQL, not the former local ledger. Currency is IDR, money fields are exact numeric scale0, quantities numeric(24,6), and one token represents one share in the simulation. One traditional lot is 100 shares. The educational contract can issue test tokens. The simulation carries no real asset backing or payment. New accounts start with zero cash and empty holdings.
 
 The configured initial fee is 50 basis points (0.5%); minimum investment is max(equity.minimum_purchase_amount, trading_rules.minimum_amount), initially Rp10.000. Wallet cap is Rp100.000.000. Quantity = floor(investment / authoritative price × 1,000,000) / 1,000,000. Fee = ceil(investment × fee_bps /10,000). Total debit = subtotal+fee. At the initial fee/cap, maximum investment is Rp99.502.487, leaving room for its rounded fee. Below-one-microtoken residual remains in acquisition cost. Formatting uses id-ID; display rounding does not modify ledger numbers.
 
@@ -9,6 +9,7 @@ The configured initial fee is 50 basis points (0.5%); minimum investment is max(
 1. UI retrieves quote_purchase for the selected ticker/amount. Invalid/out-of-range values are rejected; no browser-provided fee/balance is trusted.
 2. Confirmation creates a pending transaction and order using the current DB quote, an opaque UUID idempotency key and own wallet/portfolio. Wallet lock serializes competing creations. Same key+same payload returns the same transaction; a different payload raises a conflict.
 3. Processing calls execute_transaction. It always locks own wallet before transaction, checks actual ownership, status, equity activity, current price/fee and available cash. A changed quote becomes a stored failed result instead of charging a new price without review.
+   In test-chain mode the wallet reserves cash against the reviewed quote. Available cash excludes the reservation. A verified finalized receipt is required for the debit, and a verified expired allocation releases the reservation.
 4. Success debits the wallet, inserts one debit ledger row, upserts quantity/cost and marks order+transaction completed in one database transaction. Only after that stored result is shown may the UI report success.
 5. Expected insufficient funds/simulated failure creates a failed terminal result, no debit/ledger/holding. Unexpected constraint/storage errors are not swallowed: PostgreSQL rolls back all mutations. A pre-existing pending creation remains pending and can be explicitly retried after the underlying issue is resolved.
 

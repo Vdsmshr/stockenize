@@ -15,5 +15,5 @@ export function ProtectedRoute({ profile=true }: { profile?: boolean }) {
   if (access==='account-loading') return <p role="status" className="p-space-lg">Loading your account…</p>
   if (access==='error') return <DemoPage title="Account unavailable"><NoticePanel variant="error">{account.error ?? 'Your account could not be loaded.'}</NoticePanel><Button onClick={() => { void account.refresh() }}>Retry connection</Button><Button variant="secondary" onClick={() => { void authService.logout().catch(() => {}) }}>Return to sign in</Button></DemoPage>
   if (access==='onboarding') return <Navigate to="/onboarding" replace />
-  return <Outlet />
+  return <Outlet key={auth.session?.user.id} />
 }

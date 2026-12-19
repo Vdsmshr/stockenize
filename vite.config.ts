@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { allocationMiddleware } from './server/vite-allocation.ts'
 
 // Resolve manifest colors from the same source as the UI theme.
 const theme = readFileSync(new URL('./src/index.css', import.meta.url), 'utf8')
@@ -14,7 +15,7 @@ function themeColor(name: string): string {
 }
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   build: {
     rolldownOptions: {
       output: { codeSplitting: { groups: [{ name: 'supabase', test: /node_modules[\\/]@supabase[\\/]/ }] } },
@@ -23,6 +24,11 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    allocationMiddleware({ ...process.env, ...loadEnv(mode, process.cwd(), '') }),
+    {
+      name: 'stockenize-theme-color',
+      transformIndexHtml: html => html.replace('__STOCKENIZE_THEME_COLOR__', themeColor('primary')),
+    },
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
@@ -62,8 +68,9 @@ export default defineConfig({
         // use the network and must never enter a shared service-worker cache.
         skipWaiting: false,
         clientsClaim: true,
-        globPatterns: ['**/*.{js,css,html,png,svg,ico,woff,woff2}'],
+        globPatterns: ['**/*.{js,css,html,png,svg,ico,webp,woff,woff2}'],
         navigateFallback: '/index.html',
+        navigateFallbackDenylist: [/^\/api(?:\/|$)/],
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
@@ -88,4 +95,4 @@ export default defineConfig({
       },
     }),
   ],
-})
+}))

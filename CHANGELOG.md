@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-19 - Purple brand and optional test-chain purchases
+
+- Restored the supplied purple palette, wordmark, emblem, Stitch welcome illustration and PWA assets.
+- Added password confirmation, verification resend, in-dialog recovery feedback, and explicit processing actions.
+- Added ERC-1155 test tokens and verified receipt reconciliation for wallet-authorized allocations. The forward PostgreSQL migration pins settlement mode and protects pending cash reservations.
+- Fixed platform-dependent SQL bundle checks and the Windows Vite config loader issue. Added contract, database integration and browser regression coverage.
+- Applied the approved forward migration after the hosted database connection recovered. Verified two Dashboard-confirmed users, password update, demo funding and purchase, receipt isolation and a single debit after duplicate requests from two tabs.
+
 ## 2026-12-01 — Supabase integration
 
 ### Added

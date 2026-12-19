@@ -5,14 +5,19 @@ test('welcome, sign-in, and registration fit the supported widths', async ({ pag
   page.on('pageerror', error => errors.push(error.message))
   for (const width of [320, 360, 375, 390, 412, 430, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: width >= 768 ? 900 : 740 })
-    for (const [route, header] of [['/welcome', 'Welcome'], ['/login', 'Sign in'], ['/login?mode=register', 'Create account']]) {
+    for (const [route, title, heading] of [
+      ['/welcome', 'Welcome', 'Own a piece of what matters.'],
+      ['/login', 'Sign in', 'Welcome back'],
+      ['/login?mode=register', 'Create account', 'Start investing with your funds'],
+    ]) {
       await page.goto(route)
-      await expect(page.getByRole('heading', { name: header, exact: true })).toBeVisible()
+      await expect(page).toHaveTitle(`${title} · Stockenize`)
+      await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible()
       expect(await page.locator('main').evaluate(element => element.scrollWidth)).toBeLessThanOrEqual(Math.min(width, 512))
       expect(await page.locator('main').evaluate(element => Math.ceil(element.getBoundingClientRect().width))).toBeLessThanOrEqual(Math.min(width, 512))
       await expect(page.locator('main img').first()).toHaveJSProperty('complete', true)
       expect(await page.locator('main img').first().evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
-      if (width === 390 || width === 1440) await page.screenshot({ path: info.outputPath(`${header}-${width}.png`), animations: 'disabled' })
+      if (width === 390 || width === 1440) await page.screenshot({ path: info.outputPath(`${title}-${width}.png`), animations: 'disabled' })
     }
   }
   expect(errors).toEqual([])

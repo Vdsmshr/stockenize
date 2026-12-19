@@ -1,11 +1,11 @@
 import { useNavigate } from 'react-router-dom'
 import { DemoPage } from '../components/layout/DemoPage'
-import { AssetIdentity, Button, Chip, KeyValueSummary, NoticePanel, PriceChangeIndicator, SurfaceCard } from '../components/ui'
+import { AssetIdentity, Button, KeyValueSummary, PriceChangeIndicator, SurfaceCard } from '../components/ui'
 import { useDemo } from '../context/useDemo'
 import { idr, positionValue } from '../utils/finance'
 
 export function HomeScreen() {
-  const { state, equities, rules } = useDemo()
+  const { state, equities } = useDemo()
   const navigate = useNavigate()
   const invested = state.holdings.reduce((sum, h) => sum + h.costIdr, 0)
   const value = state.holdings.reduce((sum, h) => sum + positionValue(h.microUnits, equities.find(e => e.ticker === h.ticker)!.priceIdr), 0)

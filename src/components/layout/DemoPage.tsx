@@ -3,8 +3,7 @@ import type { ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import AppShell from "./AppShell";
-import { BottomTabBar, NoticePanel, ScreenHeader } from "../ui";
-import { screenBrandImages } from "../../data/brandLogo";
+import { BottomTabBar, NoticePanel } from "../ui";
 import { bottomTabs } from "../../data/navigation";
 import { useAccount } from "../../context/useDemo";
 import { useOnline } from "../../hooks/useOnline";
@@ -12,7 +11,6 @@ import { useOnline } from "../../hooks/useOnline";
 export function DemoPage({
   title,
   tab,
-  back,
   children,
 }: {
   title: string;

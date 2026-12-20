@@ -23,7 +23,7 @@ test('registration/login use only Supabase Auth credentials and verified callbac
 test('recovery/update/OAuth/logout delegate to the SDK with correct options',async()=>{
   online(true);const {service,calls}=fixture()
   await service.resetPassword('person@example.invalid');await service.updatePassword('fictional-new-password');await service.google();await service.logout()
-  assert.equal(calls[0].args[1].redirectTo,'https://stockenize.example/update-password')
+  assert.equal(calls[0].args[1].redirectTo,'https://stockenize.example/update-password?recovery=1')
   assert.deepEqual(calls[1].args,[{password:'fictional-new-password'}])
   assert.equal(calls[2].args[0].provider,'google');assert.deepEqual(calls[3].args,[{scope:'local'}])
 })

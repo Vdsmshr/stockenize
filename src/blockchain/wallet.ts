@@ -3,9 +3,10 @@ import type { Address, EIP1193Provider, Hex } from 'viem'
 import { hardhat, sepolia } from 'viem/chains'
 import { orderKey, tokensAbi } from './protocol'
 import type { AllocationNetwork } from './protocol'
+import { switchWalletNetwork } from './browserWallet'
 import { requireOnline, ServiceError } from '../services/errors'
 
-type BrowserProvider = EIP1193Provider & { removeListener: EIP1193Provider['on'] }
+export type BrowserProvider = EIP1193Provider & { removeListener: EIP1193Provider['on'] }
 
 export function injectedProvider(): BrowserProvider | undefined {
   return (window as Window & { ethereum?: BrowserProvider }).ethereum
@@ -29,16 +30,18 @@ export async function allocationAction(token: string, id: string, action: 'detai
   return result
 }
 
-export async function connectWallet(provider: BrowserProvider, token: string, id: string) {
+export async function connectWallet(provider: BrowserProvider, token: string, id: string, previouslyConnected = false) {
   const details = await allocationAction(token, id, 'details')
   if ((details.chainId !== 31337 && details.chainId !== 11155111) || !details.contract || !isAddress(details.contract)
     || !details.message) throw new ServiceError('This purchase is unavailable. Check its current status.')
   const network = { chainId: details.chainId, contract: getAddress(details.contract) } satisfies AllocationNetwork
   const wallet = walletClient(provider, network)
-  const [address] = await wallet.requestAddresses()
+  const approved = previouslyConnected ? await wallet.getAddresses() : []
+  const [address] = approved.length ? approved : await wallet.requestAddresses()
   if (!address) throw new ServiceError('Select a wallet account and try again.')
   if (await wallet.getChainId() !== network.chainId) {
-    throw new ServiceError(network.chainId === 11155111 ? 'Select Ethereum Sepolia in your wallet, then reconnect.' : 'Select the local test network (31337) in your wallet, then reconnect.')
+    await switchWalletNetwork(provider, network.chainId)
+    if (await wallet.getChainId() !== network.chainId) throw new ServiceError('Select the required test network and reconnect.')
   }
   return { wallet, network, address, message: details.message }
 }

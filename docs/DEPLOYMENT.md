@@ -10,3 +10,9 @@ Use the repository root and the Vite preset on Vercel. Select a supported Node 2
 6. Smoke test direct links, sign-in and password callbacks, two independent accounts, onboarding, virtual top-up/purchase/ledger/history, an insufficient-funds case, explicit retry, logout and offline read recovery. For chain mode test signature rejection, a pending purchase after refresh, a confirmed allocation and its explorer link. Verify installation and prompt-based updates on physical devices.
 
 The approved forward migration is installed in the hosted Stockenize project. The two-account browser walkthrough passed against hosted Auth and PostgREST using the production build served locally. Vercel Preview, deployment callbacks, email delivery and Sepolia remain open. See [Final QA](FINAL_QA_REPORT.md).
+
+## Preview rollout for the refinement
+
+Apply the two December 20 forward migrations to an authorized preview Supabase project with Storage. Verify the avatar bucket and owner policy, then allowlist the actual preview URLs for `/auth/callback`, `/update-password`, and `/update-password?recovery=1`. Configure SMTP and test delivery with a dedicated mailbox. The frontend expects the profile RPC after migration.
+
+The optional public `VITE_TEST_CHAIN_ID` controls Profile’s expected wallet network. Leave it unset for Sepolia or set it to `31337` for local Hardhat, matching server `CHAIN_ID`. Purchase verification uses the server’s configured chain and contract. Keep all server chain credentials in Preview-only variables and complete [the test-chain setup](BLOCKCHAIN.md) before enabling it.

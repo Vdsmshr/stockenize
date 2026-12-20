@@ -14,13 +14,17 @@ export interface AssetIdentityProps {
   className?: string
 }
 
+const logos: Record<string, string> = { BBCA: '/stocks/BBCA.png', BBRI: '/stocks/BBRI.png', GOTO: '/stocks/GOTO.png' }
+
 /** Issuer logo, ticker/category badge, and company label used on equity cards. */
 export function AssetIdentity({ ticker, name, imageSrc, imageAlt, monogram, category, badge, size = 'default', className = '' }: AssetIdentityProps) {
   const [failedSrc, setFailedSrc] = useState<string>()
+  const logo = logos[ticker.toUpperCase()] ?? imageSrc
+  const showLogo = logo && failedSrc !== logo
   return (
     <div className={`flex min-w-0 items-center gap-space-sm ${className}`}>
-      <span className={`flex shrink-0 items-center justify-center overflow-hidden rounded-md bg-primary-fixed font-sans font-bold text-primary ${size === 'compact' ? 'size-9 text-body-md' : 'size-12 text-body-lg'}`}>
-        {imageSrc && failedSrc !== imageSrc ? <img src={imageSrc} alt={imageAlt ?? `${name} logo`} onError={() => setFailedSrc(imageSrc)} className="size-full object-contain" /> : <span aria-hidden="true">{monogram ?? ticker.slice(0, 3)}</span>}
+      <span className={`flex shrink-0 items-center justify-center overflow-hidden rounded-md font-sans font-bold text-primary ${showLogo ? '' : 'bg-primary-fixed'} ${size === 'compact' ? 'size-9 text-body-md' : 'size-12 text-body-lg'}`}>
+        {showLogo ? <img src={logo} alt={imageAlt ?? `${name} logo`} onError={() => setFailedSrc(logo)} className="size-full object-contain" /> : <span aria-hidden="true">{monogram ?? ticker.slice(0, 3)}</span>}
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-1">

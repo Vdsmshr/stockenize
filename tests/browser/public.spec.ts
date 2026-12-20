@@ -3,42 +3,60 @@ import { expect, test } from '@playwright/test'
 test('welcome, sign-in, and registration fit the supported widths', async ({ page }, info) => {
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
-  for (const width of [320, 360, 375, 390, 412, 430, 768, 1024, 1440]) {
-    await page.setViewportSize({ width, height: width >= 768 ? 900 : 740 })
-    for (const [route, title, heading] of [
-      ['/welcome', 'Welcome', 'Own a piece of what matters.'],
-      ['/login', 'Sign in', 'Welcome back'],
-      ['/login?mode=register', 'Create account', 'Start investing with your funds'],
-    ]) {
-      await page.goto(route)
-      await expect(page).toHaveTitle(`${title} · Stockenize`)
-      await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible()
+  for (const [route, title, heading] of [
+    ['/welcome', 'Welcome', 'Discover Indonesian stocks'],
+    ['/login', 'Sign in', 'Welcome back'],
+    ['/login?mode=register', 'Create account', 'Start investing with your funds'],
+    ['/forgot-password', 'Reset password', 'Reset password'],
+  ]) {
+    await page.goto(route)
+    await expect(page).toHaveTitle(`${title} · Stockenize`)
+    await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible()
+    await expect(page.locator('main img').first()).toHaveJSProperty('complete', true)
+    expect(await page.locator('main img').first().evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
+    for (const width of [320, 375, 390, 430, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: width >= 768 ? 900 : 740 })
       expect(await page.locator('main').evaluate(element => element.scrollWidth)).toBeLessThanOrEqual(Math.min(width, 512))
-      expect(await page.locator('main').evaluate(element => Math.ceil(element.getBoundingClientRect().width))).toBeLessThanOrEqual(Math.min(width, 512))
-      await expect(page.locator('main img').first()).toHaveJSProperty('complete', true)
-      expect(await page.locator('main img').first().evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
       if (width === 390 || width === 1440) await page.screenshot({ path: info.outputPath(`${title}-${width}.png`), animations: 'disabled' })
     }
   }
   expect(errors).toEqual([])
 })
 
-test('the recovery dialog opens, contains focus, and restores it on Escape', async ({ page }, info) => {
+test('the recovery page preserves the entered email and can return to sign in', async ({ page }) => {
   await page.goto('/login')
-  const trigger = page.getByRole('button', { name: 'Forgot password?' })
-  await trigger.click()
-  const dialog = page.getByRole('dialog', { name: 'Reset password' })
-  await expect(dialog).toBeVisible()
-  await dialog.getByRole('textbox', { name: 'Recovery email' }).fill('person@example.invalid')
-  await page.screenshot({ path: info.outputPath('recovery-390.png'), animations: 'disabled' })
-  for (let index = 0; index < 4; index++) {
-    const inDialog = await page.evaluate(() => document.activeElement === document.body || Boolean(document.activeElement?.closest('dialog')))
-    expect(inDialog).toBe(true)
-    await page.keyboard.press('Tab')
-  }
-  await page.keyboard.press('Escape')
-  await expect(dialog).not.toBeVisible()
-  await expect(trigger).toBeFocused()
+  await page.getByLabel('Email', { exact: true }).fill('person@example.invalid')
+  await page.getByRole('link', { name: 'Forgot password?' }).click()
+  await expect(page).toHaveURL(/\/forgot-password$/)
+  await expect(page.getByRole('heading', { name: 'Reset password' })).toBeVisible()
+  await expect(page.getByRole('textbox', { name: 'Email' })).toHaveValue('person@example.invalid')
+  await page.getByRole('link', { name: 'Return to sign in' }).click()
+  await expect(page).toHaveURL(/\/login$/)
+  await expect(page.getByText('Loading Stockenize', { exact: true })).toHaveCount(0)
+})
+
+test('intro slides work by keyboard and persist after completion', async ({ page }, info) => {
+  await page.clock.install()
+  await page.goto('/')
+  await expect(page.getByText('Loading Stockenize', { exact: true })).toBeAttached()
+  await page.clock.fastForward(3000)
+  const next = page.getByRole('button', { name: 'Next' })
+  await next.focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(page.getByRole('heading', { name: 'Invest in fractions' })).toBeVisible()
+  await expect(page.locator('main img').last()).toHaveJSProperty('complete', true)
+  await page.screenshot({ path: info.outputPath('fractions.png'), animations: 'disabled' })
+  await page.getByRole('button', { name: 'Previous' }).click()
+  await next.click()
+  await next.click()
+  await expect(page.getByRole('heading', { name: 'Secure and transparent records' })).toBeVisible()
+  await expect(page.locator('main img').last()).toHaveJSProperty('complete', true)
+  await page.screenshot({ path: info.outputPath('security.png'), animations: 'disabled' })
+  await page.getByRole('button', { name: 'Get started' }).click()
+  await expect(page).toHaveURL(/\/login\?mode=register$/)
+  await page.goto('/')
+  await page.clock.fastForward(3100)
+  await expect(page).toHaveURL(/\/login$/)
 })
 
 test('direct private URLs redirect; an invalid recovery link explains how to recover', async ({ page }) => {

@@ -12,7 +12,7 @@ export function createAuthService(auth: () => AuthClient, origin: () => string) 
       requireOnline()
       check(await auth().resend({ type: 'signup', email, options: { emailRedirectTo: redirect('/auth/callback') } }))
     },
-    async resetPassword(email: string) { requireOnline(); check(await auth().resetPasswordForEmail(email,{redirectTo:redirect('/update-password')})) },
+    async resetPassword(email: string) { requireOnline(); check(await auth().resetPasswordForEmail(email,{redirectTo:redirect('/update-password?recovery=1')})) },
     async updatePassword(password: string) { requireOnline(); check(await auth().updateUser({password})) },
     async logout() {
       // The installed SDK removes the local session before attempting server

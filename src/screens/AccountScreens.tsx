@@ -1,6 +1,5 @@
-import { useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { screenBrandImages } from "../data/brandLogo";
 import { DemoPage } from "../components/layout/DemoPage";
 import {
   Button,
@@ -8,52 +7,38 @@ import {
   PaymentMethodOption,
   SurfaceCard,
   TextInput,
+  ProfileAvatar,
 } from "../components/ui";
+import { useAuth } from '../hooks/useAuth'
+import { initials } from '../utils/initials'
+import { PageHeading } from '../components/ui/PageHeading'
 import { useDemo } from "../context/useDemo";
 import { investorProfileOnboardingData as data } from "../data/investorProfileOnboarding";
 import type { DemoProfile } from "../types/runtime";
 import { authService } from "../services/auth.service";
 import { friendlyError } from "../services/errors";
 
-export function WelcomeScreen() {
-  const navigate = useNavigate();
-  return (
-    <DemoPage title="Welcome">
-      <div className="flex flex-1 flex-col items-center justify-center gap-space-md text-center">
-        <img
-          src="/welcome-equities.webp"
-          alt=""
-          width={688}
-          height={584}
-          className="h-auto w-full max-w-64 rounded-xl"
-        />
-        <img
-          {...screenBrandImages.login}
-          width={1608}
-          height={520}
-          className="h-auto w-36"
-        />
-        <div>
-          <h2 className="text-headline-lg-mobile font-bold">
-            Own a piece of <span className="text-primary">what matters.</span>
-          </h2>
-          <p className="mx-auto mt-space-sm max-w-80 text-body-md text-on-surface-variant">
-            Explore fractional Indonesian equities with virtual funds. Purchases
-            start at Rp10.000.
-          </p>
-        </div>
-        <Button fullWidth onClick={() => navigate("/login?mode=register")}>
-          Get started
-        </Button>
-        <Button variant="ghost" onClick={() => navigate("/login")}>
-          Already have an account? Sign in
-        </Button>
-      </div>
-    </DemoPage>
-  );
-}
-export function OnboardingScreen() {
-  const { state, profile, busy } = useDemo();
+const WalletSettings = lazy(() => import('../components/ui/WalletSettings').then(module => ({ default: module.WalletSettings })))
+
+export function OnboardingScreen({ editing = false }: { editing?: boolean }) {
+  const { state, profile, saveAvatar, busy } = useDemo();
+  const picker = useRef<HTMLInputElement>(null);
+  const [photoMessage, setPhotoMessage] = useState("");
+  const [photoError, setPhotoError] = useState("");
+  const [saved, setSaved] = useState(false);
+
+  async function updatePhoto(file: File | null) {
+    setPhotoMessage("");
+    setPhotoError("");
+    try {
+      await saveAvatar(file);
+      setPhotoMessage(file ? "Profile photo updated." : "Profile photo removed.");
+    } catch (err) {
+      setPhotoError(friendlyError(err));
+    } finally {
+      if (picker.current) picker.current.value = "";
+    }
+  }
   const [alias, setAlias] = useState(state.profile.alias);
   const [risk, setRisk] = useState<DemoProfile["risk"]>(state.profile.risk);
   const [type, setType] = useState<DemoProfile["investorType"]>(
@@ -63,17 +48,22 @@ export function OnboardingScreen() {
   const navigate = useNavigate();
   return (
     <DemoPage
-      title="Investor profile"
-      back={state.profile.complete ? "/profile" : undefined}
+      title={editing ? "Edit profile" : "Investor profile"}
+      back={state.profile.complete && !editing ? "/profile" : undefined}
     >
-      <p className="text-label-mono text-primary">ACCOUNT SETUP · 2 OF 2</p>
-      <h2 className="text-headline-md font-semibold">
-        Make this account yours
-      </h2>
-      <NoticePanel>
-        This is a simulated investment platform. Do not enter identity document
-        details.
-      </NoticePanel>
+      <PageHeading title={editing ? "Edit profile" : "Make this account yours"}
+        description={editing ? "Update your photo, display name, and investor preferences." : "Choose your display name and investor preferences."} />
+      {editing && <SurfaceCard className="flex flex-col gap-space-md">
+        <ProfileAvatar src={state.profile.avatarSrc} initials={initials(state.profile.alias)} alt="Profile photo" size="large" />
+        <label className="text-body-sm font-semibold" htmlFor="profile-photo">Profile photo</label>
+        <input ref={picker} id="profile-photo" type="file" accept="image/jpeg,image/png,image/webp" disabled={busy}
+          aria-describedby="photo-hint" className="w-full min-w-0 rounded text-body-sm"
+          onChange={event => { const file = event.target.files?.[0]; if (file) void updatePhoto(file); }} />
+        <p id="photo-hint" className="text-body-sm text-on-surface-variant">JPEG, PNG, or WebP, up to 2 MB.</p>
+        {state.profile.avatarSrc && <Button variant="secondary" disabled={busy} onClick={() => void updatePhoto(null)}>Remove photo</Button>}
+        {photoMessage && <p role="status">{photoMessage}</p>}
+        {photoError && <NoticePanel variant="error">{photoError}</NoticePanel>}
+      </SurfaceCard>}
       <form
         className="flex flex-col gap-space-lg"
         onSubmit={(e) => {
@@ -83,13 +73,14 @@ export function OnboardingScreen() {
             return;
           }
           setError("");
+          setSaved(false);
           void profile({
             alias: alias.trim(),
             risk,
             investorType: type,
             complete: true,
           })
-            .then(() => navigate("/", { replace: true }))
+            .then(() => { if (editing) setSaved(true); else navigate("/", { replace: true }); })
             .catch((err) => setError(friendlyError(err)));
         }}
       >
@@ -119,7 +110,7 @@ export function OnboardingScreen() {
         </fieldset>
         <fieldset className="flex flex-col gap-space-sm">
           <legend className="mb-space-sm text-body-md font-semibold">
-            Risk preference · simulation
+            Risk preference
           </legend>
           {data.riskProfiles.map((o) => (
             <PaymentMethodOption
@@ -134,9 +125,11 @@ export function OnboardingScreen() {
           ))}
         </fieldset>
         <Button type="submit" loading={busy}>
-          Save profile & continue
+          {editing ? "Save changes" : "Save profile & continue"}
         </Button>
       </form>
+      {saved && <NoticePanel variant="success">Profile changes saved.</NoticePanel>}
+      {editing && <Button variant="ghost" onClick={() => navigate("/profile")}>Back to Profile</Button>}
       {!state.profile.complete && (
         <Button
           variant="ghost"
@@ -155,28 +148,32 @@ export function OnboardingScreen() {
 }
 export function ProfileScreen() {
   const { state } = useDemo();
+  const { session } = useAuth();
   const navigate = useNavigate();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   return (
     <DemoPage title="Profile" tab="profile">
+      <PageHeading title="Profile" description="Manage your account, preferences, and connected wallet." />
       <SurfaceCard>
+        <ProfileAvatar src={state.profile.avatarSrc} initials={initials(state.profile.alias)} alt="Profile photo" size="large" />
         <h2 className="text-headline-md font-semibold break-words">
           {state.profile.alias}
         </h2>
         <p className="mt-space-sm text-body-md text-on-surface-variant">
           {state.profile.investorType} · {state.profile.risk} preference
         </p>
-        <p className="mt-space-sm text-body-sm">
-          No identity verification has been performed.
-        </p>
       </SurfaceCard>
-      <Button variant="secondary" onClick={() => navigate("/onboarding")}>
-        Edit investor profile
+      <Button variant="secondary" onClick={() => navigate("/profile/edit")}>
+        Edit Profile
       </Button>
       <Button variant="secondary" onClick={() => navigate("/update-password")}>
         Change password
       </Button>
+      <Button variant="secondary" onClick={() => navigate("/", { state: { replayTutorial: true } })}>Replay Tutorial</Button>
+      {session && <Suspense fallback={<p role="status">Loading wallet controls…</p>}>
+        <WalletSettings key={session.user.id} userId={session.user.id} />
+      </Suspense>}
       {error && <NoticePanel variant="error">{error}</NoticePanel>}
       <Button
         variant="secondary"

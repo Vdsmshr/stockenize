@@ -234,6 +234,7 @@ Indexes:
 | onboarding_completed | boolean | No | false |
 | created_at | timestamp with time zone | No | now() |
 | updated_at | timestamp with time zone | No | now() |
+| tutorial_completed_at | timestamp with time zone | Yes | — |
 
 Constraints:
 

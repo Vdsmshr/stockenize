@@ -36,3 +36,7 @@ Use a Sepolia RPC that supports finalized blocks, archive reads for recent final
 Users' wallet addresses and allocation events are public on Sepolia. The event contains an opaque order reference, wallet, instrument and quantity. The application identity, simulated cash values and challenge signature stay outside the contract. The app shows a Sepolia explorer link on confirmed receipts.
 
 The automated integration suite covers the contract and reconciliation on Hardhat and isolated PostgreSQL. Sepolia issuance, browser wallet extensions and hosted Supabase require separate acceptance. Mainnet is unsupported.
+
+Profile connects, shows, copies and switches the injected wallet and can disconnect it from Stockenize. Only the per-user connection preference is saved in the browser. Profile’s network hint defaults to Sepolia and can be set with `VITE_TEST_CHAIN_ID=31337` for local runs. The receipt uses the server’s network details and still requires the existing signed ownership proof before a database association is stored.
+
+Once submitted, keep the receipt open for automatic confirmation checks, or reopen it from Activity. Use the manual confirmation button for immediate recovery. A confirmed canonical allocation is still required before settlement. Keep browser wallets and test ETH for local and Sepolia separate.

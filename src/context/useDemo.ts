@@ -7,6 +7,8 @@ export interface DemoContextValue {
   error: string | null
   busy: boolean
   refresh: () => Promise<void>
+  completeTutorial: () => Promise<void>
+  saveAvatar: (file: File | null) => Promise<void>
   profile: (p: DemoProfile) => Promise<void>
   submit: (command: Submission) => Promise<string>
   execute: (id: string) => Promise<DemoOrder>

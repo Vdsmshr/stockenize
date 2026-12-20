@@ -7,7 +7,7 @@
 ## Foundations
 
 - Brand uses #6D4AFF primary, #5146E5 secondary, #8B7CFF tertiary and #17152A neutral with white cards and lavender surfaces. Pair `primary/on-primary`, `error-container/on-error-container`, `tertiary-container/on-tertiary-container`. Positive/negative figures use dark semantic text plus signed amounts and trend icons; color is supplemental.
-- Typography: Inter with system sans fallback, JetBrains Mono with system mono fallback. Roles: headline-lg-mobile (1.75rem), headline-md (1.5rem), headline-sm (1.25rem), body-lg/md/sm (1/.875/.75rem), metric-headline (2rem), label-mono/sm (.75/.625rem). Financial values use tabular numerals.
+- Typography: Self-hosted Inter Variable with system sans fallback. Roles: headline-lg-mobile (1.75rem), headline-md (1.5rem), headline-sm (1.25rem), body-lg/md/sm (1/.875/.75rem), metric-headline (2rem), label-mono/sm (.75/.625rem). Financial values use tabular numerals.
 - Spacing: numeric spacing is theme .25rem; space-xs/sm/md/lg/xl and gutter-mobile express consistent rhythm. Layout uses flex, 100dvh and min-h-0 scrolling, not fixed pixel page heights.
 - Radius: theme sm/default/md/lg/xl/full, with named investment/featured card radii retained. Elevation is restrained: border/surface contrast, optional shadow-sm; no elaborate glass effects.
 - Icons: local decorative SVG in Icon; navigation no longer relies on external icon fonts. Unknown historical icon names use a generic info fallback. Never use decorative icon text as a button's accessible name.
@@ -33,3 +33,9 @@ See FINAL_QA_REPORT for the browser evidence and the reference-screen verificati
 ## Supabase states
 
 The current application uses real Auth forms and server-backed account screens while retaining these visual tokens/components. Loading/error/retry, timestamped snapshots, offline blocking and stored transaction outcomes are UI states, not backend details to hide. No profile verification/custody/real-trading claim is introduced. See AUTHENTICATION.md and SCREEN_INVENTORY.md.
+
+## Refinement assets
+
+`AssetIdentity` uses the supplied BBCA, BBRI and GOTO logos from `public/stocks` and displays a ticker monogram for unsupported symbols. UI SVG icons use individually imported Font Awesome Free Solid assets. The shared heading, search and activity patterns use the existing purple tokens.
+
+The onboarding assets are [Investment](https://undraw.co/illustration/investment_ojxu), [Saving Money](https://undraw.co/illustration/saving-money_wzaa) and [Mobile Encryption](https://undraw.co/search/security) by Katerina Limpitsouni. Local SVG copies use the project’s primary purple under the [unDraw license](https://undraw.co/license).

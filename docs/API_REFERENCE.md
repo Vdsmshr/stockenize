@@ -46,3 +46,9 @@ Queries live outside screen components. src/lib/supabase.ts exposes the one type
 | transactionService.get | transaction UUID → presentation DemoOrder | Own receipt via RLS; resolves related order/equity or top-up/method; missing/unsupported rows produce safe error |
 
 AccountProvider combines independent queries once per refresh, clears stale identities, refreshes after writes and on focus/reconnection, and exposes explicit retry. It does not replay financial calls on reconnection. TransactionScreen reads on mount. Execution and test-chain reconciliation require explicit online actions. The same-origin `POST /api/allocation` accepts authenticated details, reserve, reconcile and balances requests. Its responses use Cache-Control no-store. Browser financial snapshots are in-memory only and timestamped. Session restoration/token refresh is handled by AuthProvider and the SDK.
+
+## Profile and tutorial
+
+`update_investor_profile(p_name text, p_investor_type text, p_risk_tolerance text, p_onboarding_completed boolean)` returns void. It updates only the calling account’s profile and investor preferences in one transaction, using invoker privileges and existing RLS. Completing onboarding through the RPC is monotonic.
+
+The tutorial uses the owner’s `investor_profiles.tutorial_completed_at` column. The private `profile-avatars` Storage bucket accepts an object at `<auth.uid()>/avatar` and supports owner-only reads, replacements and deletes.

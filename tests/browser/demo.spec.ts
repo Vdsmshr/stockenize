@@ -10,13 +10,15 @@ async function login(page: Page, account: typeof first, name: string, info: Test
   await page.getByLabel('Email', { exact: true }).fill(account.email!)
   await page.getByLabel('Password', { exact: true }).fill(account.password!)
   await page.getByRole('button', { name: 'Sign in', exact: true }).click()
-  await expect(page.getByRole('heading', { name: /^(Investor profile|Home)$/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^(Make this account yours|Welcome back)/ })).toBeVisible()
   if (new URL(page.url()).pathname === '/onboarding') {
     if (capture) await page.screenshot({ path: info.outputPath('onboarding.png'), animations: 'disabled' })
     await page.getByLabel('Display name').fill(name)
     await page.getByRole('button', { name: 'Save profile & continue' }).click()
   }
-  await expect(page.getByRole('heading', { name: 'Home', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^Welcome back/ })).toBeVisible()
+  const tour = page.getByRole('dialog')
+  if (await tour.isVisible()) await tour.getByRole('button', { name: 'Skip' }).click()
 }
 
 test('two authorized demo accounts can complete a purchase and keep receipts isolated', async ({ page, browserName }, info) => {
@@ -33,7 +35,9 @@ test('two authorized demo accounts can complete a purchase and keep receipts iso
   }
   await login(page, first, 'QA Investor One', info, true)
   await page.reload()
-  await expect(page.getByRole('heading', { name: 'Home', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^Welcome back/ })).toBeVisible()
+  const tour = page.getByRole('dialog')
+  if (await tour.isVisible()) await tour.getByRole('button', { name: 'Skip' }).click()
   await capture('home')
   await page.goto('/market')
   await page.getByRole('searchbox', { name: 'Search equities' }).fill('BBCA')

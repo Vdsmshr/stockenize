@@ -46,3 +46,7 @@ npm run test:db    # isolated database assertions; no hosted writes
 Production caches the app shell/assets and optional fonts. Supabase Auth/financial responses are never added to service-worker caches. Offline mutations are blocked and never replayed automatically. Retained in-memory snapshots show their timestamp/stale state. Logout clears private application state; Supabase manages its persistent session and token refresh. Old local prototype storage is discarded. Reset Demo Data is removed because stored financial records are not browser-editable.
 
 Read [AGENTS.md](AGENTS.md) before coding. Start with [Supabase setup](docs/SUPABASE_SETUP.md), [Architecture](docs/ARCHITECTURE.md), [Database schema](docs/DATABASE_SCHEMA.md), [ERD](docs/DATABASE_ERD.md), [RLS](docs/RLS_POLICIES.md), [API](docs/API_REFERENCE.md), [Testing](docs/TESTING.md) and [Handoff](docs/HANDOFF.md). See [test-chain setup](docs/BLOCKCHAIN.md) and [Vercel deployment](docs/DEPLOYMENT.md). Historical design exports remain unchanged.
+
+## Presentation refinement
+
+Stockenize now opens with a three-slide introduction and first-visit account tour. Profile contains photo and preference editing, tutorial replay and test-wallet settings. For a configured preview, apply the new forward migrations and Auth redirects described in [Deployment](docs/DEPLOYMENT.md). See [Test-chain settlement](docs/BLOCKCHAIN.md) for local Hardhat and Sepolia setup.

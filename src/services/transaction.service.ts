@@ -7,12 +7,12 @@ export function operation(t: Row<'transactions'>, order?: Row<'orders'>, request
   return { id: t.id, description: t.description, kind: t.transaction_type === 'purchase' ? 'buy' : 'top-up', ticker: symbol, amountIdr: Number(order?.subtotal ?? t.amount), priceIdr: Number(order?.unit_price ?? 0), feeIdr: Number(order?.fee ?? 0), microUnits: Math.round(Number(order?.quantity ?? 0)*1000000), method: method ?? (order ? 'cash-wallet' : 'payment'), outcome: t.simulate_failure ? 'failed' : 'success', status: t.status === 'completed' ? 'success' : t.status === 'failed' || t.status === 'cancelled' ? 'failed' : 'pending', createdAt: t.created_at, failureCode: t.failure_code ?? (request?.status === 'cancelled' ? 'CANCELLED' : null) }
 }
 export const transactionService = {
-  async list(userId: string, page=0, status='all', ascending=false) {
+  async list(userId: string, page=0, status='all', ascending=false, signal?: AbortSignal) {
     let query = client().from('transactions').select('*',{count:'exact'}).eq('user_id',userId).order('created_at',{ascending}).order('id',{ascending}).range(page*20,page*20+19)
     if (status === 'completed') query = query.eq('status', status)
     if (status === 'failed') query = query.in('status', ['failed', 'cancelled'])
     if (status === 'pending') query = query.in('status', ['pending', 'processing'])
-    const result = await query
+    const result = await (signal ? query.abortSignal(signal) : query)
     return { rows: check(result), count: result.count ?? 0 }
   },
   async get(id: string): Promise<DemoOrder> {

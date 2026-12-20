@@ -58,7 +58,7 @@ export function BuyScreen({ phase='buy' }: { phase?: 'buy' | 'review' | 'insuffi
   }
   return <DemoPage title={phase==='buy'?'Buy fractional token':phase==='review'?'Review purchase':'Insufficient balance'} back={phase==='buy'?`/stocks/${ticker}`:buyUrl}>
     <AssetIdentity ticker={equity.ticker} name={equity.name} monogram={equity.ticker.slice(0,2)} />
-    {phase==='buy' && <><NoticePanel title="Fractional investing">1 token = 1 share in this simulation. Quotes, limits and fees come from the database; final validation occurs when the order executes.</NoticePanel><AmountPresets options={presets} value={numeric} onChange={v=>setAmount(String(v))} /><CurrencyInput label="Investment amount" value={amount} onChange={e=>setAmount(e.target.value)} helperText={`Whole rupiah · ${idr(minimum)}–${idr(maximum)}`} balanceHint={`Available cash snapshot: ${idr(state.cashIdr)}`} /></>}
+    {phase==='buy' && <><NoticePanel title="Fractional investing">1 token = 1 share in this simulation. Quotes, limits and fees come from the database; final validation occurs when the order executes.</NoticePanel><AmountPresets options={presets} value={numeric} onChange={v=>setAmount(String(v))} /><CurrencyInput label="Investment amount" value={amount} onChange={e=>setAmount(e.target.value)} helperText={`Whole rupiah · ${idr(minimum)}–${idr(maximum)}`} balanceHint={`Available cash: ${idr(state.cashIdr)}`} /></>}
     {error && <NoticePanel variant="error" action={<Button variant="secondary" onClick={()=>setRevision(v=>v+1)}>Refresh quote</Button>}>{error}</NoticePanel>}
     {valid && !currentQuote && !error && online && <p role="status">Retrieving authoritative quote…</p>}
     {currentQuote && <SurfaceCard><KeyValueSummary title="Server quote" items={[{id:'price',label:'Demo price per token',value:idr(currentQuote.priceIdr)},{id:'amount',label:'Investment',value:idr(numeric)},{id:'units',label:'Allocation',value:`${units(currentQuote.microUnits)} ${ticker}`},{id:'fee',label:`Fee · ${rules.feeBps/100}% rounded up`,value:idr(currentQuote.feeIdr)},{id:'total',label:'Total debit',value:idr(currentQuote.totalIdr),emphasis:'total'}]} /></SurfaceCard>}
@@ -91,13 +91,13 @@ export function AddFundsScreen() {
     try {const id=await submit({id:intent.id,kind:'top-up',amountIdr:numeric,method,outcome:fail?'failed':'success'});intent.complete();navigate(`/processing/${id}${continuation}`,{replace:true})}
     catch(err){setError(friendlyError(err))}
   }
-  return <DemoPage title="Add funds" back={continuation?`/insufficient/${resume}?amount=${resumeAmount}`:'/'}><SurfaceCard variant="tinted"><p className="text-body-md text-on-surface-variant">Available cash snapshot</p><p className="text-metric-headline font-bold tabular-nums">{idr(state.cashIdr)}</p></SurfaceCard><NoticePanel title="Simulated payment only">No bank or payment provider is contacted. Wallet cap: {idr(rules.walletCap)}.</NoticePanel>{!rules.demoEnabled && <NoticePanel variant="error">Funding is disabled in this environment. An administrator must explicitly enable simulated funding in database settings.</NoticePanel>}<form className="flex flex-col gap-space-lg" onSubmit={e=>{e.preventDefault();void pay()}}><AmountPresets options={presets} value={numeric} onChange={v=>setAmount(String(v))} /><CurrencyInput label="Top-up amount" value={amount} onChange={e=>setAmount(e.target.value)} error={error||undefined} helperText="Minimum Rp10.000 · no demo fee" /><fieldset className="flex flex-col gap-space-sm"><legend className="mb-space-sm text-body-md font-semibold">Mock payment method</legend>{methods.map(m=><PaymentMethodOption key={m.id} name="method" value={m.id} title={m.name} description="Simulation · no bank transfer instruction" checked={method===m.id} onChange={setMethod} />)}</fieldset>{!methods.length && <NoticePanel>No active payment methods are configured.</NoticePanel>}<label className="flex min-h-11 items-center gap-space-sm text-body-sm"><input type="checkbox" checked={fail} onChange={e=>setFail(e.target.checked)} className="size-5 accent-primary" />Simulate payment failure</label><Button type="submit" loading={busy} disabled={!online || !rules.demoEnabled || !method}>Simulate payment</Button></form></DemoPage>
+  return <DemoPage title="Add funds" back={continuation?`/insufficient/${resume}?amount=${resumeAmount}`:'/'}><SurfaceCard variant="tinted"><p className="text-body-md text-on-surface-variant">Available cash</p><p className="text-metric-headline font-bold tabular-nums">{idr(state.cashIdr)}</p></SurfaceCard><NoticePanel title="Simulated payment only">No bank or payment provider is contacted. Wallet cap: {idr(rules.walletCap)}.</NoticePanel>{!rules.demoEnabled && <NoticePanel variant="error">Funding is disabled in this environment. An administrator must explicitly enable simulated funding in database settings.</NoticePanel>}<form className="flex flex-col gap-space-lg" onSubmit={e=>{e.preventDefault();void pay()}}><AmountPresets options={presets} value={numeric} onChange={v=>setAmount(String(v))} /><CurrencyInput label="Top-up amount" value={amount} onChange={e=>setAmount(e.target.value)} error={error||undefined} helperText="Minimum Rp10.000 · no demo fee" /><fieldset className="flex flex-col gap-space-sm"><legend className="mb-space-sm text-body-md font-semibold">Mock payment method</legend>{methods.map(m=><PaymentMethodOption key={m.id} name="method" value={m.id} title={m.name} description="Simulation · no bank transfer instruction" checked={method===m.id} onChange={setMethod} />)}</fieldset>{!methods.length && <NoticePanel>No active payment methods are configured.</NoticePanel>}<label className="flex min-h-11 items-center gap-space-sm text-body-sm"><input type="checkbox" checked={fail} onChange={e=>setFail(e.target.checked)} className="size-5 accent-primary" />Simulate payment failure</label><Button type="submit" loading={busy} disabled={!online || !rules.demoEnabled || !method}>Simulate payment</Button></form></DemoPage>
 }
 
 export function TransactionScreen() {
   const { id }=useParams()
   const [params]=useSearchParams()
-  const { state,execute,refresh }=useDemo()
+  const { state,equities,execute,refresh }=useDemo()
   const online=useOnline()
   const navigate=useNavigate()
   const [order,setOrder]=useState<DemoOrder|null>(null)
@@ -144,11 +144,13 @@ export function TransactionScreen() {
     : 'Transaction failed'
 
   return <DemoPage title={title} back="/activity">
-    {loading && <p role="status">Retrieving and validating the stored transaction…</p>}
+    <h1 className="text-headline-md font-semibold">{title}</h1>
+    {loading && !order && <p role="status">Retrieving and validating the stored transaction…</p>}
     {error && <NoticePanel variant="error" action={
       <Button onClick={() => setRevision(v => v + 1)} disabled={!online}>Retry request</Button>
     }>{error}</NoticePanel>}
-    {order && !loading && <>
+    {order && <>
+      {purchase && order.ticker && <AssetIdentity ticker={order.ticker} name={equities.find(e => e.ticker === order.ticker)?.name ?? order.ticker} />}
       <NoticePanel variant={pending ? 'info' : success ? 'success' : 'error'}
         title={pending ? 'Awaiting execution' : success ? 'Simulation completed' : 'No funds applied'}>
         {pending ? 'This stored request has not completed. You can continue while online.'
@@ -165,7 +167,7 @@ export function TransactionScreen() {
           ...(purchase ? [{ id: 'units', label: 'Tokens', value: units(order.microUnits) }] : []),
           { id: 'applied', label: pending ? 'Planned amount' : 'Applied debit / credit',
             value: idr(order.status === 'failed' ? 0 : order.amountIdr + order.feeIdr) },
-          { id: 'cash', label: 'Available cash snapshot', value: idr(state.cashIdr) },
+          { id: 'cash', label: 'Available cash', value: idr(state.cashIdr) },
           { id: 'time', label: 'Created · Jakarta', value: new Date(order.createdAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }) },
         ]} />
         <p className="mt-space-lg break-all text-body-sm font-mono">Transaction ID: {order.id}</p>
@@ -184,9 +186,9 @@ export function TransactionScreen() {
       </SurfaceCard>}
       {pending && (order.settlementMode === 'blockchain'
         ? <Suspense fallback={<p role="status">Loading test-wallet controls…</p>}>
-          <BlockchainPurchase id={order.id} onRefresh={() => { setRevision(v => v + 1); void refresh() }} />
+          <BlockchainPurchase id={order.id} reserved={allocation?.status === 'reserved'} onRefresh={() => { setRevision(v => v + 1); void refresh() }} />
         </Suspense>
-        : <Button disabled={!online} onClick={() => { void settle() }}>Execute pending simulation</Button>)}
+        : <Button loading={loading} disabled={!online} onClick={() => { void settle() }}>Execute pending simulation</Button>)}
       {success && <Button onClick={() => navigate(purchase ? '/portfolio' : continuation)}>
         {!purchase && resume ? 'Return to purchase' : 'View portfolio'}
       </Button>}

@@ -6,7 +6,7 @@ import { PriceChangeIndicator } from './PriceChangeIndicator'
 import { SurfaceCard } from './SurfaceCard'
 
 export interface HoldingCardProps {
-  holding: HoldingData
+  holding: Omit<HoldingData, 'ticker'> & { ticker: string }
   imageSrc?: string
   monogram?: string
   category?: string
@@ -20,7 +20,7 @@ export interface HoldingCardProps {
 const rupiah = (value: number) => `Rp ${new Intl.NumberFormat('id-ID').format(value)}`
 
 /** Compact dashboard rows and the featured BBCA holding on portfolio. */
-export function HoldingCard({ holding, imageSrc, monogram, category = 'TOKEN', variant = 'compact', badge, onPress, disabled = false, className = '' }: HoldingCardProps) {
+export function HoldingCard({ holding, imageSrc, monogram, category, variant = 'compact', badge, onPress, disabled = false, className = '' }: HoldingCardProps) {
   const content = (
     <SurfaceCard variant="outlined" className={`${variant === 'expanded' ? 'border-t-2 border-t-primary' : ''} ${className}`}>
       <div className="flex items-start justify-between gap-space-sm">
@@ -37,5 +37,5 @@ export function HoldingCard({ holding, imageSrc, monogram, category = 'TOKEN', v
       {holding.contractDisplay && <div className="mt-space-md flex flex-wrap justify-between gap-space-sm"><span className="font-label-mono-sm text-label-mono-sm text-on-surface-variant">Avg: {rupiah(holding.averagePriceIdr)}</span><Chip dot>{holding.contractDisplay}</Chip></div>}
     </SurfaceCard>
   )
-  return onPress ? <button type="button" disabled={disabled} onClick={onPress} className="block w-full rounded-lg text-left transition enabled:active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50">{content}</button> : content
+  return onPress ? <button type="button" disabled={disabled} onClick={onPress} className="block w-full rounded-lg text-left transition-colors duration-150 hover:bg-surface-container-low active:bg-surface-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50">{content}</button> : content
 }

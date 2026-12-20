@@ -5,7 +5,7 @@ All UI components live in `src/components/ui/`; source exported Props interfaces
 | Component | Purpose / props / variants | Usage example | Accessibility / reuse |
 | --- | --- | --- | --- |
 | Button | children, variant primary/secondary/ghost/inverse/danger, size default/compact/icon, icons, fullWidth, loading, pressed, native button props | `<Button onClick={submit}>Confirm</Button>` | Native disabled/busy/pressed; name icon-only controls; reuse every CTA |
-| Icon | name, className; local SVG path map | `<Icon name="check" />` | Decorative aria-hidden; pair with text; fallback info glyph for old names |
+| Icon | name, className; local Font Awesome SVGs | `<Icon name="check" />` | Decorative aria-hidden; pair with text; fallback info glyph for old names |
 | TextInput | label, error, helperText, status default/success/error, variant tinted/surface, icons/accessories, allowPasswordToggle, native input props | `<TextInput label="Nickname" value={name} onChange={change} />` | useId label/error association; visible password toggle; all forms |
 | CurrencyInput | TextInput props, currencyLabel, balanceHint, onClear | `<CurrencyInput label="Amount" value={amount} onChange={change} />` | Numeric keyboard; caller validates whole rupiah; no precision logic inside control |
 | SurfaceCard | children, variant default/tinted/outlined/elevated, padding none/compact/default/spacious, radius default/investment/featured, native div props | `<SurfaceCard variant="tinted">…</SurfaceCard>` | Presentational; wrap in semantic button only when fully interactive |

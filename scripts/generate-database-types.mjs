@@ -14,6 +14,7 @@ try {
   // RPC signatures are checked against pg_proc below, while JSON payloads remain Json.
   const {rows:functions}=await db.query(`select proname,oidvectortypes(proargtypes) as args,proargnames as names,pronargdefaults as defaults,format_type(prorettype,null) as result from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public'`)
   const contracts = {
+    update_investor_profile: {args:'text, text, text, boolean',names:['p_name','p_investor_type','p_risk_tolerance','p_onboarding_completed'],defaults:0,result:'void'},
     is_admin: {args:'',names:null,defaults:0,result:'boolean'},
     quote_purchase: {args:'text, numeric',names:['p_symbol','p_amount'],defaults:0,result:'jsonb'},
     create_purchase_order: {args:'text, numeric, uuid, boolean',names:['p_symbol','p_amount','p_idempotency_key','p_simulate_failure'],defaults:1,result:'transactions'},

@@ -19,7 +19,7 @@ The database suite uses real isolated PostgreSQL through PGlite, a stubbed Auth 
 
 The chain integration uses a disposable Hardhat HTTP RPC and a separate PGlite database. It deploys the compiled contract, checks registration, issuer and pauser permissions, verifies signature-bound quantity, balances and supply, checks nontransferability and deduplication, and exercises reservation, event verification, atomic debit and expiry.
 
-Playwright serves the production build. Public scenarios cover three engines, 320/360/375/390/412/430/768/1024/1440 CSS-pixel viewports, native dialog keyboard behavior, guarded direct links, manifest/icons and a Chromium offline shell reload. The optional `STOCKENIZE_HOSTED_PROBE=true` enables one deliberately invalid sign-in against the configured project. Set the matching browser executable paths if using already-installed engines instead of Playwright's bundled distributions.
+Playwright serves the production build. Public scenarios cover three engines, 320/375/390/430/768/1024/1440 CSS-pixel viewports, onboarding keyboard controls, dedicated recovery navigation, guarded direct links, manifest/icons and a Chromium offline shell reload. The optional `STOCKENIZE_HOSTED_PROBE=true` enables one deliberately invalid sign-in against the configured project. Set the matching browser executable paths if using already-installed engines instead of Playwright's bundled distributions.
 
 The live npm audit for runtime dependencies reported zero findings. The full audit reported four moderate entries in the Workbox/glob dependency chain and three high entries in the local Hardhat/Zod 3 chain. Hardhat's incompatible major downgrade and the PWA plugin downgrade were left out. Patched Zod 4 satisfies the wallet library's optional peer. The patched Solidity compiler uses a compatible temp-file dependency override. The build reports one dependency-resolution warning for a Node worker module that is absent from the emitted browser files. Solidity reports a future keyword warning in OpenZeppelin.
 
@@ -40,3 +40,12 @@ The workflow takes mobile and desktop screenshots of account journeys. Tracing i
 ## Hosted probe
 
 `npm run backend:check` uses `.env.local` or the current environment. It checks public Auth settings and expects anonymous equities access to be denied with 401/403 and 42501. This probe makes no account or database changes. Use the dedicated demo account walkthrough to verify authenticated PostgREST access separately.
+
+
+## Presentation refinement validation
+
+The Chromium account fixture intercepts Supabase Auth, PostgREST and Storage and injects an EIP-1193 provider. It checks recovery request routing, focus-triggered account refresh, first-visit tutorial and replay, profile edits, photo validation and lifecycle, wallet connect/network/account changes and disconnect, and the main account layouts at the seven target widths. Playwright writes 390 px and 1440 px screenshots to `test-results/`.
+
+The isolated database suite also covers private avatar bucket policy and atomic profile RPC rollback. Storage HTTP enforcement, SMTP delivery, hosted callbacks, a real wallet extension, and Sepolia finality still require the designated preview environment. The browser fixture and local EVM suite cover different parts of that end-to-end path.
+
+The refinement run passed 32 application and PostgreSQL tests, 6 local EVM checks, and 17 Playwright checks with 10 configured skips. Lint, the generated installer check and the production build passed. The local deployment returned all four registered symbols on chain 31337. The production entry chunk was 416 kB minified and 126 kB gzip.

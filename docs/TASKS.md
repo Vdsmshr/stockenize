@@ -23,3 +23,7 @@ Backend request supersedes former local-auth/local-ledger acceptance. TASK-001â€
 - [ ] B-TASK-018 Configure the authorized Sepolia and Vercel Preview environments. Verify wallet extension, confirmed receipts and update flow in staging.
 
 See [Final QA](FINAL_QA_REPORT.md) for the current hosted and browser results.
+
+- [x] Implement the lecturer presentation refinement and forward profile migrations in the workspace.
+- [ ] Apply the profile migrations to an authorized preview Supabase project and verify image upload/replacement/removal and owner isolation against real Storage.
+- [ ] Verify mailed recovery with configured SMTP, a browser extension against a disposable local Supabase project, and Sepolia settlement from Vercel Preview.

@@ -4,14 +4,23 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export interface Database {
   public: {
     Tables: {
-      profiles: { Row: {
+      transactions: { Row: {
           id: string
-          full_name: string
-          avatar_url: string | null
-          phone_number: string | null
+          user_id: string
+          wallet_id: string
+          transaction_type: Database['public']['Enums']['transaction_kind']
+          amount: number
+          currency: string
+          status: Database['public']['Enums']['operation_status']
+          reference_number: string
+          idempotency_key: string
+          description: string
+          failure_code: string | null
+          simulate_failure: boolean
           created_at: string
-          updated_at: string
-        }; Insert: Partial<Database['public']['Tables']['profiles']['Row']>; Update: Partial<Database['public']['Tables']['profiles']['Row']>; Relationships: [] }
+          completed_at: string | null
+          settlement_mode: string
+        }; Insert: Partial<Database['public']['Tables']['transactions']['Row']>; Update: Partial<Database['public']['Tables']['transactions']['Row']>; Relationships: [] }
       investor_profiles: { Row: {
           id: string
           user_id: string
@@ -23,7 +32,16 @@ export interface Database {
           onboarding_completed: boolean
           created_at: string
           updated_at: string
+          tutorial_completed_at: string | null
         }; Insert: Partial<Database['public']['Tables']['investor_profiles']['Row']>; Update: Partial<Database['public']['Tables']['investor_profiles']['Row']>; Relationships: [] }
+      profiles: { Row: {
+          id: string
+          full_name: string
+          avatar_url: string | null
+          phone_number: string | null
+          created_at: string
+          updated_at: string
+        }; Insert: Partial<Database['public']['Tables']['profiles']['Row']>; Update: Partial<Database['public']['Tables']['profiles']['Row']>; Relationships: [] }
       user_roles: { Row: {
           user_id: string
           role: Database['public']['Enums']['app_role']
@@ -149,23 +167,6 @@ export interface Database {
           description: string
           updated_at: string
         }; Insert: Partial<Database['public']['Tables']['app_settings']['Row']>; Update: Partial<Database['public']['Tables']['app_settings']['Row']>; Relationships: [] }
-      transactions: { Row: {
-          id: string
-          user_id: string
-          wallet_id: string
-          transaction_type: Database['public']['Enums']['transaction_kind']
-          amount: number
-          currency: string
-          status: Database['public']['Enums']['operation_status']
-          reference_number: string
-          idempotency_key: string
-          description: string
-          failure_code: string | null
-          simulate_failure: boolean
-          created_at: string
-          completed_at: string | null
-          settlement_mode: string
-        }; Insert: Partial<Database['public']['Tables']['transactions']['Row']>; Update: Partial<Database['public']['Tables']['transactions']['Row']>; Relationships: [] }
       blockchain_allocations: { Row: {
           transaction_id: string
           user_id: string
@@ -182,6 +183,14 @@ export interface Database {
         }; Insert: Partial<Database['public']['Tables']['blockchain_allocations']['Row']>; Update: Partial<Database['public']['Tables']['blockchain_allocations']['Row']>; Relationships: [] }
     }
     Views: {
+      v_blockchain_balances: { Row: {
+          user_id: string | null
+          chain_id: number | null
+          contract_address: string | null
+          wallet_address: string | null
+          symbol: string | null
+          settled_micro_units: string | null
+        }; Relationships: [] }
       v_portfolio_holdings: { Row: {
           id: string | null
           portfolio_id: string | null
@@ -229,16 +238,9 @@ export interface Database {
           reserved_balance: number | null
           available_balance: number | null
         }; Relationships: [] }
-      v_blockchain_balances: { Row: {
-          user_id: string | null
-          chain_id: number | null
-          contract_address: string | null
-          wallet_address: string | null
-          symbol: string | null
-          settled_micro_units: string | null
-        }; Relationships: [] }
     }
     Functions: {
+      update_investor_profile: { Args: { p_name: string; p_investor_type: string; p_risk_tolerance: string; p_onboarding_completed: boolean }; Returns: void }
       is_admin: { Args: Record<string, never>; Returns: boolean }
       quote_purchase: { Args: { p_symbol: string; p_amount: number }; Returns: Json }
       create_purchase_order: { Args: { p_symbol: string; p_amount: number; p_idempotency_key: string; p_simulate_failure?: boolean }; Returns: Database['public']['Tables']['transactions']['Row'][] }

@@ -17,3 +17,8 @@ Deployment alternatives are in [supabase/README](../supabase/README.md). CLI pus
 No migration drops a schema, truncates or unconditionally drops a table. Fresh-install name conflicts abort; report them and design a reviewed migration. Before changes to a populated database, create backups and verify restore procedures. Rollback is not “reset hosted”: use a reviewed forward corrective migration or restore a tested backup. Financial ledger/transaction records must not be casually deleted or overwritten. All destructive resets are limited to confirmed disposable local databases.
 
 The embedded test database has auth schema stubs, real PostgreSQL RLS and PLpgSQL; it does not verify hosted PostgREST/Auth deployment. SQL assertions are not pgTAP output, so run npm run test:db or psql ON_ERROR_STOP on disposable local infrastructure. A full Supabase CLI stack, hosted migration push and real multi-session concurrency check remain deployment validation tasks.
+
+- `20261220000100_profile_avatars.sql` creates the private Storage bucket and one authenticated owner-path policy. Supabase Storage must be initialized before applying it.
+- `20261220000200_profile_preferences.sql` adds `tutorial_completed_at` and the authenticated invoker RPC for atomic profile updates. Existing investor profiles keep their previous preferences.
+
+For an existing preview database, apply only these pending forward migrations in order after checking migration history and taking a backup. The PGlite harness supplies the Storage schema shape for policy tests. Hosted Storage itself requires separate validation.

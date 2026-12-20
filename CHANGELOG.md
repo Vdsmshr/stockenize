@@ -65,3 +65,10 @@
 
 - Compatible serialize-javascript patch 7.1.2 → 7.1.4 resolves the low advisory. Four moderate PWA build-tool audit entries remain; breaking automatic remediation was not applied.
 - Maximum investment reserves wallet capacity for the fee; near-cap funding explains when the investment must be adjusted.
+
+## Presentation refinement
+
+- Added a branded launch, illustrated introduction, dedicated recovery page, personalized Home greeting and guided account tour.
+- Standardized the interface on local Inter Variable and Font Awesome SVG icons. Reused supplied issuer logos across screens and added shared headings and transaction rows.
+- Added private avatar storage and atomic profile edits. Account refresh preserves visible snapshots and retries when the connection recovers.
+- Added injected test-wallet settings and automatic status checks for open chain receipts. Kept the existing allocation and accounting safeguards.

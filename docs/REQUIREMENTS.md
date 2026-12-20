@@ -19,3 +19,5 @@ The Supabase integration request supersedes frontend-only/local-ledger requireme
 | NFR-005 | Hosted installation, Auth redirect/SMTP/provider configuration and full two-user end-to-end deployment test | Approved hosted migration and two-user browser walkthrough passed from local production preview. Vercel, deployment callbacks and SMTP remain open |
 
 The supplied purple palette, logo and Stitch references define visual acceptance. Optional ERC-1155 issuance is limited to simulated allocations on a local chain or Sepolia. See [test-chain requirements](BLOCKCHAIN.md) and [verification](FINAL_QA_REPORT.md). Real payments, trading, custody, mainnet and KYC remain excluded. Prototype Reset Demo Data is removed because persistent financial records cannot be directly reset from the client.
+
+The refinement adds a local first-launch introduction, account-scoped Home tutorial, persistent photo and atomic preference editing, authenticated background refresh, official supplied issuer logos, and independent browser-wallet management. See [Testing](TESTING.md) for the latest verification scope and [Deployment](DEPLOYMENT.md) for the pending hosted checks.

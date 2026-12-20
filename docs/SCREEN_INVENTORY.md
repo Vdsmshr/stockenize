@@ -5,7 +5,7 @@ All 14 historical code.html/screen.png references remain in design/. Current scr
 | Experience / reference folder | Route | Implementation | Data and interaction | Verification |
 | --- | --- | --- | --- | --- |
 | Splash/welcome / splash_welcome | /welcome | AccountScreens:WelcomeScreen | Brand and real-account/simulated-investing disclosure; signup/sign-in | Public UI inspected |
-| Login / login | /login, ?mode=register | LoginScreen | Supabase signup/login, email verification copy, recovery dialog, Google configuration gate | Hosted password sign-in passed for both QA accounts. Email delivery remains open |
+| Login / login | /login, ?mode=register | LoginScreen | Supabase signup/login, email verification copy, link to dedicated recovery route, Google configuration gate | Hosted password sign-in passed for both QA accounts. Email delivery remains open |
 | Investor onboarding / investor_profile_onboarding | /onboarding | AccountScreens:OnboardingScreen | Profile/investor services; persisted preferences/completion | Both hosted accounts completed onboarding |
 | Dashboard / home_dashboard | / | HomeScreen | Server profile, cash, holdings, market, history actions | Verified session restoration and 390 px layout |
 | Market / market_explore | /market | MarketScreen | Server equities/sectors, search/filter/sort/empty/count | Verified live BBCA search and 390 px layout |
@@ -22,3 +22,5 @@ All 14 historical code.html/screen.png references remain in design/. Current scr
 Additional routes include /profile, /activity, /transactions/:id, /auth/callback and /update-password. The hosted walkthrough verified activity filtering, receipt ownership, password update, sign-in with the new password and logout. A signed-out receipt URL redirected to sign-in. The public preview showed an explicit error for an invalid recovery link.
 
 Short password-recovery UI remains a native BottomSheet; other complex journeys have browser-history routes. No screen is counted verified only because it has a fixture. No Reset Demo Data, real gateway, sell/withdraw, Storage upload, KYC or administrative dashboard is claimed.
+
+The three-slide introduction lives at `/welcome`. `/forgot-password` requests recovery emails, and `/profile/edit` edits the display name, preferences and photo. Profile hosts app tutorial replay and test-wallet connection management.

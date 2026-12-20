@@ -2,6 +2,8 @@ import type { Row } from './database.types'
 
 export interface DemoProfile {
   alias: string
+  avatarSrc?: string
+  tutorialComplete?: boolean
   risk: 'conservative' | 'moderate' | 'aggressive'
   investorType: 'individual' | 'corporate'
   complete: boolean

@@ -1,6 +1,6 @@
 # Design tokens
 
-Implemented in `src/index.css` using Tailwind CSS 4.3 CSS-first `@theme static`. Fonts are loaded in `index.html` through Google Fonts with `display=swap`: Inter (400, 500, 600, 700), JetBrains Mono (400, 500, 600), with local SVG icons independent of font loading. Font loading requires network access.
+Implemented in `src/index.css` using Tailwind CSS 4.3 CSS-first theme tokens. Inter Variable is bundled locally with SVG icons from the Font Awesome Free Solid React packages.
 
 ## Brand application
 
@@ -10,7 +10,7 @@ Implemented in `src/index.css` using Tailwind CSS 4.3 CSS-first `@theme static`.
 - The supplied `logo new.png` provides the full wordmark and emblem. Public raster variants preserve their proportions and alpha, with opaque icon backgrounds for PWA installation. The maskable emblem fits within the center safe zone.
 - The Stitch exports guide structure and visual density. The public welcome illustration is cropped from the supplied local artwork.
 - The PWA manifest and HTML theme color both read the primary theme value at build time. Browser and application icons come from the same emblem.
-- Pair type roles with the Inter or JetBrains Mono family. Use tabular numerals for financial values. The layout remains a 32rem capped portrait shell with safe-area padding and an independent scrolling main region.
+- Use Inter Variable for every type role. Use tabular numerals for financial values. The layout remains a 32rem capped portrait shell with safe-area padding and an independent scrolling main region.
 
 ## Complete token inventory
 
@@ -96,20 +96,19 @@ Every CSS theme variable created is listed below. Names map directly to Tailwind
 
 | Token | Value |
 | --- | --- |
-| `--font-sans` | `"Inter", ui-sans-serif, system-ui, sans-serif` |
-| `--font-mono` | `"JetBrains Mono", ui-monospace, monospace` |
-| `--font-symbols` | `"Material Symbols Outlined"` |
-| `--font-display` | `"Inter", ui-sans-serif, system-ui, sans-serif` |
-| `--font-headline-lg` | `"Inter", ui-sans-serif, system-ui, sans-serif` |
-| `--font-headline-lg-mobile` | `"Inter", ui-sans-serif, system-ui, sans-serif` |
-| `--font-headline-md` | `"Inter", ui-sans-serif, system-ui, sans-serif` |
-| `--font-headline-sm` | `"Inter", ui-sans-serif, system-ui, sans-serif` |
-| `--font-body-lg` | `"Inter", ui-sans-serif, system-ui, sans-serif` |
-| `--font-body-md` | `"Inter", ui-sans-serif, system-ui, sans-serif` |
-| `--font-body-sm` | `"Inter", ui-sans-serif, system-ui, sans-serif` |
-| `--font-metric-headline` | `"Inter", ui-sans-serif, system-ui, sans-serif` |
-| `--font-label-mono` | `"JetBrains Mono", ui-monospace, monospace` |
-| `--font-label-mono-sm` | `"JetBrains Mono", ui-monospace, monospace` |
+| `--font-sans` | `"Inter Variable", ui-sans-serif, system-ui, sans-serif` |
+| `--font-mono` | `var(--font-sans)` |
+| `--font-display` | `"Inter Variable", ui-sans-serif, system-ui, sans-serif` |
+| `--font-headline-lg` | `"Inter Variable", ui-sans-serif, system-ui, sans-serif` |
+| `--font-headline-lg-mobile` | `"Inter Variable", ui-sans-serif, system-ui, sans-serif` |
+| `--font-headline-md` | `"Inter Variable", ui-sans-serif, system-ui, sans-serif` |
+| `--font-headline-sm` | `"Inter Variable", ui-sans-serif, system-ui, sans-serif` |
+| `--font-body-lg` | `"Inter Variable", ui-sans-serif, system-ui, sans-serif` |
+| `--font-body-md` | `"Inter Variable", ui-sans-serif, system-ui, sans-serif` |
+| `--font-body-sm` | `"Inter Variable", ui-sans-serif, system-ui, sans-serif` |
+| `--font-metric-headline` | `"Inter Variable", ui-sans-serif, system-ui, sans-serif` |
+| `--font-label-mono` | `var(--font-sans)` |
+| `--font-label-mono-sm` | `var(--font-sans)` |
 
 ### Typography
 

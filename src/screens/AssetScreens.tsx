@@ -1,3 +1,4 @@
+import { PageHeading } from '../components/ui/PageHeading'
 import { useNavigate, useParams } from "react-router-dom";
 import { DemoPage } from "../components/layout/DemoPage";
 import {
@@ -30,6 +31,7 @@ export function StockScreen() {
   const holding = state.holdings.find((h) => h.ticker === e.ticker);
   return (
     <DemoPage title="Equity details" back="/market">
+      <h1 className="text-headline-md font-semibold">Equity details</h1>
       <AssetIdentity
         ticker={e.ticker}
         name={e.legalName}
@@ -125,6 +127,7 @@ export function PortfolioScreen() {
   const cost = state.holdings.reduce((sum, h) => sum + h.costIdr, 0);
   return (
     <DemoPage title="Portfolio" tab="portfolio">
+      <PageHeading title="Portfolio" description="Track your investments and monitor your portfolio performance." />
       <SurfaceCard variant="tinted">
         <p className="text-body-md text-on-surface-variant">Equity value</p>
         <p className="my-space-sm text-metric-headline font-bold tabular-nums">

@@ -1,5 +1,7 @@
 # Architecture
 
+On Vercel, the allocation function uses Sepolia only. It verifies Supabase identity, consumes a one-time wallet challenge through PostgreSQL, and submits from the funded issuer. Finalized ERC-1155 mint verification drives the idempotent database settlement. See [test-chain settlement](BLOCKCHAIN.md).
+
 The Vite SPA communicates directly with Supabase through one publishable-key client (src/lib/supabase.ts). React Router, existing UI components, Framer Motion and the mobile shell are retained. An optional same-origin Vercel Function verifies test-chain orders and issues allocations. The application retains Supabase as its backend.
 
 ```mermaid

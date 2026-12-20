@@ -13,6 +13,7 @@ import { friendlyError } from '../services/errors'
 import type { DemoOrder, PurchaseQuote } from '../types/runtime'
 
 const BlockchainPurchase = lazy(() => import('../components/ui/BlockchainPurchase'))
+const WalletSettings = lazy(() => import('../components/ui/WalletSettings').then(module => ({ default: module.WalletSettings })))
 
 const presets = [50000,100000,250000,500000].map(value => ({value,label:idr(value)}))
 export function BuyScreen({ phase='buy' }: { phase?: 'buy' | 'review' | 'insufficient' }) {
@@ -65,7 +66,9 @@ export function BuyScreen({ phase='buy' }: { phase?: 'buy' | 'review' | 'insuffi
     {phase==='buy' && <Button disabled={!currentQuote || !online || busy} onClick={()=>navigate(insufficient?`/insufficient/${ticker}${suffix}`:`/review/${ticker}${suffix}`)}>Review purchase</Button>}
     {phase==='buy' && !valid && <NoticePanel>Enter a whole-rupiah amount within the limits above.</NoticePanel>}
     {phase==='insufficient' && currentQuote && <><NoticePanel variant="error" title="More simulated cash needed">Available snapshot {idr(state.cashIdr)}. Shortfall {idr(currentQuote.totalIdr-state.cashIdr)}. No money has been deducted.</NoticePanel>{!rules.demoEnabled && <NoticePanel>Simulated funding is disabled by the project administrator.</NoticePanel>}<Button disabled={!rules.demoEnabled || rules.walletCap-state.cashIdr-(state.reservedCashIdr ?? 0)<10000 || !online} onClick={()=>navigate(`/add-funds?resume=${ticker}&amount=${numeric}&topup=${Math.max(10000,currentQuote.totalIdr-state.cashIdr)}`)}>Add funds & return to purchase</Button>{rules.walletCap-state.cashIdr-(state.reservedCashIdr ?? 0)<10000 && <NoticePanel>The minimum top-up exceeds remaining wallet capacity. Adjust your investment.</NoticePanel>}<Button variant="secondary" onClick={()=>navigate(buyUrl)}>Adjust investment amount</Button><Button variant="ghost" onClick={()=>navigate('/market')}>Cancel & explore market</Button></>}
-    {phase==='review' && <><NoticePanel title={rules.blockchainEnabled ? 'Test-chain demo purchase' : 'Purchase simulation'}>{rules.blockchainEnabled && 'This purchase requires a test wallet and a confirmed token allocation. '}The database rechecks price, fees and available balance at execution. A changed quote can fail safely; no real shares are purchased.</NoticePanel><label className="flex min-h-11 items-center gap-space-sm text-body-md"><input type="checkbox" checked={agreed} onChange={e=>setAgreed(e.target.checked)} className="size-5 accent-primary" />I understand this is a simulated purchase.</label>{rules.demoEnabled && !rules.blockchainEnabled && <label className="flex min-h-11 items-center gap-space-sm text-body-sm"><input type="checkbox" checked={fail} onChange={e=>setFail(e.target.checked)} className="size-5 accent-primary" />Simulate a failed purchase (no debit)</label>}<Button loading={busy} disabled={!agreed || !currentQuote || !online} onClick={()=>{void confirm()}}>Confirm simulated purchase</Button><Button variant="ghost" onClick={()=>navigate(buyUrl)}>Edit order</Button></>}
+    {phase==='review' && <>{rules.blockchainEnabled && session && <Suspense fallback={<p role="status">Loading wallet settings...</p>}>
+      <WalletSettings key={session.user.id} userId={session.user.id} title="Destination wallet" />
+    </Suspense>}{!rules.blockchainEnabled && <NoticePanel title="Purchase simulation">The database rechecks price, fees and available balance at execution. A changed quote can fail safely.</NoticePanel>}<label className="flex min-h-11 items-center gap-space-sm text-body-md"><input type="checkbox" checked={agreed} onChange={e=>setAgreed(e.target.checked)} className="size-5 accent-primary" />I understand this is a simulated purchase.</label>{rules.demoEnabled && !rules.blockchainEnabled && <label className="flex min-h-11 items-center gap-space-sm text-body-sm"><input type="checkbox" checked={fail} onChange={e=>setFail(e.target.checked)} className="size-5 accent-primary" />Simulate a failed purchase (no debit)</label>}<Button loading={busy} disabled={!agreed || !currentQuote || !online} onClick={()=>{void confirm()}}>Confirm simulated purchase</Button><Button variant="ghost" onClick={()=>navigate(buyUrl)}>Edit order</Button></>}
   </DemoPage>
 }
 
@@ -137,7 +140,8 @@ export function TransactionScreen() {
   const success = order?.status === 'success'
   const purchase = order?.kind === 'buy'
   const allocation = order?.allocation
-  const title = loading ? 'Processing transaction'
+  const chainHash = allocation?.tx_hash ?? allocation?.submitted_tx_hash
+  const title = loading && !order ? 'Processing transaction'
     : error ? 'Transaction unavailable'
     : pending ? 'Pending transaction'
     : success ? (purchase ? 'Purchase successful' : 'Funds added')
@@ -151,13 +155,13 @@ export function TransactionScreen() {
     }>{error}</NoticePanel>}
     {order && <>
       {purchase && order.ticker && <AssetIdentity ticker={order.ticker} name={equities.find(e => e.ticker === order.ticker)?.name ?? order.ticker} />}
-      <NoticePanel variant={pending ? 'info' : success ? 'success' : 'error'}
-        title={pending ? 'Awaiting execution' : success ? 'Simulation completed' : 'No funds applied'}>
+      {(!pending || order.settlementMode !== 'blockchain') && <NoticePanel variant={pending ? 'info' : success ? 'success' : 'error'}
+        title={pending ? 'Awaiting execution' : success ? (allocation ? 'Allocation confirmed' : 'Simulation completed') : 'No funds applied'}>
         {pending ? 'This stored request has not completed. You can continue while online.'
           : success ? 'The database committed the transaction.'
           : 'The transaction did not change your balance or holdings.'}
         {order.failureCode && <p className="mt-space-sm">{friendlyError({ message: order.failureCode })}</p>}
-      </NoticePanel>
+      </NoticePanel>}
       <SurfaceCard>
         <KeyValueSummary title="Stored transaction" items={[
           { id: 'type', label: 'Type', value: purchase ? `Buy ${order.ticker}` : 'Add funds' },
@@ -176,17 +180,19 @@ export function TransactionScreen() {
         <KeyValueSummary title="Test-chain allocation" items={[
           { id: 'wallet', label: 'Wallet', value: <span className="break-all">{allocation.wallet_address}</span> },
           { id: 'chain', label: 'Network', value: allocation.chain_id === 11155111 ? 'Ethereum Sepolia' : 'Local test chain' },
-          { id: 'chain-status', label: 'Allocation', value: allocation.status },
+          { id: 'chain-status', label: 'Allocation', value: allocation.status === 'reserved' && chainHash ? 'Submitted' : allocation.status },
+          { id: 'contract', label: 'Contract', value: <span className="break-all">{allocation.contract_address}</span> },
+          ...(chainHash ? [{ id: 'hash', label: 'Transaction hash', value: <span className="break-all">{chainHash}</span> }] : []),
           ...(allocation.status === 'reserved' ? [{ id: 'deadline', label: 'Expires · Jakarta',
             value: new Date(allocation.deadline * 1000).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }) }] : []),
           ...(allocation.block_number ? [{ id: 'block', label: 'Block', value: allocation.block_number }] : []),
         ]} />
-        {allocation.tx_hash && allocation.chain_id === 11155111 && <a className="mt-space-sm inline-flex min-h-11 items-center text-primary underline"
-          href={`https://sepolia.etherscan.io/tx/${allocation.tx_hash}`}>View Sepolia transaction</a>}
+        {chainHash && allocation.chain_id === 11155111 && <a className="mt-space-sm inline-flex min-h-11 items-center text-primary underline"
+          href={`https://sepolia.etherscan.io/tx/${chainHash}`}>View Sepolia transaction</a>}
       </SurfaceCard>}
       {pending && (order.settlementMode === 'blockchain'
         ? <Suspense fallback={<p role="status">Loading test-wallet controls…</p>}>
-          <BlockchainPurchase id={order.id} reserved={allocation?.status === 'reserved'} onRefresh={() => { setRevision(v => v + 1); void refresh() }} />
+          <BlockchainPurchase key={order.id} id={order.id} reserved={allocation?.status === 'reserved'} broadcast={Boolean(allocation?.submitted_tx_hash)} onRefresh={() => { setRevision(v => v + 1); void refresh() }} />
         </Suspense>
         : <Button loading={loading} disabled={!online} onClick={() => { void settle() }}>Execute pending simulation</Button>)}
       {success && <Button onClick={() => navigate(purchase ? '/portfolio' : continuation)}>

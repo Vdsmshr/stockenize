@@ -13,9 +13,12 @@ const input = {
   },
 }
 const output = JSON.parse(solc.compile(JSON.stringify(input), {
-  import: path => path.startsWith('@openzeppelin/contracts/')
-    ? { contents: readFileSync(`node_modules/${path}`, 'utf8') }
-    : { error: `Unknown import ${path}` },
+  import: path => {
+    if (!path.startsWith('@openzeppelin/contracts/')) return { error: `Unknown import ${path}` }
+    const content = readFileSync(`node_modules/${path}`, 'utf8')
+    input.sources[path] = { content }
+    return { contents: content }
+  },
 }))
 for (const item of output.errors ?? []) console.error(item.formattedMessage)
 if (output.errors?.some(item => item.severity === 'error')) process.exit(1)
@@ -29,4 +32,5 @@ if (process.argv.includes('--check')) {
 }
 mkdirSync('artifacts', { recursive: true })
 writeFileSync('artifacts/StockenizeTokens.json', JSON.stringify({ abi, bytecode: `0x${evm.bytecode.object}` }))
+writeFileSync('artifacts/StockenizeTokens.standard-input.json', JSON.stringify(input))
 console.log(`StockenizeTokens compiled with ${solc.version()}`)

@@ -15,6 +15,7 @@ contract StockenizeTokens is ERC1155Pausable, ERC1155Supply, AccessControl, EIP7
         "Allocation(bytes16 orderId,address investor,uint256 instrument,uint256 quantity,uint256 deadline)"
     );
     uint256 public constant UNITS_PER_TOKEN = 1_000_000;
+    uint256 public constant ISSUANCE_VERSION = 2;
 
     mapping(uint256 instrument => bool registered) public instruments;
     mapping(bytes16 orderId => uint256 blockNumber) public allocationBlock;
@@ -32,7 +33,8 @@ contract StockenizeTokens is ERC1155Pausable, ERC1155Supply, AccessControl, EIP7
     error NonTransferable();
 
     constructor(address admin, address issuer) ERC1155("") EIP712("Stockenize", "1") {
-        if (admin == address(0) || issuer == address(0)) revert InvalidConfiguration();
+        if ((block.chainid != 11155111 && block.chainid != 31337) ||
+            admin == address(0) || issuer == address(0) || admin == issuer) revert InvalidConfiguration();
         _grantRole(DEFAULT_ADMIN_ROLE, admin);
         _grantRole(PAUSER_ROLE, admin);
         _grantRole(ISSUER_ROLE, issuer);
@@ -61,9 +63,22 @@ contract StockenizeTokens is ERC1155Pausable, ERC1155Supply, AccessControl, EIP7
             ALLOCATION_TYPEHASH, orderId, msg.sender, instrument, quantity, deadline
         )));
         if (!hasRole(ISSUER_ROLE, ECDSA.recover(digest, signature))) revert InvalidIssuer();
+        _allocate(orderId, msg.sender, instrument, quantity, deadline);
+    }
+
+    function allocate(bytes16 orderId, address investor, uint256 instrument, uint256 quantity, uint256 deadline)
+        external onlyRole(ISSUER_ROLE)
+    {
+        _allocate(orderId, investor, instrument, quantity, deadline);
+    }
+
+    function _allocate(bytes16 orderId, address investor, uint256 instrument, uint256 quantity, uint256 deadline) private {
+        if (orderId == bytes16(0) || investor == address(0) || quantity == 0 || !instruments[instrument]) revert InvalidAllocation();
+        if (block.timestamp > deadline) revert AllocationExpired();
+        if (allocationBlock[orderId] != 0) revert AlreadyAllocated();
         allocationBlock[orderId] = block.number;
-        _mint(msg.sender, instrument, quantity, "");
-        emit Allocated(orderId, msg.sender, instrument, quantity);
+        _mint(investor, instrument, quantity, "");
+        emit Allocated(orderId, investor, instrument, quantity);
     }
 
     function pause() external onlyRole(PAUSER_ROLE) { _pause(); }

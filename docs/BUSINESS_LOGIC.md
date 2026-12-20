@@ -25,4 +25,4 @@ Holdings unique by portfolio/equity. total_cost is cumulative invested subtotal 
 
 SessionStorage stores only opaque pending-request idempotency metadata to recover uncertain responses in that browser; no wallet/portfolio cache is persisted. Metadata is removed on acknowledged creation and logout. SQL remains authoritative across devices. If creation succeeded but the response was lost, explicitly retrying the same payload/key returns the same request. Pending requests are visible in history. A user can change the amount, producing a new intentional attempt. There is no offline queue.
 
-While a reserved chain receipt is open, the client periodically asks the server to reconcile it. This runs the existing canonical confirmation or expiry checks and does not submit blockchain transactions.
+After ownership verification the issuer pays Sepolia test gas. A broadcast hash indicates submission. Only a finalized, verified mint settles IDR and holdings. The receipt, account and authenticated scheduler can retry reconciliation. An expired authorization releases the cash reservation only when finalized state proves no allocation.

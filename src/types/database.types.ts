@@ -180,6 +180,8 @@ export interface Database {
           status: string
           tx_hash: string | null
           block_number: number | null
+          submitted_tx_hash: string | null
+          next_reconcile_at: string
         }; Insert: Partial<Database['public']['Tables']['blockchain_allocations']['Row']>; Update: Partial<Database['public']['Tables']['blockchain_allocations']['Row']>; Relationships: [] }
     }
     Views: {
@@ -249,6 +251,11 @@ export interface Database {
       create_reviewed_purchase_order: { Args: { p_symbol: string; p_amount: number; p_idempotency_key: string; p_simulate_failure: boolean; p_price: number; p_fee: number }; Returns: Database['public']['Tables']['transactions']['Row'][] }
       reserve_blockchain_purchase: { Args: { p_user_id: string; p_transaction_id: string; p_chain_id: number; p_contract: string; p_wallet: string; p_deadline: number }; Returns: Database['public']['Tables']['transactions']['Row'][] }
       finish_blockchain_purchase: { Args: { p_user_id: string; p_transaction_id: string; p_tx_hash?: string; p_block_number?: number }; Returns: Database['public']['Tables']['transactions']['Row'][] }
+      create_blockchain_challenge: { Args: { p_user_id: string; p_transaction_id: string }; Returns: Json }
+      reserve_issuer_purchase: { Args: { p_user_id: string; p_transaction_id: string; p_chain_id: number; p_contract: string; p_wallet: string; p_deadline: number; p_nonce: string; p_expires: number }; Returns: Database['public']['Tables']['transactions']['Row'][] }
+      claim_blockchain_issuer: { Args: { p_chain_id: number; p_issuer: string }; Returns: string | null }
+      record_issuer_submission: { Args: { p_user_id: string; p_transaction_id: string; p_hash: string; p_issuer: string; p_lease: string }; Returns: void }
+      claim_blockchain_reconciliation: { Args: { p_chain_id: number; p_contract: string }; Returns: Database['public']['Tables']['blockchain_allocations']['Row'][] }
     }
     Enums: {
       app_role: 'investor' | 'admin'

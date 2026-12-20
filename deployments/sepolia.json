@@ -1,0 +1,11 @@
+{
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "contractAddress": "0xd5EFfeA58D5A3a0Ac51D96d8DB1bbB08752A4e56",
+  "deploymentTransaction": "0x522b9993b92b95f7e36a61b3d46d559b2c860fcc9956a57ea74e7108c018d86e",
+  "deploymentBlock": 12376191,
+  "deployer": "0x5beB98ea29f9473C4AAfadd2A70CC8b6FF7E486E",
+  "issuer": "0x289a76FcA00A1dA91fF90fbebAcb3Fd5981BD9D3",
+  "deployedAt": "2026-12-20T12:25:00.000Z",
+  "contractVersion": "2"
+}

@@ -3,19 +3,20 @@ import { Button, Icon } from './Button'
 import { CopyableIdentifier } from './CopyableIdentifier'
 import { SurfaceCard } from './SurfaceCard'
 import { NoticePanel } from './NoticePanel'
-import { injectedProvider } from '../../blockchain/wallet'
-import { rememberWallet, walletPreferred, switchWalletNetwork, walletError } from '../../blockchain/browserWallet'
+import { useInjectedWallet } from '../../hooks/useInjectedWallet'
+import { WalletProviderSelect } from './WalletProviderSelect'
+import { rememberWallet, walletPreferred, switchWalletNetwork, walletError, walletChainId as target } from '../../blockchain/browserWallet'
 
-const target = import.meta.env.VITE_TEST_CHAIN_ID === '31337' ? 31337 : 11155111
 const networkName = (id: number) => id === 11155111 ? 'Ethereum Sepolia' : id === 31337 ? 'Local Hardhat' : `Chain ${id}`
 
-export function WalletSettings({ userId }: { userId: string }) {
+export function WalletSettings({ userId, title = 'Blockchain wallet' }: { userId: string; title?: string }) {
   const [enabled, setEnabled] = useState(() => walletPreferred(userId))
   const [wallet, setWallet] = useState<{ address: string; chainId: number }>()
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const lock = useRef(false)
-  const provider = injectedProvider()
+  const discovery = useInjectedWallet(userId)
+  const { provider } = discovery
 
   useEffect(() => {
     if (!enabled || !provider) return
@@ -56,10 +57,16 @@ export function WalletSettings({ userId }: { userId: string }) {
       } else {
         const accounts = await provider.request({ method: 'eth_requestAccounts' })
         if (!accounts[0]) { setError('Select an account in your wallet to continue.'); return }
-        const chainId = Number(await provider.request({ method: 'eth_chainId' }))
+        let chainId = Number(await provider.request({ method: 'eth_chainId' }))
         rememberWallet(userId, true)
         setEnabled(true)
         setWallet({ address: accounts[0], chainId })
+        if (chainId !== target) {
+          await switchWalletNetwork(provider, target)
+          chainId = Number(await provider.request({ method: 'eth_chainId' }))
+          const [address] = await provider.request({ method: 'eth_accounts' })
+          setWallet(address ? { address, chainId } : undefined)
+        }
       }
     } catch (err) {
       setError(walletError(err))
@@ -70,7 +77,12 @@ export function WalletSettings({ userId }: { userId: string }) {
   }
 
   return <SurfaceCard className="flex flex-col gap-space-md">
-    <h2 className="text-headline-sm font-semibold">Blockchain wallet</h2>
+    <h2 className="text-headline-sm font-semibold">{title}</h2>
+    <WalletProviderSelect {...discovery} disabled={busy} select={id => {
+      setWallet(undefined)
+      setError('')
+      discovery.select(id)
+    }} />
     {enabled && wallet ? <>
       <p role="status" className="text-body-md">Connected · {networkName(wallet.chainId)}</p>
       <CopyableIdentifier label="Wallet address" value={wallet.address} displayValue={`${wallet.address.slice(0, 8)}…${wallet.address.slice(-4)}`} />

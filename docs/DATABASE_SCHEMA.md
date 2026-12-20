@@ -39,6 +39,8 @@ Indexes:
 | status | text | No | 'reserved'::text |
 | tx_hash | text | Yes | — |
 | block_number | bigint | Yes | — |
+| submitted_tx_hash | text | Yes | — |
+| next_reconcile_at | timestamp with time zone | No | now() |
 
 Constraints:
 
@@ -53,9 +55,11 @@ Constraints:
 - `blockchain_allocations_deadline_not_null`: NOT NULL deadline
 - `blockchain_allocations_micro_units_check`: CHECK ((micro_units > 0))
 - `blockchain_allocations_micro_units_not_null`: NOT NULL micro_units
+- `blockchain_allocations_next_reconcile_at_not_null`: NOT NULL next_reconcile_at
 - `blockchain_allocations_pkey`: PRIMARY KEY (transaction_id)
 - `blockchain_allocations_status_check`: CHECK ((status = ANY (ARRAY['reserved'::text, 'confirmed'::text, 'expired'::text])))
 - `blockchain_allocations_status_not_null`: NOT NULL status
+- `blockchain_allocations_submitted_tx_hash_check`: CHECK ((submitted_tx_hash ~ '^0x[0-9a-f]{64}$'::text))
 - `blockchain_allocations_symbol_check`: CHECK ((symbol ~ '^[A-Z0-9]{1,12}$'::text))
 - `blockchain_allocations_symbol_not_null`: NOT NULL symbol
 - `blockchain_allocations_transaction_id_fkey`: FOREIGN KEY (transaction_id) REFERENCES transactions(id) ON DELETE RESTRICT
@@ -74,6 +78,7 @@ Indexes:
 - `blockchain_allocations_pkey`: `CREATE UNIQUE INDEX blockchain_allocations_pkey ON public.blockchain_allocations USING btree (transaction_id)`
 - `blockchain_allocations_user`: `CREATE INDEX blockchain_allocations_user ON public.blockchain_allocations USING btree (user_id)`
 - `blockchain_one_reservation`: `CREATE UNIQUE INDEX blockchain_one_reservation ON public.blockchain_allocations USING btree (wallet_id) WHERE (status = 'reserved'::text)`
+- `blockchain_reconcile_due`: `CREATE INDEX blockchain_reconcile_due ON public.blockchain_allocations USING btree (chain_id, contract_address, next_reconcile_at) WHERE (status = 'reserved'::text)`
 
 ## companies
 

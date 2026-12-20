@@ -1,5 +1,11 @@
 # Changelog
 
+## Sepolia deployment preparation
+
+- Added issuer-paid ERC-1155 allocations with one-time wallet challenges, durable broadcast tracking and finalized receipt reconciliation.
+- Enforced Sepolia on Vercel and loopback Hardhat for development. Added deployment recovery, public provenance and guarded scheduled reconciliation.
+- Added wallet selection and Sepolia switching, automatic balances, and pending and finalized receipt details.
+
 ## 2026-12-19 - Purple brand and optional test-chain purchases
 
 - Restored the supplied purple palette, wordmark, emblem, Stitch welcome illustration and PWA assets.

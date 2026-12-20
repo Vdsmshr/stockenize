@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { DemoContext } from './useDemo'
 import type { AccountSnapshot } from './useDemo'
@@ -7,6 +7,7 @@ import { marketService } from '../services/market.service'
 import { profileService } from '../services/profile.service'
 import { paymentService, portfolioService, walletService } from '../services/account.service'
 import { transactionService, operation } from '../services/transaction.service'
+import { allocationAction } from '../services/allocation.service'
 import { orderService } from '../services/order.service'
 import { friendlyError, requireOnline, ServiceError } from '../services/errors'
 import type { DemoProfile, Submission } from '../types/runtime'
@@ -61,8 +62,22 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     try { await promise }
     finally { if (read.current?.promise === promise) read.current = undefined }
   }, [readSnapshot, userId])
+  const syncing = useRef(false)
+  const syncFailures = useRef(0)
+  const syncAllocation = useEffectEvent(async () => {
+    if (!session || syncing.current || account.userId !== userId || !account.data?.state.reservedCashIdr) return
+    const receiptId = window.location.pathname.match(/^\/(?:processing|transactions)\/([^/]+)$/)?.[1]
+    if (account.data.state.orders.some(order => order.id === receiptId && order.settlementMode === 'blockchain' && order.status === 'pending')) return
+    syncing.current = true
+    try {
+      await allocationAction(session.access_token, undefined, 'sync')
+      syncFailures.current = 0
+    } catch { syncFailures.current++ }
+    finally { syncing.current = false }
+  })
   useEffect(() => {
     failures.current = 0
+    syncFailures.current = 0
     // Financial snapshots from the former prototype are never imported into accounts.
     try { localStorage.removeItem('stockenize-demo-v1') } catch { /* Storage can be disabled. */ }
     let active = true
@@ -71,11 +86,20 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       if (userId) void refresh()
       else setAccount({ data: null, error: null, loading: false })
     })
-    const readAgain = () => { if (document.visibilityState === 'visible' && navigator.onLine) void refresh() }
+    const readVisible = async () => {
+      if (document.visibilityState !== 'visible' || !navigator.onLine) return
+      if (syncFailures.current === 0 || Date.now() >= retryAfter) {
+        await syncAllocation()
+        retryAfter = Date.now() + 15_000 * 2 ** Math.min(syncFailures.current, 3)
+      }
+      if (active) await refresh()
+    }
+    let retryAfter = 0
+    const readAgain = () => { void readVisible() }
     let timer: number
     const poll = async () => {
       if (!active) return
-      if (document.visibilityState === 'visible' && navigator.onLine) await refresh()
+      await readVisible()
       if (active) timer = window.setTimeout(poll, 30_000 * 2 ** Math.min(failures.current, 3))
     }
     if (userId) timer = window.setTimeout(poll, 30_000)

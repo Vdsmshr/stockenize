@@ -1,5 +1,13 @@
 # Testing
 
+## Sepolia release checks
+
+- `npm test` passed 32 tests. `npm run test:chain` passed 12 tests. Lint, the production build and `db:check` passed.
+- A disposable Hardhat deployment registered all four seeded instruments. Its second run reused the deployment and broadcast zero transactions. The Etherscan standard JSON input reproduced the deployment bytecode exactly.
+- The chain suite covers a real local ERC-1155 mint paid by the issuer, an unchanged recipient gas balance, single-use ownership proof, blocked competing reservations, recovery from a missing broadcast hash, exact canonical receipt verification, expiry and rejection of mainnet RPC responses before deployment or submission. Supabase Auth and PostgREST were outside that isolated PostgreSQL run.
+- The public browser suite passed 16 cases across Chromium, Firefox and WebKit with five skips. It used the installed browser executable overrides. The live Auth cases were opt-in and the offline shell case runs in Chromium.
+- Sepolia receipts, Vercel execution, a real MetaMask extension and the scheduled job against hosted Supabase still require the configured Preview walkthrough in [Sepolia setup](SEPOLIA_SETUP.md).
+
 Run the local suite with Node 22.18 or newer and the locked npm dependencies.
 
 ```sh

@@ -3,10 +3,12 @@ import type { Address, Hex } from 'viem'
 
 export const tokensAbi = parseAbi([
   'function redeem(bytes16 orderId, uint256 instrument, uint256 quantity, uint256 deadline, bytes signature)',
+  'function allocate(bytes16 orderId, address investor, uint256 instrument, uint256 quantity, uint256 deadline)',
   'function instruments(uint256) view returns (bool)',
   'function allocationBlock(bytes16) view returns (uint256)',
   'function balanceOf(address account, uint256 id) view returns (uint256)',
   'function ISSUER_ROLE() view returns (bytes32)',
+  'function ISSUANCE_VERSION() view returns (uint256)',
   'function hasRole(bytes32 role, address account) view returns (bool)',
   'function paused() view returns (bool)',
   'event Allocated(bytes16 indexed orderId, address indexed investor, uint256 indexed instrument, uint256 quantity)',
@@ -36,11 +38,13 @@ export function allocationTypedData(network: AllocationNetwork, message: {
   } as const
 }
 
-export function ownershipMessage(network: AllocationNetwork, origin: string, userId: string, orderId: string) {
+export function ownershipMessage(network: AllocationNetwork, origin: string, userId: string, orderId: string,
+  wallet: Address, nonce: string, expires: number) {
   return [
     'Stockenize test wallet ownership',
     'This signature authorizes use of this wallet for the specified simulated purchase.',
     `Site: ${origin}`, `Account: ${userId}`, `Order: ${orderId}`,
-    `Chain ID: ${network.chainId}`, `Contract: ${network.contract}`,
+    `Chain ID: ${network.chainId}`, `Contract: ${network.contract}`, `Wallet: ${wallet}`,
+    `Nonce: ${nonce}`, `Expires: ${new Date(expires * 1000).toISOString()}`,
   ].join('\n')
 }

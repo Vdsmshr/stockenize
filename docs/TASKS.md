@@ -20,6 +20,7 @@ Backend request supersedes former local-auth/local-ledger acceptance. TASK-001â€
 
 - [x] B-TASK-016 Restore the supplied purple brand, logo derivatives, favicon, manifest and local Stitch public-screen cues.
 - [x] B-TASK-017 Integrate optional test-chain allocations and reserve/reconcile RPCs. Verify contract and ledger behavior locally.
+- [x] Implement issuer-funded allocation, one-time wallet verification, durable broadcast tracking and Sepolia-only hosted network guards.
 - [ ] B-TASK-018 Configure the authorized Sepolia and Vercel Preview environments. Verify wallet extension, confirmed receipts and update flow in staging.
 
 See [Final QA](FINAL_QA_REPORT.md) for the current hosted and browser results.

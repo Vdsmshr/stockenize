@@ -23,6 +23,11 @@ try {
     create_reviewed_purchase_order: {args:'text, numeric, uuid, boolean, numeric, numeric',names:['p_symbol','p_amount','p_idempotency_key','p_simulate_failure','p_price','p_fee'],defaults:0,result:'transactions'},
     reserve_blockchain_purchase: {args:'uuid, uuid, integer, text, text, bigint',names:['p_user_id','p_transaction_id','p_chain_id','p_contract','p_wallet','p_deadline'],defaults:0,result:'transactions'},
     finish_blockchain_purchase: {args:'uuid, uuid, text, bigint',names:['p_user_id','p_transaction_id','p_tx_hash','p_block_number'],defaults:2,result:'transactions'},
+    create_blockchain_challenge: {args:'uuid, uuid',names:['p_user_id','p_transaction_id'],defaults:0,result:'jsonb'},
+    reserve_issuer_purchase: {args:'uuid, uuid, integer, text, text, bigint, uuid, bigint',names:['p_user_id','p_transaction_id','p_chain_id','p_contract','p_wallet','p_deadline','p_nonce','p_expires'],defaults:0,result:'transactions'},
+    claim_blockchain_issuer: {args:'integer, text',names:['p_chain_id','p_issuer'],defaults:0,result:'uuid'},
+    record_issuer_submission: {args:'uuid, uuid, text, text, uuid',names:['p_user_id','p_transaction_id','p_hash','p_issuer','p_lease'],defaults:0,result:'void'},
+    claim_blockchain_reconciliation: {args:'integer, text',names:['p_chain_id','p_contract'],defaults:0,result:'blockchain_allocations'},
   }
   for(const name of Object.keys(contracts)) {
     const found=functions.find(f=>f.proname===name),wanted=contracts[name]
@@ -36,7 +41,9 @@ try {
       return `${arg}${optional}: ${type==='boolean' ? 'boolean' : ['numeric','integer','bigint'].includes(type) ? 'number' : 'string'}`
     })
     const args = fields ? `{ ${fields.join('; ')} }` : 'Record<string, never>'
-    const returns = spec.result==='transactions' ? "Database['public']['Tables']['transactions']['Row'][]" : spec.result==='jsonb' ? 'Json' : spec.result
+    const returns = ['transactions','blockchain_allocations'].includes(spec.result)
+      ? `Database['public']['Tables']['${spec.result}']['Row'][]`
+      : spec.result==='jsonb' ? 'Json' : spec.result==='uuid' ? 'string | null' : spec.result
     return `      ${name}: { Args: ${args}; Returns: ${returns} }`
   }).join('\n')
   const output=`// Generated from the migrated isolated PostgreSQL schema: npm run db:types.\n// Numeric financial fields are bounded below JS safe-integer limits by RPCs.\nexport type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]\nexport interface Database {\n  public: {\n    Tables: {\n${tables}\n    }\n    Views: {\n${views}\n    }\n    Functions: {\n${rpcTypes}\n    }\n    Enums: {\n${enumTypes}\n    }\n    CompositeTypes: Record<string, never>\n  }\n}\nexport type Row<T extends keyof Database['public']['Tables']> = Database['public']['Tables'][T]['Row']\n`

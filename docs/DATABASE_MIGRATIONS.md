@@ -1,6 +1,6 @@
 # Database migrations
 
-Four migrations run in dependency order.
+Migrations run in filename order.
 
 1. `20261201000100_schema.sql`: private helper schema, enums, 16 tables, constraints/indexes, update triggers and Auth-user initialization. RLS enabled and grants revoked before commit.
 2. `20261201000200_security.sql`: database-controlled admin helper, owner/read/admin policies and restricted column grants.
@@ -20,5 +20,7 @@ The embedded test database has auth schema stubs, real PostgreSQL RLS and PLpgSQ
 
 - `20261220000100_profile_avatars.sql` creates the private Storage bucket and one authenticated owner-path policy. Supabase Storage must be initialized before applying it.
 - `20261220000200_profile_preferences.sql` adds `tutorial_completed_at` and the authenticated invoker RPC for atomic profile updates. Existing investor profiles keep their previous preferences.
+
+- `20261220000300_issuer_settlement.sql` adds durable broadcast tracking, issuer leases, one-time ownership challenges and scheduler claims. Existing confirmed receipts and reservations remain intact.
 
 For an existing preview database, apply only these pending forward migrations in order after checking migration history and taking a backup. The PGlite harness supplies the Storage schema shape for policy tests. Hosted Storage itself requires separate validation.

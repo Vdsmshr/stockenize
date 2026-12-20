@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useAuth } from '../../hooks/useAuth'
+import { useAccount } from '../../context/useDemo'
 import { useOnline } from '../../hooks/useOnline'
 import { blockchainBalances } from '../../services/blockchain-balance.service'
 import { friendlyError } from '../../services/errors'
@@ -17,27 +18,32 @@ function tokens(value: string) {
 export function BlockchainBalances() {
   const { session } = useAuth()
   const online = useOnline()
+  const syncedAt = useAccount().snapshot?.syncedAt
   const [page, setPage] = useState(0)
   const [result, setResult] = useState<Awaited<ReturnType<typeof blockchainBalances>>>()
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
-  async function load(next: number) {
-    if (!session || loading) return
-    setLoading(true)
-    setError('')
-    try {
-      setResult(await blockchainBalances(session.access_token, next))
-      setPage(next)
-    } catch (err) {
-      setError(friendlyError(err))
-      setResult(undefined)
-    } finally { setLoading(false) }
-  }
+  const token = session?.access_token
+  useEffect(() => {
+    if (!token || !online) return
+    let active = true
+    const timer = window.setTimeout(() => {
+      setLoading(true)
+      void blockchainBalances(token, page).then(next => {
+        if (active) { setResult(next); setError('') }
+      }).catch(err => {
+        if (active) setError(friendlyError(err))
+      }).finally(() => {
+        if (active) setLoading(false)
+      })
+    }, 0)
+    return () => { active = false; window.clearTimeout(timer) }
+  }, [token, page, online, syncedAt])
 
   return <SurfaceCard>
     <h2 className="text-headline-sm">Test-chain balances</h2>
-    <Button className="mt-space-md" variant="secondary" loading={loading} disabled={!online} onClick={() => { void load(0) }}>Check wallet balances</Button>
+    {loading && !result && <p role="status">Checking wallet balances...</p>}
     {error && <NoticePanel variant="error">{error}</NoticePanel>}
     {result && online && (result.balances.length ? <ul className="mt-space-md flex flex-col gap-space-md">
       {result.balances.map(row => <li key={`${row.chainId}:${row.contract}:${row.wallet}:${row.symbol}`} className="rounded-md bg-surface-container-low p-space-md">
@@ -48,8 +54,8 @@ export function BlockchainBalances() {
       </li>)}
     </ul> : <p className="mt-space-md">No confirmed test-chain purchases yet.</p>)}
     {result && online && (page > 0 || result.more) && <div className="mt-space-md flex gap-space-sm">
-      <Button size="compact" variant="secondary" disabled={!page || loading} onClick={() => { void load(page-1) }}>Previous</Button>
-      <Button size="compact" variant="secondary" disabled={!result.more || loading} onClick={() => { void load(page+1) }}>Next</Button>
+      <Button size="compact" variant="secondary" disabled={!page || loading} onClick={() => { setPage(page-1) }}>Previous</Button>
+      <Button size="compact" variant="secondary" disabled={!result.more || loading} onClick={() => { setPage(page+1) }}>Next</Button>
     </div>}
   </SurfaceCard>
 }

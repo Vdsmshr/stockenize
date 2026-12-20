@@ -12,7 +12,7 @@
     "test:browser": "playwright test",
     "chain:compile": "node scripts/compile-contract.mjs",
     "chain:node": "hardhat node",
-    "chain:deploy": "node --env-file-if-exists=.env.chain.local scripts/deploy-contract.mjs",
+    "chain:deploy": "npm run test:chain && node --env-file-if-exists=.env.chain.local scripts/deploy-contract.mjs",
     "test:chain": "npm run chain:compile -- --check && node --test --test-isolation=none tests/chain/*.test.mjs",
     "db:bundle": "node scripts/build-supabase-setup.mjs",
     "db:check": "node scripts/build-supabase-setup.mjs --check",

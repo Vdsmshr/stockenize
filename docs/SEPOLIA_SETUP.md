@@ -85,6 +85,9 @@ Copy the verified Preview settings to Production only with explicit authorizatio
 
 ## Recover a purchase
 
+- **Vercel returns `FUNCTION_INVOCATION_FAILED`**. Deploy a revision that rewrites relative TypeScript imports during compilation. Check the Function runtime logs and verify that a `POST /api/allocation` without credentials returns JSON with HTTP 401. Set `CHAIN_CONTRACT_ADDRESS` plus the server-side `CHAIN_ISSUER_PRIVATE_KEY` and `SUPABASE_SERVICE_ROLE_KEY` for the target Vercel environment, then deploy again. `CHAIN_ISSUER_ADDRESS` and `CHAIN_INSTRUMENTS` are inputs to the contract deployment script.
+- **Pending order without a reservation**. After restoring the API, open its existing `/processing/<id>` page on the configured app origin, sign in as the same account, and continue with wallet verification.
+
 - **Signature rejected or expired**. Reconnect on Sepolia and request a fresh signature. Keep the original recipient for an existing reservation.
 - **Issuer busy or RPC unavailable**. Reopen the pending Activity receipt. Automatic checks verify existing state. A user can explicitly retry if no submission is recorded. A failed response may still precede a successful mint.
 - **Recorded broadcast dropped or reverted**. Wait for finalized state to establish either issuance or a block beyond the 30-minute authorization deadline with no issuance. Start a new purchase after expiry releases the reservation.

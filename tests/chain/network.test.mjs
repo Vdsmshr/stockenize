@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
+import { resolve } from 'node:path'
 import test from 'node:test'
+import { pathToFileURL } from 'node:url'
+import ts from 'typescript'
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts'
 import { deployStockenize } from '../../scripts/deploy-contract.mjs'
 import { allocationRequest } from '../../api/allocation.ts'
@@ -49,6 +53,27 @@ test('allocation and scheduled reconciliation reject missing credentials before 
   assert.equal(client.headers.get('cache-control'), 'no-store')
   const schedule = await allocationRequest(new Request(url, { headers: { authorization: 'Bearer incorrect' } }), { CRON_SECRET: 'configured' })
   assert.equal(schedule.status, 401)
+})
+
+test('the emitted allocation handler starts as Node ESM', async t => {
+  const workspace = process.cwd()
+  const output = mkdtempSync(resolve('node_modules/stockenize-api-test-'))
+  t.after(() => rmSync(output, { recursive: true, force: true }))
+  writeFileSync(resolve(output, 'package.json'), '{"type":"module"}')
+
+  const config = ts.readConfigFile('tsconfig.json', ts.sys.readFile)
+  assert.equal(config.error, undefined)
+  const { options, errors } = ts.convertCompilerOptionsFromJson(config.config.compilerOptions, workspace)
+  assert.deepEqual(errors, [])
+  const program = ts.createProgram(['api/allocation.ts'], {
+    ...options, target: ts.ScriptTarget.ES2021, module: ts.ModuleKind.NodeNext,
+    noCheck: true, rootDir: workspace, outDir: output,
+  })
+  assert.equal(program.emit().emitSkipped, false)
+  const { default: handler } = await import(pathToFileURL(resolve(output, 'api/allocation.js')).href)
+  const response = await handler.fetch(new Request('https://example.invalid/api/allocation', { method: 'POST' }))
+  assert.equal(response.status, 401)
+  assert.deepEqual(await response.json(), { error: 'Please sign in again.' })
 })
 
 test('a wallet on mainnet can switch to Sepolia, and an unsupported or rejected switch cannot proceed', async () => {

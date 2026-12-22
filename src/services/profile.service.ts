@@ -6,6 +6,10 @@ const imageTypes = ['image/jpeg', 'image/png', 'image/webp']
 const avatarPath = (userId: string) => `${userId}/avatar`
 const avatars = () => client().storage.from('profile-avatars')
 
+export type ProfileUpdate = Partial<Pick<DemoProfile, 'alias' | 'risk' | 'investorType'>> & {
+  complete?: true
+}
+
 async function matchesImageType(file: File) {
   const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer())
   if (file.type === 'image/jpeg') return bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff
@@ -48,12 +52,27 @@ export const profileService = {
     check(await client().from('investor_profiles').update({ tutorial_completed_at: new Date().toISOString() })
       .eq('user_id', userId).select('id').single())
   },
-  async update(profile: DemoProfile) {
+  async update(userId: string, changes: ProfileUpdate, current: DemoProfile) {
     requireOnline()
-    const { error } = await client().rpc('update_investor_profile', {
-      p_name: profile.alias, p_investor_type: profile.investorType,
-      p_risk_tolerance: profile.risk, p_onboarding_completed: profile.complete,
-    })
-    if (error) throw error
+    const { alias, risk, investorType, complete } = changes
+    const hasPreferences = risk !== undefined || investorType !== undefined || complete === true
+    if (alias !== undefined && hasPreferences) {
+      const { error } = await client().rpc('update_investor_profile', {
+        p_name: alias, p_investor_type: investorType ?? current.investorType,
+        p_risk_tolerance: risk ?? current.risk, p_onboarding_completed: complete === true,
+      })
+      if (error?.code === 'PGRST202') {
+        throw new ServiceError(complete
+          ? 'Saving a name with your profile settings is unavailable. Continue with your current profile and edit your name later.'
+          : 'Saving a name and preferences together is unavailable. Save your display name and preferences one at a time.')
+      }
+      if (error) throw error
+    } else if (alias !== undefined) {
+      check(await client().from('profiles').update({ full_name: alias }).eq('id', userId).select('id').single())
+    } else if (hasPreferences) {
+      check(await client().from('investor_profiles').update({
+        risk_tolerance: risk, investor_type: investorType, onboarding_completed: complete,
+      }).eq('user_id', userId).select('id').single())
+    }
   },
 }

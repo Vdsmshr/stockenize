@@ -1,5 +1,10 @@
 # Changelog
 
+## Profile and onboarding
+
+- Made display names optional during onboarding and added a way to continue with the current profile.
+- Fixed name-only edits when the atomic profile RPC is missing by using the existing owner-scoped profile endpoint.
+
 ## Sepolia deployment preparation
 
 - Added issuer-paid ERC-1155 allocations with one-time wallet challenges, durable broadcast tracking and finalized receipt reconciliation.

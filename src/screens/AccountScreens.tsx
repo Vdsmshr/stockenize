@@ -17,6 +17,7 @@ import { investorProfileOnboardingData as data } from "../data/investorProfileOn
 import type { DemoProfile } from "../types/runtime";
 import { authService } from "../services/auth.service";
 import { friendlyError } from "../services/errors";
+import type { ProfileUpdate } from "../services/profile.service";
 
 const WalletSettings = lazy(() => import('../components/ui/WalletSettings').then(module => ({ default: module.WalletSettings })))
 
@@ -39,20 +40,34 @@ export function OnboardingScreen({ editing = false }: { editing?: boolean }) {
       if (picker.current) picker.current.value = "";
     }
   }
-  const [alias, setAlias] = useState(state.profile.alias);
+  const [alias, setAlias] = useState(editing ? state.profile.alias : "");
   const [risk, setRisk] = useState<DemoProfile["risk"]>(state.profile.risk);
   const [type, setType] = useState<DemoProfile["investorType"]>(
     state.profile.investorType,
   );
   const [error, setError] = useState("");
+  const [nameError, setNameError] = useState("");
   const navigate = useNavigate();
+
+  async function save(changes: ProfileUpdate) {
+    setNameError("");
+    setError("");
+    setSaved(false);
+    try {
+      await profile(changes);
+      if (editing) setSaved(true);
+      else navigate("/", { replace: true });
+    } catch (err) {
+      setError(friendlyError(err));
+    }
+  }
   return (
     <DemoPage
       title={editing ? "Edit profile" : "Investor profile"}
       back={state.profile.complete && !editing ? "/profile" : undefined}
     >
       <PageHeading title={editing ? "Edit profile" : "Make this account yours"}
-        description={editing ? "Update your photo, display name, and investor preferences." : "Choose your display name and investor preferences."} />
+        description={editing ? "Update your photo, display name, and investor preferences." : "You can keep your current profile and make changes later."} />
       {editing && <SurfaceCard className="flex flex-col gap-space-md">
         <ProfileAvatar src={state.profile.avatarSrc} initials={initials(state.profile.alias)} alt="Profile photo" size="large" />
         <label className="text-body-sm font-semibold" htmlFor="profile-photo">Profile photo</label>
@@ -68,29 +83,27 @@ export function OnboardingScreen({ editing = false }: { editing?: boolean }) {
         className="flex flex-col gap-space-lg"
         onSubmit={(e) => {
           e.preventDefault();
-          if (alias.trim().length < 2) {
-            setError("Use a name of 2–40 characters.");
+          const name = alias.trim();
+          if ((editing || name) && name !== state.profile.alias && name.length < 2) {
+            setNameError("Use a name of 2–40 characters.");
             return;
           }
-          setError("");
-          setSaved(false);
-          void profile({
-            alias: alias.trim(),
-            risk,
-            investorType: type,
-            complete: true,
-          })
-            .then(() => { if (editing) setSaved(true); else navigate("/", { replace: true }); })
-            .catch((err) => setError(friendlyError(err)));
+          void save({
+            alias: name && name !== state.profile.alias ? name : undefined,
+            risk: risk !== state.profile.risk ? risk : undefined,
+            investorType: type !== state.profile.investorType ? type : undefined,
+            complete: state.profile.complete ? undefined : true,
+          });
         }}
       >
         <TextInput
           label="Display name"
           value={alias}
           maxLength={40}
-          onChange={(e) => setAlias(e.target.value)}
-          error={error || undefined}
-          required
+          onChange={(e) => { setAlias(e.target.value); setNameError(""); }}
+          error={nameError || undefined}
+          helperText={editing ? undefined : `Optional. Current display name: ${state.profile.alias}.`}
+          required={editing}
         />
         <fieldset className="flex flex-col gap-space-sm">
           <legend className="mb-space-sm text-body-md font-semibold">
@@ -124,10 +137,12 @@ export function OnboardingScreen({ editing = false }: { editing?: boolean }) {
             />
           ))}
         </fieldset>
+        {error && <NoticePanel variant="error">{error}</NoticePanel>}
         <Button type="submit" loading={busy}>
           {editing ? "Save changes" : "Save profile & continue"}
         </Button>
       </form>
+      {!editing && !state.profile.complete && <Button variant="secondary" disabled={busy} onClick={() => void save({ complete: true })}>Continue with current profile</Button>}
       {saved && <NoticePanel variant="success">Profile changes saved.</NoticePanel>}
       {editing && <Button variant="ghost" onClick={() => navigate("/profile")}>Back to Profile</Button>}
       {!state.profile.complete && (

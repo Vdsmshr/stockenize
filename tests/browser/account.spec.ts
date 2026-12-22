@@ -18,10 +18,12 @@ test('account layout, tutorial, profile, wallet and focus synchronization with f
   test.setTimeout(60_000)
   let name = 'Gabriel Test'
   let tutorialComplete = false
+  let onboardingComplete = false
+  let profileWritesAvailable = true
   let balance = 150000
   const profile = () => ({ id: userId, full_name: name })
   const investor = () => ({ id: userId, user_id: userId, investor_type: 'individual', risk_tolerance: 'moderate',
-    onboarding_completed: true, tutorial_completed_at: tutorialComplete ? new Date().toISOString() : null })
+    onboarding_completed: onboardingComplete, tutorial_completed_at: tutorialComplete ? new Date().toISOString() : null })
   let avatar = false
 
   await page.addInitScript(address => {
@@ -45,7 +47,11 @@ test('account layout, tutorial, profile, wallet and focus synchronization with f
       },
       removeListener(name: string, callback: () => void) { listeners.get(name)?.delete(callback) },
     }
-    Object.assign(window, { ethereum, changeFixtureWallet: (next: string) => { account = next; emit('accountsChanged') } })
+    Object.assign(window, {
+      ethereum,
+      changeFixtureWallet: (next: string) => { account = next; emit('accountsChanged') },
+      changeFixtureChain: (next: string) => { chainId = next; emit('chainChanged') },
+    })
   }, walletAddress)
 
   await page.route(/\/(auth|rest|storage)\/v1\//, async route => {
@@ -60,6 +66,7 @@ test('account layout, tutorial, profile, wallet and focus synchronization with f
     const table: Record<string, unknown> = {
       token: { access_token: `eyJhbGciOiJIUzI1NiJ9.${payload}.fixture`, refresh_token: 'fixture-token', token_type: 'bearer', expires_in: 3600, expires_at: expiry, user },
       user,
+      signup: user,
       recover: {},
       profiles: profile(),
       investor_profiles: investor(),
@@ -73,11 +80,19 @@ test('account layout, tutorial, profile, wallet and focus synchronization with f
       'profile-avatars': req.url().includes('/list/') ? (avatar ? [{ name: 'avatar' }] : []) : [],
     }
     if (path === 'investor_profiles' && req.method() === 'PATCH') {
-      tutorialComplete = Boolean(req.postDataJSON().tutorial_completed_at)
+      const changes = req.postDataJSON()
+      if (changes.tutorial_completed_at) tutorialComplete = true
+      if (changes.onboarding_completed) onboardingComplete = true
     }
     if (path === 'update_investor_profile') {
-      name = req.postDataJSON().p_name
-      return route.fulfill({ status: 204, headers })
+      return route.fulfill({ status: 404, headers, json: { code: 'PGRST202', message: 'Profile RPC missing' } })
+    }
+    if (path === 'profiles' && req.method() === 'PATCH') {
+      if (!profileWritesAvailable) {
+        return route.fulfill({ status: 503, headers, json: { code: 'PGRST002', message: 'Data API unavailable' } })
+      }
+      expect(new URL(req.url()).searchParams.get('id')).toBe(`eq.${userId}`)
+      name = req.postDataJSON().full_name
     }
     if (req.url().includes('/storage/v1/object/sign/')) {
       return route.fulfill({ headers, json: { signedURL: '/object/sign/profile-avatars/avatar?token=fixture' } })
@@ -87,7 +102,13 @@ test('account layout, tutorial, profile, wallet and focus synchronization with f
     return route.fulfill({ headers, json: path && path in table ? table[path] : {} })
   })
 
-  await page.goto('/login')
+  await page.goto('/login?mode=register')
+  await page.getByLabel('Email', { exact: true }).fill('test@example.invalid')
+  await page.getByLabel('Password', { exact: true }).fill('fixture-password')
+  await page.getByLabel('Confirm password', { exact: true }).fill('fixture-password')
+  await page.getByRole('button', { name: 'Register account' }).click()
+  await expect(page.getByText('Check your inbox for a verification email.')).toBeVisible()
+  await page.getByRole('button', { name: 'Already have an account? Sign in' }).click()
   await page.getByLabel('Email', { exact: true }).fill('test@example.invalid')
   await page.getByRole('link', { name: 'Forgot password?' }).click()
   const reset = page.waitForRequest(request => request.url().includes('/auth/v1/recover') && request.method() === 'POST')
@@ -98,6 +119,12 @@ test('account layout, tutorial, profile, wallet and focus synchronization with f
   await page.getByLabel('Email', { exact: true }).fill('test@example.invalid')
   await page.getByLabel('Password', { exact: true }).fill('fixture-password')
   await page.getByRole('button', { name: 'Sign in', exact: true }).click()
+
+  await expect(page.getByLabel('Display name')).toHaveValue('')
+  await page.getByLabel('Display name').fill('Skipped Name')
+  await page.getByRole('button', { name: 'Save profile & continue' }).click()
+  await expect(page.getByRole('alert')).toContainText('Saving a name with your profile settings is unavailable.')
+  await page.getByRole('button', { name: 'Continue with current profile' }).click()
 
   const tour = page.getByRole('dialog')
   await expect(tour).toBeVisible()
@@ -125,9 +152,13 @@ test('account layout, tutorial, profile, wallet and focus synchronization with f
   }
   await page.setViewportSize({ width: 390, height: 760 })
   await page.getByRole('button', { name: 'Connect wallet' }).click()
-  await expect(page.getByText('Connected · Local Hardhat')).toBeVisible()
+  const connectedNetwork = page.getByText(/^Connected · (Local Hardhat|Ethereum Sepolia)$/)
+  await expect(connectedNetwork).toBeVisible()
+  const targetNetwork = await connectedNetwork.textContent()
+  const otherChain = targetNetwork?.includes('Local Hardhat') ? '0xaa36a7' : '0x7a69'
+  await page.evaluate(chain => (window as unknown as { changeFixtureChain: (value: string) => void }).changeFixtureChain(chain), otherChain)
   await page.getByRole('button', { name: 'Switch network' }).click()
-  await expect(page.getByText('Connected · Ethereum Sepolia')).toBeVisible()
+  await expect(connectedNetwork).toHaveText(targetNetwork ?? '')
   await page.evaluate(() => (window as unknown as { changeFixtureWallet: (value: string) => void }).changeFixtureWallet('0x0000000000000000000000000000000000000002'))
   await expect(page.getByText('0x000000…0002')).toBeVisible()
   await page.getByRole('button', { name: 'Disconnect wallet' }).click()
@@ -135,6 +166,11 @@ test('account layout, tutorial, profile, wallet and focus synchronization with f
 
   await page.getByRole('button', { name: 'Edit Profile' }).click()
   await page.getByLabel('Display name').fill('Ayu Test')
+  profileWritesAvailable = false
+  await page.getByRole('button', { name: 'Save changes' }).click()
+  await expect(page.getByRole('alert')).toContainText('The database API is unavailable')
+  await expect(page.getByText('Profile changes saved.')).toHaveCount(0)
+  profileWritesAvailable = true
   await page.getByRole('button', { name: 'Save changes' }).click()
   await expect(page.getByText('Profile changes saved.')).toBeVisible()
   await page.getByRole('button', { name: 'Profile photo', exact: true }).setInputFiles({

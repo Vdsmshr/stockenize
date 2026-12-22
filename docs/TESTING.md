@@ -54,6 +54,8 @@ The workflow takes mobile and desktop screenshots of account journeys. Tracing i
 
 The Chromium account fixture intercepts Supabase Auth, PostgREST and Storage and injects an EIP-1193 provider. It checks recovery request routing, focus-triggered account refresh, first-visit tutorial and replay, profile edits, photo validation and lifecycle, wallet connect/network/account changes and disconnect, and the main account layouts at the seven target widths. Playwright writes 390 px and 1440 px screenshots to `test-results/`.
 
+The fixture returns a missing-function response for the profile RPC. It covers Auth registration, continuing onboarding with the existing profile after a failed customization, retrying a name-only save after a Data API error, and reading the saved name after reload. The hosted read-only probe confirmed signup is enabled and a catalog check confirmed the profile migrations are pending. Live registration email delivery is still open.
+
 The isolated database suite also covers private avatar bucket policy and atomic profile RPC rollback. Storage HTTP enforcement, SMTP delivery, hosted callbacks, a real wallet extension, and Sepolia finality still require the designated preview environment. The browser fixture and local EVM suite cover different parts of that end-to-end path.
 
 The refinement run passed 32 application and PostgreSQL tests, 6 local EVM checks, and 17 Playwright checks with 10 configured skips. Lint, the generated installer check and the production build passed. The local deployment returned all four registered symbols on chain 31337. The production entry chunk was 416 kB minified and 126 kB gzip.

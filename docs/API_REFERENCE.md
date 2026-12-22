@@ -41,7 +41,7 @@ Queries live outside screen components. src/lib/supabase.ts exposes the one type
 | authService.login/register | email, password → SDK Auth result | Supabase Auth only; registration can return no session pending email confirmation; no metadata roles or locally persisted passwords |
 | authService.resetPassword/updatePassword | email / new password → void | SDK recovery email with fixed application redirect; update requires valid session |
 | authService.google/logout | none → SDK OAuth result / void | Google gated by explicit VITE flag/provider setup; local-session logout through SDK and clear opaque request keys |
-| profileService.get/update | own userId / DemoProfile → profile+investor / void | Own ID filters plus RLS; approved columns only; name saved before marking onboarding complete |
+| profileService.get/update | own userId / own userId, profile changes, current DemoProfile → profile+investor / void | Own ID filters plus RLS. Single-table updates return the affected row ID. Changes spanning both profile tables use the atomic RPC. |
 | marketService.list/settings | none → RuntimeEquity[] / TradingRules | Authenticated market view + ordered synthetic samples; settings validated; no static fallback |
 | walletService.get | own userId → wallet row | One IDR wallet; own filter/RLS; read only |
 | portfolioService.holdings | own userId → v_portfolio_holdings rows | Security-invoker view; server valuation and acquisition data |
@@ -55,5 +55,7 @@ AccountProvider combines independent queries once per refresh, clears stale iden
 ## Profile and tutorial
 
 `update_investor_profile(p_name text, p_investor_type text, p_risk_tolerance text, p_onboarding_completed boolean)` returns void. It updates only the calling account’s profile and investor preferences in one transaction, using invoker privileges and existing RLS. Completing onboarding through the RPC is monotonic.
+
+A name-only edit updates `profiles.full_name`. Preference-only changes and continuing without personalization update `investor_profiles`. These flows work when the base Data API is available and the profile RPC is missing. Auth signup uses its separate endpoint.
 
 The tutorial uses the owner’s `investor_profiles.tutorial_completed_at` column. The private `profile-avatars` Storage bucket accepts an object at `<auth.uid()>/avatar` and supports owner-only reads, replacements and deletes.

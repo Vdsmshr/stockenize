@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react'
-import type { DemoOrder, DemoProfile, DemoState, RuntimeEquity, Submission, TradingRules } from '../types/runtime'
+import type { ProfileUpdate } from '../services/profile.service'
+import type { DemoOrder, DemoState, RuntimeEquity, Submission, TradingRules } from '../types/runtime'
 export interface AccountSnapshot { state: DemoState; equities: RuntimeEquity[]; methods: { id: string; name: string }[]; rules: TradingRules; syncedAt: string }
 export interface DemoContextValue {
   snapshot: AccountSnapshot | null
@@ -9,7 +10,7 @@ export interface DemoContextValue {
   refresh: () => Promise<void>
   completeTutorial: () => Promise<void>
   saveAvatar: (file: File | null) => Promise<void>
-  profile: (p: DemoProfile) => Promise<void>
+  profile: (changes: ProfileUpdate) => Promise<void>
   submit: (command: Submission) => Promise<string>
   execute: (id: string) => Promise<DemoOrder>
 }

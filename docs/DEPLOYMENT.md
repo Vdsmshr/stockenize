@@ -13,6 +13,6 @@ The approved forward migration is installed in the hosted Stockenize project. Th
 
 ## Preview rollout for the refinement
 
-Apply the two December 20 forward migrations to an authorized preview Supabase project with Storage. Verify the avatar bucket and owner policy, then allowlist the actual preview URLs for `/auth/callback`, `/update-password`, and `/update-password?recovery=1`. Configure SMTP and test delivery with a dedicated mailbox. The frontend expects the profile RPC after migration.
+Apply the two December 20 profile migrations to an authorized Supabase project with Storage after checking history and verifying a backup. Verify the avatar bucket and owner policy, then allowlist the actual preview URLs for `/auth/callback`, `/update-password`, and `/update-password?recovery=1`. Configure SMTP and test delivery with a dedicated mailbox. Combined profile edits require the profile RPC. Name-only edits and onboarding with the current profile use the base Data API.
 
-Apply `20261220000300_issuer_settlement.sql` after the profile migrations. Vercel accepts Ethereum Sepolia only. Keep the Vercel server variables in Preview scope and complete [Sepolia setup](SEPOLIA_SETUP.md) before enabling chain purchases.
+For a new environment apply `20261220000300_issuer_settlement.sql` in migration order. Stockenize's existing hosted database already has the issuer settlement migration. Vercel accepts Ethereum Sepolia only. Keep the Vercel server variables in Preview scope and complete [Sepolia setup](SEPOLIA_SETUP.md) before enabling chain purchases.

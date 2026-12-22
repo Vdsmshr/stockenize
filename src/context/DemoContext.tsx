@@ -5,6 +5,7 @@ import type { AccountSnapshot } from './useDemo'
 import { useAuth } from '../hooks/useAuth'
 import { marketService } from '../services/market.service'
 import { profileService } from '../services/profile.service'
+import type { ProfileUpdate } from '../services/profile.service'
 import { paymentService, portfolioService, walletService } from '../services/account.service'
 import { transactionService, operation } from '../services/transaction.service'
 import { allocationAction } from '../services/allocation.service'
@@ -115,7 +116,11 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     mutation.current = true; setBusy(true)
     try { return await action() } finally { mutation.current = false; setBusy(false) }
   }, [userId])
-  const saveProfile = useCallback(async (p: DemoProfile) => run(async () => { await profileService.update(p); await refresh(true) }), [run,refresh])
+  const saveProfile = useCallback(async (changes: ProfileUpdate) => run(async () => {
+    if (!userId || account.userId !== userId || !account.data) throw new ServiceError('Reload your account and try again.')
+    await profileService.update(userId, changes, account.data.state.profile)
+    await refresh(true)
+  }), [run, userId, account.userId, account.data, refresh])
   const completeTutorial = useCallback(async () => {
     if (!userId || identity.current !== userId) return
     await profileService.completeTutorial(userId)

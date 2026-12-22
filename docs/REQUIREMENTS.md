@@ -5,7 +5,7 @@ The Supabase integration request supersedes frontend-only/local-ledger requireme
 | ID | Requirement / acceptance | Current status |
 | --- | --- | --- |
 | FR-001 | Email registration/login/confirmation/recovery/update, session restoration/refresh/logout; credentials exclusively Supabase Auth | Hosted sign-in, session restoration, password change and logout passed with two confirmed users. Public email delivery remains open |
-| FR-002 | Persist investor display name/type/risk, resume incomplete onboarding; ignore metadata privileges | Both hosted QA accounts completed onboarding. Trigger and RLS tests passed locally |
+| FR-002 | Persist optional display name and investor preferences, support continuing with defaults, resume incomplete onboarding and ignore metadata privileges | Both hosted QA accounts completed earlier onboarding. Trigger and RLS tests cover account initialization and isolation. |
 | FR-003 | Market, sectors, prices/history fetched from DB; search/filter/sort/empty; dynamic ticker detail | Live BBCA search and details verified in browser |
 | FR-004 | Server-authoritative quote, pending order, review and atomic buy settlement; fees/minimum/cash/idempotency/ownership enforced | Hosted quote, no-debit failure, pending reload and duplicate submission passed. One debit recorded |
 | FR-005 | Zero-start wallet; explicit-demo-only funding, payment choices, unique reference/ledger; return original purchase | Both QA wallets started at zero. The first received one hosted Rp 200.000 demo credit and returned to purchase |

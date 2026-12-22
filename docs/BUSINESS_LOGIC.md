@@ -2,6 +2,8 @@
 
 Authoritative accounting is PostgreSQL, not the former local ledger. Currency is IDR, money fields are exact numeric scale0, quantities numeric(24,6), and one token represents one share in the simulation. One traditional lot is 100 shares. The educational contract can issue test tokens. The simulation carries no real asset backing or payment. New accounts start with zero cash and empty holdings.
 
+Onboarding can be completed with the account’s existing name and investor preferences. The transaction RPCs continue to require persisted onboarding completion.
+
 The configured initial fee is 50 basis points (0.5%); minimum investment is max(equity.minimum_purchase_amount, trading_rules.minimum_amount), initially Rp10.000. Wallet cap is Rp100.000.000. Quantity = floor(investment / authoritative price × 1,000,000) / 1,000,000. Fee = ceil(investment × fee_bps /10,000). Total debit = subtotal+fee. At the initial fee/cap, maximum investment is Rp99.502.487, leaving room for its rounded fee. Below-one-microtoken residual remains in acquisition cost. Formatting uses id-ID; display rounding does not modify ledger numbers.
 
 ## Purchase lifecycle
